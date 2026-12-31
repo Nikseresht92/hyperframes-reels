@@ -13,7 +13,6 @@ import argparse
 import functools
 import http.server
 import math
-import socketserver
 import sys
 import threading
 from pathlib import Path
@@ -34,10 +33,10 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def start_static_server(root: Path) -> tuple[socketserver.TCPServer, int]:
+def start_static_server(root: Path) -> tuple[http.server.ThreadingHTTPServer, int]:
     handler = functools.partial(QuietHandler, directory=str(root))
-    socketserver.TCPServer.allow_reuse_address = True
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    httpd.daemon_threads = True
     port = httpd.server_address[1]
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
