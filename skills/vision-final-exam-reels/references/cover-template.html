@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Vision Final Exam Reels Cover Template</title>
+<style>
+@font-face { font-family:'Lalezar'; src:url('assets/fonts/Lalezar-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight:900; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Bold.ttf') format('truetype'); font-weight:700; }
+
+/* Swap body class: theme-g10 (Blue), theme-g11 (Purple), theme-g12 (Crimson-Gold) */
+body.theme-g10 { --bg-1:#3B82F6; --bg-2:#1D4ED8; --bg-3:#0F172A; --stroke:#0B132B; --bar:#2563EB; }
+body.theme-g11 { --bg-1:#A855F7; --bg-2:#6B21A8; --bg-3:#1E0B36; --stroke:#160728; --bar:#7E22CE; }
+body.theme-g12 { --bg-1:#E11D48; --bg-2:#881337; --bg-3:#1E1B4B; --stroke:#1A0614; --bar:#BE123C; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  width:1080px; height:1920px; overflow:hidden;
+  background:radial-gradient(circle at 50% 45%, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+  font-family:'Vazirmatn',sans-serif;
+}
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+
+.grid-tex {
+  position:absolute; inset:0; pointer-events:none; opacity:0.15;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.55) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(255,255,255,0.55) 1.5px, transparent 1.5px);
+  background-size:62px 62px;
+  mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,0.9) 24%, rgba(0,0,0,0.2) 76%, transparent 100%);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,0.9) 24%, rgba(0,0,0,0.2) 76%, transparent 100%);
+}
+.top-bar { position:absolute; top:0; left:0; right:0; height:16px; background:linear-gradient(90deg, #FACC15 0%, #FFFFFF 50%, #FACC15 100%); }
+
+.eyebrow-row { position:absolute; top:218px; left:0; right:0; display:flex; justify-content:center; }
+.eyebrow-pill {
+  display:inline-flex; align-items:center; gap:16px; padding:12px 34px;
+  border-radius:999px; background:rgba(15,23,42,0.88);
+  border:4px solid #FACC15;
+  box-shadow:0 10px 0 rgba(0,0,0,0.55), 0 18px 34px rgba(0,0,0,0.42);
+  color:#FFFFFF; font-size:34px; font-weight:700;
+}
+.ep-dot { width:14px; height:14px; border-radius:50%; background:#FACC15; }
+.ep-tag { color:#FACC15; font-weight:900; }
+
+/* Omit Persian kasre on Lalezar headlines */
+.headline-wrap { position:absolute; top:324px; left:24px; right:24px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.line-1 {
+  font-family:'Lalezar',sans-serif; font-size:132px; line-height:1.06; color:#FFFFFF; white-space:nowrap;
+  -webkit-text-stroke:11px var(--stroke); paint-order:stroke fill;
+  text-shadow:0 12px 0 var(--stroke), 0 24px 44px rgba(0,0,0,0.56);
+}
+.line-2 {
+  margin-top:8px; font-family:'Lalezar',sans-serif; font-size:144px; line-height:1.04; color:#FACC15; white-space:nowrap;
+  -webkit-text-stroke:12px var(--stroke); paint-order:stroke fill;
+  text-shadow:0 12px 0 var(--stroke), 0 24px 48px rgba(0,0,0,0.60);
+  transform:rotate(-2deg);
+}
+
+.hook-row { position:absolute; top:688px; left:0; right:0; display:flex; justify-content:center; }
+.hook-badge {
+  display:inline-flex; align-items:center; gap:14px; padding:15px 38px; border-radius:26px;
+  background:linear-gradient(135deg, #111827 0%, #1F2937 100%);
+  border:6px solid #FACC15;
+  box-shadow:0 11px 0 var(--stroke), 0 22px 42px rgba(0,0,0,0.50);
+  transform:rotate(-2deg); color:#FFFFFF; font-size:38px; font-weight:900;
+}
+.score-chip {
+  background:#FACC15; color:#111111; padding:4px 18px; border-radius:14px; font-weight:900;
+}
+
+/* Tilted Mini Vector Exam Sheet Preview */
+.mini-paper-wrap { position:absolute; top:850px; left:0; right:0; display:flex; justify-content:center; }
+.mini-paper {
+  width:880px; background:#FFFDF7; color:#0F172A;
+  border:7px solid #111111; border-radius:28px;
+  box-shadow:0 16px 0 #111111, 0 32px 54px rgba(0,0,0,0.55);
+  transform:rotate(1.8deg); overflow:hidden;
+}
+.mini-paper-head {
+  display:flex; justify-content:space-between; align-items:center;
+  background:var(--bar); color:#FFFFFF; padding:16px 28px;
+  border-bottom:5px solid #111111; font-size:30px; font-weight:900;
+}
+.mini-paper-body { padding:34px 36px 40px; direction:ltr; text-align:left; font-family:'Andika',sans-serif; font-weight:700; font-size:44px; line-height:1.5; }
+.mini-blank {
+  display:inline-block; border-bottom:5px solid #111111; color:#1D4ED8;
+  padding:0 18px; margin:0 8px;
+}
+.mini-stamp {
+  display:inline-block; margin-top:20px; direction:rtl; font-family:'Vazirmatn',sans-serif;
+  background:#DCFCE7; color:#15803D; border:4px solid #15803D;
+  padding:8px 22px; border-radius:16px; font-size:32px; font-weight:900; transform:rotate(-3deg);
+}
+
+.brand { position:absolute; bottom:105px; left:0; right:0; text-align:center; }
+.brand span {
+  display:inline-block; direction:ltr; unicode-bidi:isolate;
+  font-family:'Andika',sans-serif; font-weight:700; font-size:38px;
+  color:#FFF; background:rgba(15,23,42,0.88); padding:10px 36px; border-radius:999px;
+  border:3.5px solid rgba(250,204,21,0.82); box-shadow:0 8px 20px rgba(0,0,0,0.42);
+}
+</style>
+</head>
+<body class="theme-g12">
+<div id="stage" data-composition-id="cover-main" data-start="0" data-width="1080" data-height="1920" data-duration="1">
+  <div class="grid-tex"></div>
+  <div class="top-bar"></div>
+
+  <div class="eyebrow-row">
+    <div class="eyebrow-pill">
+      <span class="ep-dot"></span>
+      <span>پایه دوازدهم • نهایی خرداد</span>
+      <span class="ep-tag">بخش گرامر</span>
+    </div>
+  </div>
+
+  <!-- Omit Persian kasre on Lalezar headlines -->
+  <div class="headline-wrap">
+    <div class="line-1">حل برگه نهایی</div>
+    <div class="line-2">بخش گرامر!</div>
+  </div>
+
+  <div class="hook-row">
+    <div class="hook-badge">
+      <span class="score-chip">۴ نمره</span>
+      <span>این تله رو همه غلط میزنن</span>
+    </div>
+  </div>
+
+  <div class="mini-paper-wrap">
+    <div class="mini-paper">
+      <div class="mini-paper-head">
+        <span>C. Grammar</span>
+        <span>بارم: ۴ نمره</span>
+      </div>
+      <div class="mini-paper-body">
+        1. The bridge <span class="mini-blank">was built</span> in 1995.
+        <div><span class="mini-stamp">+۰.۵ نمره نهایی ✓</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand"><span>@YourHandle</span></div>
+</div>
+<script>
+  window.__timelines = { 'cover-main': { duration: () => 1, time: () => {}, pause: () => {} } };
+  window.__hf = { duration: 1, fps: 30, width: 1080, height: 1920, seek() {} };
+</script>
+</body>
+</html>

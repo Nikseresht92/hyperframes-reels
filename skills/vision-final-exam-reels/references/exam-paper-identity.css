@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Vision Final Exam Reels (Grades 10-12) - Skeleton Full Paper + Camera Zoom
+   Canvas: 1080x1920 (9:16 Instagram Reels)
+   ========================================================================== */
+
+@font-face { font-family:'Lalezar'; src:url('assets/fonts/Lalezar-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight:900; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Bold.ttf') format('truetype'); font-weight:700; }
+
+:root {
+  --grade-accent: #BE123C;
+  --grade-accent-dark: #4C0519;
+  --grade-gold: #FACC15;
+  --paper-bg: #FFFDF8;
+  --ink-blue: #1D4ED8;
+  --ink-red: #DC2626;
+  --ink-green: #15803D;
+}
+.theme-g10 { --grade-accent: #2563EB; --grade-accent-dark: #1E3A8A; }
+.theme-g11 { --grade-accent: #7E22CE; --grade-accent-dark: #3B0764; }
+.theme-g12 { --grade-accent: #BE123C; --grade-accent-dark: #4C0519; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:1080px; height:1920px; overflow:hidden; font-family:'Vazirmatn',sans-serif; -webkit-font-smoothing:antialiased; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+
+/* Clipped Paper Viewport (prevents zoomed paper from colliding with top chrome) */
+.top-chrome-bg {
+  position:absolute; top:0; left:0; right:0; height:156px; z-index:85;
+  background:linear-gradient(180deg, rgba(15,23,42,0.96) 0%, rgba(15,23,42,0.88) 78%, rgba(15,23,42,0) 100%);
+  pointer-events:none;
+}
+#paper-viewport {
+  position:absolute; top:158px; left:0; right:0; bottom:385px;
+  display:flex; justify-content:center; align-items:flex-start; overflow:hidden;
+}
+#camera-rig { width:980px; margin-top:12px; transform-origin:490px 560px; will-change:transform; }
+
+/* Official Full Exam Paper + Skeleton Rows */
+.full-paper {
+  width:980px; background:var(--paper-bg); color:#0F172A;
+  border:5px solid #111111; border-radius:16px;
+  box-shadow:0 18px 0 rgba(0,0,0,0.45), 0 32px 64px rgba(0,0,0,0.55);
+  padding:18px 20px 22px;
+}
+.exam-table { width:100%; border-collapse:collapse; border:3px solid #111111; }
+.exam-table th { background:#1E293B; color:#FFFFFF; font-size:20px; font-weight:900; padding:6px 8px; border:2px solid #111111; text-align:center; }
+.exam-table td { border:2.5px solid #111111; vertical-align:middle; }
+.skel-row td { background:#F1F5F9; opacity:0.62; }
+.skel-line { height:10px; border-radius:5px; background:#CBD5E1; }
+.active-row td { background:#FFFFFF; border-color:var(--grade-accent); border-width:3.5px; }
+
+/* Sweeping Yellow Highlighter (scaleX: 0 -> 1) */
+.hl-wrap { position:relative; display:inline-block; padding:0 5px; z-index:1; }
+.hl-bg { position:absolute; inset:1px -2px; border-radius:6px; background:#FACC15; z-index:-1; transform-origin:left center; transform:scaleX(0); }
+
+/* Colored Floating Sticky Notes */
+.sticky-note {
+  position:absolute; left:50%; bottom:416px; transform:translateX(-50%) rotate(-1.2deg); z-index:91;
+  background:#FEF08A; color:#111827; border:5px solid #111111; border-radius:20px;
+  padding:13px 26px; box-shadow:0 10px 0 #111111, 0 20px 34px rgba(0,0,0,0.48);
+  display:flex; align-items:center; gap:14px; font-size:31px; font-weight:900; white-space:nowrap; opacity:0;
+}
+.sticky-note.is-blue   { background:#DBEAFE; transform:translateX(-50%) rotate(1.1deg); }
+.sticky-note.is-purple { background:#F3E8FF; transform:translateX(-50%) rotate(-1.1deg); }
+.sticky-note.is-red    { background:#FEE2E2; border-color:#DC2626; transform:translateX(-50%) rotate(1.2deg); }
+
+/* Deterministic Scrubbable Score Tracker */
+.score-tracker {
+  position:absolute; top:82px; right:38px; z-index:92;
+  display:inline-flex; align-items:center; gap:10px;
+  background:#111827; color:#FFFFFF; font-size:27px; font-weight:900;
+  padding:8px 24px; border-radius:999px; border:3.5px solid #FACC15;
+  box-shadow:0 6px 0 #111111, 0 12px 24px rgba(0,0,0,0.45);
+}
+.score-slot { position:relative; display:inline-block; min-width:118px; height:38px; text-align:center; }
+.sc-step { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#FACC15; font-size:31px; font-weight:900; opacity:0; white-space:nowrap; }
+
+/* Locked Word-Token Color System (Grammar Pop-Out Dissection) */
+.ltr { direction:ltr; unicode-bidi:isolate; font-family:'Andika',sans-serif; font-weight:700; display:inline-block; }
+.wblock {
+  direction:ltr; unicode-bidi:isolate; font-family:'Andika',sans-serif; font-weight:700;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 20px; border-radius:20px; border:5px solid #111111;
+  box-shadow:0 8px 0 #111111; white-space:nowrap; transform-origin:center bottom;
+}
+.wb-subj { background:#111827; color:#FFFFFF; }
+.wb-be   { background:#38BDF8; color:#0F172A; }
+.wb-neg, .wb-wh { background:#7C3AED; color:#FFFFFF; }
+.wb-verb { background:#FACC15; color:#111111; }
+.wb-obj  { background:#F1F5F9; color:#0F172A; }
+.wb-bad  { background:#EF4444; color:#FFFFFF; }
+.wb-ok   { background:#16A34A; color:#FFFFFF; }
