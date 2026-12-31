@@ -1,0 +1,1742 @@
+{
+  "exp18_01_hook": [
+    {
+      "word": "این",
+      "local_start": 0.0,
+      "global_start": 0.0,
+      "global_end": 0.16
+    },
+    {
+      "word": "امتها",
+      "local_start": 0.16,
+      "global_start": 0.16,
+      "global_end": 0.44
+    },
+    {
+      "word": "ان",
+      "local_start": 0.44,
+      "global_start": 0.44,
+      "global_end": 0.64
+    },
+    {
+      "word": "خیلی",
+      "local_start": 0.64,
+      "global_start": 0.64,
+      "global_end": 1.0
+    },
+    {
+      "word": "از",
+      "local_start": 1.0,
+      "global_start": 1.0,
+      "global_end": 1.08
+    },
+    {
+      "word": "بچا",
+      "local_start": 1.08,
+      "global_start": 1.08,
+      "global_end": 1.42
+    },
+    {
+      "word": "ہا",
+      "local_start": 1.42,
+      "global_start": 1.42,
+      "global_end": 1.62
+    },
+    {
+      "word": "رائیت",
+      "local_start": 1.62,
+      "global_start": 1.62,
+      "global_end": 1.92
+    },
+    {
+      "word": "بزفی",
+      "local_start": 1.92,
+      "global_start": 1.92,
+      "global_end": 2.24
+    },
+    {
+      "word": "آینجیرو",
+      "local_start": 2.24,
+      "global_start": 2.24,
+      "global_end": 2.72
+    },
+    {
+      "word": "یا",
+      "local_start": 2.72,
+      "global_start": 2.72,
+      "global_end": 3.02
+    },
+    {
+      "word": "انجوری",
+      "local_start": 3.02,
+      "global_start": 3.02,
+      "global_end": 3.5
+    },
+    {
+      "word": "با",
+      "local_start": 3.5,
+      "global_start": 3.5,
+      "global_end": 3.68
+    },
+    {
+      "word": "ایمی",
+      "local_start": 3.68,
+      "global_start": 3.68,
+      "global_end": 4.0
+    },
+    {
+      "word": "نبیسا",
+      "local_start": 4.0,
+      "global_start": 4.0,
+      "global_end": 4.3
+    },
+    {
+      "word": "یا",
+      "local_start": 4.3,
+      "global_start": 4.3,
+      "global_end": 4.76
+    },
+    {
+      "word": "تیرو",
+      "local_start": 4.76,
+      "global_start": 4.76,
+      "global_end": 4.98
+    },
+    {
+      "word": "دوبیم",
+      "local_start": 4.98,
+      "global_start": 4.98,
+      "global_end": 5.34
+    },
+    {
+      "word": "کنان",
+      "local_start": 5.34,
+      "global_start": 5.34,
+      "global_end": 5.66
+    },
+    {
+      "word": "بری",
+      "local_start": 5.66,
+      "global_start": 5.66,
+      "global_end": 5.98
+    },
+    {
+      "word": "هر",
+      "local_start": 5.98,
+      "global_start": 5.98,
+      "global_end": 6.28
+    },
+    {
+      "word": "دو",
+      "local_start": 6.28,
+      "global_start": 6.28,
+      "global_end": 6.48
+    },
+    {
+      "word": "تشکالته",
+      "local_start": 6.48,
+      "global_start": 6.48,
+      "global_end": 7.16
+    },
+    {
+      "word": "تو",
+      "local_start": 7.16,
+      "global_start": 7.16,
+      "global_end": 7.52
+    },
+    {
+      "word": "این",
+      "local_start": 7.52,
+      "global_start": 7.52,
+      "global_end": 7.58
+    },
+    {
+      "word": "ابت",
+      "local_start": 7.58,
+      "global_start": 7.58,
+      "global_end": 7.78
+    },
+    {
+      "word": "سنی",
+      "local_start": 7.78,
+      "global_start": 7.78,
+      "global_end": 8.04
+    },
+    {
+      "word": "از",
+      "local_start": 8.04,
+      "global_start": 8.04,
+      "global_end": 8.12
+    },
+    {
+      "word": "ستغانون",
+      "local_start": 8.12,
+      "global_start": 8.12,
+      "global_end": 8.6
+    },
+    {
+      "word": "اشرویی",
+      "local_start": 8.6,
+      "global_start": 8.6,
+      "global_end": 9.04
+    },
+    {
+      "word": "کبار",
+      "local_start": 9.04,
+      "global_start": 9.04,
+      "global_end": 9.26
+    },
+    {
+      "word": "باری",
+      "local_start": 9.26,
+      "global_start": 9.26,
+      "global_end": 9.5
+    },
+    {
+      "word": "همیشا",
+      "local_start": 9.5,
+      "global_start": 9.5,
+      "global_end": 9.82
+    },
+    {
+      "word": "یا",
+      "local_start": 9.82,
+      "global_start": 9.82,
+      "global_end": 9.92
+    },
+    {
+      "word": "بیگر",
+      "local_start": 9.92,
+      "global_start": 9.92,
+      "global_end": 10.18
+    }
+  ],
+  "exp18_02_rule1": [
+    {
+      "word": "اول",
+      "local_start": 0.0,
+      "global_start": 10.552,
+      "global_end": 10.812
+    },
+    {
+      "word": "پانچ",
+      "local_start": 0.26,
+      "global_start": 10.812,
+      "global_end": 11.212
+    },
+    {
+      "word": "هرفی",
+      "local_start": 0.66,
+      "global_start": 11.212,
+      "global_end": 11.492
+    },
+    {
+      "word": "سلاداری",
+      "local_start": 0.94,
+      "global_start": 11.492,
+      "global_end": 11.832
+    },
+    {
+      "word": "یادد",
+      "local_start": 1.28,
+      "global_start": 11.832,
+      "global_end": 12.012
+    },
+    {
+      "word": "باشه",
+      "local_start": 1.46,
+      "global_start": 12.012,
+      "global_end": 12.272
+    },
+    {
+      "word": "ای",
+      "local_start": 1.872,
+      "global_start": 12.424,
+      "global_end": 13.224
+    },
+    {
+      "word": "آی",
+      "local_start": 2.954,
+      "global_start": 13.506,
+      "global_end": 13.966
+    },
+    {
+      "word": "قل",
+      "local_start": 3.414,
+      "global_start": 13.966,
+      "global_end": 14.346
+    },
+    {
+      "word": "آی،",
+      "local_start": 3.794,
+      "global_start": 14.346,
+      "global_end": 14.646
+    },
+    {
+      "word": "قئی",
+      "local_start": 4.094,
+      "global_start": 14.646,
+      "global_end": 14.666
+    },
+    {
+      "word": "grew",
+      "local_start": 4.114,
+      "global_start": 14.666,
+      "global_end": 14.666
+    },
+    {
+      "word": "این",
+      "local_start": 4.199,
+      "global_start": 14.751,
+      "global_end": 15.051
+    },
+    {
+      "word": "النerkع",
+      "local_start": 4.499,
+      "global_start": 15.051,
+      "global_end": 15.231
+    },
+    {
+      "word": "بل",
+      "local_start": 4.679,
+      "global_start": 15.231,
+      "global_end": 15.711
+    },
+    {
+      "word": "Kos",
+      "local_start": 5.268,
+      "global_start": 15.82,
+      "global_end": 16.42
+    },
+    {
+      "word": "sineی",
+      "local_start": 5.868,
+      "global_start": 16.42,
+      "global_end": 16.78
+    },
+    {
+      "word": "کنون",
+      "local_start": 6.228,
+      "global_start": 16.78,
+      "global_end": 17.02
+    },
+    {
+      "word": "دست",
+      "local_start": 6.468,
+      "global_start": 17.02,
+      "global_end": 17.02
+    },
+    {
+      "word": "نمช",
+      "local_start": 6.468,
+      "global_start": 17.02,
+      "global_end": 17.94
+    },
+    {
+      "word": "aanدUUل",
+      "local_start": 7.388,
+      "global_start": 17.94,
+      "global_end": 18.58
+    },
+    {
+      "word": "جیمیByeی",
+      "local_start": 8.028,
+      "global_start": 18.58,
+      "global_end": 19.14
+    },
+    {
+      "word": "میر",
+      "local_start": 8.597,
+      "global_start": 19.149,
+      "global_end": 19.489
+    },
+    {
+      "word": "Birdsه",
+      "local_start": 8.937,
+      "global_start": 19.489,
+      "global_end": 19.589
+    },
+    {
+      "word": "laser.",
+      "local_start": 9.037,
+      "global_start": 19.589,
+      "global_end": 19.909
+    },
+    {
+      "word": "ümm",
+      "local_start": 9.354,
+      "global_start": 19.906,
+      "global_end": 20.046
+    },
+    {
+      "word": "شCamنگ",
+      "local_start": 9.494,
+      "global_start": 20.046,
+      "global_end": 20.766
+    },
+    {
+      "word": "تا",
+      "local_start": 10.214,
+      "global_start": 20.766,
+      "global_end": 21.086
+    },
+    {
+      "word": "اد",
+      "local_start": 10.534,
+      "global_start": 21.086,
+      "global_end": 21.366
+    },
+    {
+      "word": "действ",
+      "local_start": 10.814,
+      "global_start": 21.366,
+      "global_end": 21.366
+    },
+    {
+      "word": "mielیان",
+      "local_start": 10.814,
+      "global_start": 21.366,
+      "global_end": 21.426
+    },
+    {
+      "word": "و",
+      "local_start": 10.874,
+      "global_start": 21.426,
+      "global_end": 21.426
+    },
+    {
+      "word": "جید",
+      "local_start": 10.874,
+      "global_start": 21.426,
+      "global_end": 21.426
+    },
+    {
+      "word": "مثل",
+      "local_start": 10.874,
+      "global_start": 21.426,
+      "global_end": 21.426
+    },
+    {
+      "word": "مثل",
+      "local_start": 10.874,
+      "global_start": 21.426,
+      "global_end": 21.426
+    },
+    {
+      "word": "chezال已經",
+      "local_start": 10.874,
+      "global_start": 21.426,
+      "global_end": 21.426
+    },
+    {
+      "word": "نساعد",
+      "local_start": 10.874,
+      "global_start": 21.426,
+      "global_end": 21.426
+    },
+    {
+      "word": "سنانا",
+      "local_start": 10.874,
+      "global_start": 21.426,
+      "global_end": 21.426
+    },
+    {
+      "word": "زاله",
+      "local_start": 10.874,
+      "global_start": 21.426,
+      "global_end": 21.426
+    },
+    {
+      "word": "مي",
+      "local_start": 10.908,
+      "global_start": 21.46,
+      "global_end": 21.66
+    },
+    {
+      "word": "شا",
+      "local_start": 11.108,
+      "global_start": 21.66,
+      "global_end": 21.78
+    },
+    {
+      "word": "Guys",
+      "local_start": 11.228,
+      "global_start": 21.78,
+      "global_end": 21.96
+    },
+    {
+      "word": "informing",
+      "local_start": 11.748,
+      "global_start": 22.3,
+      "global_end": 22.8
+    },
+    {
+      "word": "آهaden",
+      "local_start": 12.248,
+      "global_start": 22.8,
+      "global_end": 22.98
+    },
+    {
+      "word": "برتمهی",
+      "local_start": 12.428,
+      "global_start": 22.98,
+      "global_end": 23.64
+    },
+    {
+      "word": "admired",
+      "local_start": 13.088,
+      "global_start": 23.64,
+      "global_end": 24.12
+    },
+    {
+      "word": "آز",
+      "local_start": 13.568,
+      "global_start": 24.12,
+      "global_end": 24.22
+    },
+    {
+      "word": "سالزی",
+      "local_start": 13.668,
+      "global_start": 24.22,
+      "global_end": 24.74
+    },
+    {
+      "word": "برئةونی،",
+      "local_start": 14.188,
+      "global_start": 24.74,
+      "global_end": 25.12
+    },
+    {
+      "word": "إیی",
+      "local_start": 14.568,
+      "global_start": 25.12,
+      "global_end": 25.12
+    },
+    {
+      "word": "است",
+      "local_start": 14.568,
+      "global_start": 25.12,
+      "global_end": 25.12
+    },
+    {
+      "word": "مدرقوهطчик",
+      "local_start": 14.568,
+      "global_start": 25.12,
+      "global_end": 25.12
+    },
+    {
+      "word": "از",
+      "local_start": 14.568,
+      "global_start": 25.12,
+      "global_end": 25.12
+    },
+    {
+      "word": "يزيد",
+      "local_start": 14.568,
+      "global_start": 25.12,
+      "global_end": 25.12
+    },
+    {
+      "word": "شاری",
+      "local_start": 14.568,
+      "global_start": 25.12,
+      "global_end": 25.12
+    },
+    {
+      "word": "او",
+      "local_start": 14.568,
+      "global_start": 25.12,
+      "global_end": 25.12
+    },
+    {
+      "word": "رائد",
+      "local_start": 14.568,
+      "global_start": 25.12,
+      "global_end": 25.12
+    },
+    {
+      "word": "عبون",
+      "local_start": 14.568,
+      "global_start": 25.12,
+      "global_end": 25.18
+    },
+    {
+      "word": "برئیی",
+      "local_start": 14.628,
+      "global_start": 25.18,
+      "global_end": 25.62
+    },
+    {
+      "word": "بآ��لی",
+      "local_start": 15.068,
+      "global_start": 25.62,
+      "global_end": 25.62
+    }
+  ],
+  "exp18_03_rule2": [
+    {
+      "word": "قانون",
+      "local_start": 0.0,
+      "global_start": 25.849,
+      "global_end": 26.209
+    },
+    {
+      "word": "دو",
+      "local_start": 0.36,
+      "global_start": 26.209,
+      "global_end": 26.529
+    },
+    {
+      "word": "بمهر",
+      "local_start": 0.68,
+      "global_start": 26.529,
+      "global_end": 27.269
+    },
+    {
+      "word": "فالی",
+      "local_start": 1.42,
+      "global_start": 27.269,
+      "global_end": 27.649
+    },
+    {
+      "word": "اخارش",
+      "local_start": 1.8,
+      "global_start": 27.649,
+      "global_end": 28.149
+    },
+    {
+      "word": "یک",
+      "local_start": 2.3,
+      "global_start": 28.149,
+      "global_end": 28.329
+    },
+    {
+      "word": "این",
+      "local_start": 2.48,
+      "global_start": 28.329,
+      "global_end": 28.669
+    },
+    {
+      "word": "نا",
+      "local_start": 2.82,
+      "global_start": 28.669,
+      "global_end": 28.829
+    },
+    {
+      "word": "خاناداش",
+      "local_start": 2.98,
+      "global_start": 28.829,
+      "global_end": 29.369
+    },
+    {
+      "word": "قابلاز",
+      "local_start": 3.52,
+      "global_start": 29.369,
+      "global_end": 29.969
+    },
+    {
+      "word": "این",
+      "local_start": 4.12,
+      "global_start": 29.969,
+      "global_end": 30.149
+    },
+    {
+      "word": "شیونی",
+      "local_start": 4.3,
+      "global_start": 30.149,
+      "global_end": 30.609
+    },
+    {
+      "word": "هز",
+      "local_start": 4.76,
+      "global_start": 30.609,
+      "global_end": 30.969
+    },
+    {
+      "word": "بمشه",
+      "local_start": 5.12,
+      "global_start": 30.969,
+      "global_end": 31.309
+    },
+    {
+      "word": "پاس",
+      "local_start": 5.46,
+      "global_start": 31.309,
+      "global_end": 31.709
+    },
+    {
+      "word": "موامو",
+      "local_start": 5.86,
+      "global_start": 31.709,
+      "global_end": 32.069
+    },
+    {
+      "word": "یعظال",
+      "local_start": 6.22,
+      "global_start": 32.069,
+      "global_end": 32.449
+    },
+    {
+      "word": "هل",
+      "local_start": 6.6,
+      "global_start": 32.449,
+      "global_end": 32.629
+    },
+    {
+      "word": "شود",
+      "local_start": 6.78,
+      "global_start": 32.629,
+      "global_end": 32.789
+    },
+    {
+      "word": "رائیت",
+      "local_start": 6.94,
+      "global_start": 32.789,
+      "global_end": 33.489
+    },
+    {
+      "word": "مشهر",
+      "local_start": 7.64,
+      "global_start": 33.489,
+      "global_end": 33.829
+    },
+    {
+      "word": "رائیتینک",
+      "local_start": 7.98,
+      "global_start": 33.829,
+      "global_end": 34.309
+    },
+    {
+      "word": "فقط",
+      "local_start": 8.46,
+      "global_start": 34.309,
+      "global_end": 34.649
+    },
+    {
+      "word": "بایکتی",
+      "local_start": 8.8,
+      "global_start": 34.649,
+      "global_end": 35.209
+    },
+    {
+      "word": "مثل",
+      "local_start": 9.36,
+      "global_start": 35.209,
+      "global_end": 35.649
+    },
+    {
+      "word": "لیف",
+      "local_start": 9.8,
+      "global_start": 35.649,
+      "global_end": 36.129
+    },
+    {
+      "word": "مشهل",
+      "local_start": 10.28,
+      "global_start": 36.129,
+      "global_end": 36.589
+    },
+    {
+      "word": "لیفینک",
+      "local_start": 10.74,
+      "global_start": 36.589,
+      "global_end": 37.029
+    },
+    {
+      "word": "ومیک",
+      "local_start": 11.18,
+      "global_start": 37.029,
+      "global_end": 37.469
+    },
+    {
+      "word": "مشهم",
+      "local_start": 11.62,
+      "global_start": 37.469,
+      "global_end": 37.869
+    },
+    {
+      "word": "میکنک",
+      "local_start": 12.02,
+      "global_start": 37.869,
+      "global_end": 38.369
+    },
+    {
+      "word": "حبا",
+      "local_start": 12.52,
+      "global_start": 38.369,
+      "global_end": 38.729
+    },
+    {
+      "word": "سباش",
+      "local_start": 12.88,
+      "global_start": 38.729,
+      "global_end": 38.909
+    },
+    {
+      "word": "اگه",
+      "local_start": 13.06,
+      "global_start": 38.909,
+      "global_end": 39.169
+    },
+    {
+      "word": "دو",
+      "local_start": 13.32,
+      "global_start": 39.169,
+      "global_end": 39.349
+    },
+    {
+      "word": "تائی",
+      "local_start": 13.5,
+      "global_start": 39.349,
+      "global_end": 39.669
+    },
+    {
+      "word": "داشنیس",
+      "local_start": 13.82,
+      "global_start": 39.669,
+      "global_end": 40.049
+    },
+    {
+      "word": "لی",
+      "local_start": 14.2,
+      "global_start": 40.049,
+      "global_end": 40.209
+    },
+    {
+      "word": "سی",
+      "local_start": 14.36,
+      "global_start": 40.209,
+      "global_end": 40.629
+    },
+    {
+      "word": "هیچی",
+      "local_start": 14.78,
+      "global_start": 40.629,
+      "global_end": 41.049
+    },
+    {
+      "word": "هز",
+      "local_start": 15.2,
+      "global_start": 41.049,
+      "global_end": 41.229
+    },
+    {
+      "word": "بمشهد",
+      "local_start": 15.38,
+      "global_start": 41.229,
+      "global_end": 41.589
+    },
+    {
+      "word": "ومشه",
+      "local_start": 15.74,
+      "global_start": 41.589,
+      "global_end": 41.849
+    },
+    {
+      "word": "سیینک",
+      "local_start": 16.0,
+      "global_start": 41.849,
+      "global_end": 42.549
+    }
+  ],
+  "exp18_04_rule3": [
+    {
+      "word": "ارانون",
+      "local_start": 0.0,
+      "global_start": 42.775,
+      "global_end": 43.075
+    },
+    {
+      "word": "سبون",
+      "local_start": 0.3,
+      "global_start": 43.075,
+      "global_end": 43.675
+    },
+    {
+      "word": "رانون",
+      "local_start": 0.9,
+      "global_start": 43.675,
+      "global_end": 44.215
+    },
+    {
+      "word": "سندوی",
+      "local_start": 1.44,
+      "global_start": 44.215,
+      "global_end": 44.735
+    },
+    {
+      "word": "چیه",
+      "local_start": 1.96,
+      "global_start": 44.735,
+      "global_end": 44.995
+    },
+    {
+      "word": "حوروف",
+      "local_start": 2.22,
+      "global_start": 44.995,
+      "global_end": 45.395
+    },
+    {
+      "word": "توی",
+      "local_start": 2.62,
+      "global_start": 45.395,
+      "global_end": 45.795
+    },
+    {
+      "word": "فیل",
+      "local_start": 3.02,
+      "global_start": 45.795,
+      "global_end": 45.995
+    },
+    {
+      "word": "که",
+      "local_start": 3.22,
+      "global_start": 45.995,
+      "global_end": 46.175
+    },
+    {
+      "word": "کهی",
+      "local_start": 3.4,
+      "global_start": 46.175,
+      "global_end": 46.395
+    },
+    {
+      "word": "یک",
+      "local_start": 3.62,
+      "global_start": 46.395,
+      "global_end": 46.595
+    },
+    {
+      "word": "برشی",
+      "local_start": 3.82,
+      "global_start": 46.595,
+      "global_end": 47.255
+    },
+    {
+      "word": "اکی",
+      "local_start": 4.48,
+      "global_start": 47.255,
+      "global_end": 47.535
+    },
+    {
+      "word": "سهر",
+      "local_start": 4.76,
+      "global_start": 47.535,
+      "global_end": 47.815
+    },
+    {
+      "word": "فاقرش",
+      "local_start": 5.04,
+      "global_start": 47.815,
+      "global_end": 48.315
+    },
+    {
+      "word": "بیسده",
+      "local_start": 5.54,
+      "global_start": 48.315,
+      "global_end": 48.795
+    },
+    {
+      "word": "سداده",
+      "local_start": 6.02,
+      "global_start": 48.795,
+      "global_end": 49.295
+    },
+    {
+      "word": "بیسده",
+      "local_start": 6.52,
+      "global_start": 49.295,
+      "global_end": 49.835
+    },
+    {
+      "word": "بود",
+      "local_start": 7.06,
+      "global_start": 49.835,
+      "global_end": 49.995
+    },
+    {
+      "word": "هت",
+      "local_start": 7.367,
+      "global_start": 50.142,
+      "global_end": 50.522
+    },
+    {
+      "word": "دو",
+      "local_start": 7.747,
+      "global_start": 50.522,
+      "global_end": 51.142
+    },
+    {
+      "word": "بلمشه",
+      "local_start": 8.367,
+      "global_start": 51.142,
+      "global_end": 51.522
+    },
+    {
+      "word": "مستلس",
+      "local_start": 8.747,
+      "global_start": 51.522,
+      "global_end": 52.102
+    },
+    {
+      "word": "سیت",
+      "local_start": 9.327,
+      "global_start": 52.102,
+      "global_end": 52.402
+    },
+    {
+      "word": "یک",
+      "local_start": 9.627,
+      "global_start": 52.402,
+      "global_end": 52.822
+    },
+    {
+      "word": "سیدادار",
+      "local_start": 10.047,
+      "global_start": 52.822,
+      "global_end": 53.202
+    },
+    {
+      "word": "باستیدت",
+      "local_start": 10.427,
+      "global_start": 53.202,
+      "global_end": 53.602
+    },
+    {
+      "word": "بیستا",
+      "local_start": 10.827,
+      "global_start": 53.602,
+      "global_end": 53.942
+    },
+    {
+      "word": "پاستی",
+      "local_start": 11.167,
+      "global_start": 53.942,
+      "global_end": 54.662
+    },
+    {
+      "word": "دو",
+      "local_start": 11.887,
+      "global_start": 54.662,
+      "global_end": 54.922
+    },
+    {
+      "word": "بلمشه",
+      "local_start": 12.147,
+      "global_start": 54.922,
+      "global_end": 55.202
+    },
+    {
+      "word": "ومشه",
+      "local_start": 12.427,
+      "global_start": 55.202,
+      "global_end": 55.422
+    },
+    {
+      "word": "سیتنگ",
+      "local_start": 12.647,
+      "global_start": 55.422,
+      "global_end": 56.002
+    },
+    {
+      "word": "مستلرون",
+      "local_start": 13.227,
+      "global_start": 56.002,
+      "global_end": 56.742
+    },
+    {
+      "word": "مشهر",
+      "local_start": 13.967,
+      "global_start": 56.742,
+      "global_end": 57.162
+    },
+    {
+      "word": "رانگ",
+      "local_start": 14.387,
+      "global_start": 57.162,
+      "global_end": 57.502
+    },
+    {
+      "word": "وست",
+      "local_start": 14.813,
+      "global_start": 57.588,
+      "global_end": 57.928
+    },
+    {
+      "word": "سویم",
+      "local_start": 15.153,
+      "global_start": 57.928,
+      "global_end": 58.148
+    },
+    {
+      "word": "میشه",
+      "local_start": 15.373,
+      "global_start": 58.148,
+      "global_end": 58.468
+    },
+    {
+      "word": "سویمیگ.",
+      "local_start": 15.693,
+      "global_start": 58.468,
+      "global_end": 59.028
+    },
+    {
+      "word": "فکمی",
+      "local_start": 16.453,
+      "global_start": 59.228,
+      "global_end": 59.828
+    },
+    {
+      "word": "کونی",
+      "local_start": 17.053,
+      "global_start": 59.828,
+      "global_end": 60.048
+    },
+    {
+      "word": "ها",
+      "local_start": 17.273,
+      "global_start": 60.048,
+      "global_end": 60.148
+    },
+    {
+      "word": "فیلین",
+      "local_start": 17.373,
+      "global_start": 60.148,
+      "global_end": 60.548
+    },
+    {
+      "word": "شکلی",
+      "local_start": 17.773,
+      "global_start": 60.548,
+      "global_end": 60.848
+    },
+    {
+      "word": "بود",
+      "local_start": 18.073,
+      "global_start": 60.848,
+      "global_end": 60.928
+    },
+    {
+      "word": "دوبیمشه",
+      "local_start": 18.153,
+      "global_start": 60.928,
+      "global_end": 61.428
+    },
+    {
+      "word": "نا",
+      "local_start": 18.653,
+      "global_start": 61.428,
+      "global_end": 62.188
+    },
+    {
+      "word": "این",
+      "local_start": 19.413,
+      "global_start": 62.188,
+      "global_end": 62.788
+    },
+    {
+      "word": "ستتتالی",
+      "local_start": 20.013,
+      "global_start": 62.788,
+      "global_end": 63.408
+    },
+    {
+      "word": "امتانی",
+      "local_start": 20.633,
+      "global_start": 63.408,
+      "global_end": 63.888
+    },
+    {
+      "word": "رون",
+      "local_start": 21.113,
+      "global_start": 63.888,
+      "global_end": 64.008
+    },
+    {
+      "word": "نابی",
+      "local_start": 21.233,
+      "global_start": 64.008,
+      "global_end": 64.348
+    },
+    {
+      "word": "نی",
+      "local_start": 21.573,
+      "global_start": 64.348,
+      "global_end": 64.548
+    },
+    {
+      "word": "نوم",
+      "local_start": 21.773,
+      "global_start": 64.548,
+      "global_end": 64.808
+    },
+    {
+      "word": "رات",
+      "local_start": 22.033,
+      "global_start": 64.808,
+      "global_end": 64.968
+    },
+    {
+      "word": "می",
+      "local_start": 22.193,
+      "global_start": 64.968,
+      "global_end": 65.068
+    },
+    {
+      "word": "پره",
+      "local_start": 22.293,
+      "global_start": 65.068,
+      "global_end": 65.288
+    }
+  ],
+  "exp18_05_traps": [
+    {
+      "word": "تالی",
+      "local_start": 0.0,
+      "global_start": 65.509,
+      "global_end": 65.849
+    },
+    {
+      "word": "ههوال.",
+      "local_start": 0.34,
+      "global_start": 65.849,
+      "global_end": 66.129
+    },
+    {
+      "word": "اگه",
+      "local_start": 0.92,
+      "global_start": 66.429,
+      "global_end": 66.589
+    },
+    {
+      "word": "دتستدادار",
+      "local_start": 1.08,
+      "global_start": 66.589,
+      "global_end": 67.089
+    },
+    {
+      "word": "کنار",
+      "local_start": 1.58,
+      "global_start": 67.089,
+      "global_end": 67.269
+    },
+    {
+      "word": "هم",
+      "local_start": 1.76,
+      "global_start": 67.269,
+      "global_end": 67.429
+    },
+    {
+      "word": "داشتیمیس",
+      "local_start": 1.92,
+      "global_start": 67.429,
+      "global_end": 67.909
+    },
+    {
+      "word": "لرود",
+      "local_start": 2.4,
+      "global_start": 67.909,
+      "global_end": 68.249
+    },
+    {
+      "word": "دوبل",
+      "local_start": 2.74,
+      "global_start": 68.249,
+      "global_end": 68.649
+    },
+    {
+      "word": "نمشه",
+      "local_start": 3.14,
+      "global_start": 68.649,
+      "global_end": 68.989
+    },
+    {
+      "word": "مشر",
+      "local_start": 3.48,
+      "global_start": 68.989,
+      "global_end": 69.369
+    },
+    {
+      "word": "ریدینگ.",
+      "local_start": 3.86,
+      "global_start": 69.369,
+      "global_end": 69.889
+    },
+    {
+      "word": "تالی",
+      "local_start": 4.68,
+      "global_start": 70.189,
+      "global_end": 70.329
+    },
+    {
+      "word": "دوبمه",
+      "local_start": 4.82,
+      "global_start": 70.329,
+      "global_end": 70.869
+    },
+    {
+      "word": "رفید",
+      "local_start": 5.36,
+      "global_start": 70.869,
+      "global_end": 71.189
+    },
+    {
+      "word": "عبلیو",
+      "local_start": 5.68,
+      "global_start": 71.189,
+      "global_end": 71.629
+    },
+    {
+      "word": "ایک",
+      "local_start": 6.12,
+      "global_start": 71.629,
+      "global_end": 71.869
+    },
+    {
+      "word": "وعی",
+      "local_start": 6.36,
+      "global_start": 71.869,
+      "global_end": 72.249
+    },
+    {
+      "word": "هیش",
+      "local_start": 6.74,
+      "global_start": 72.249,
+      "global_end": 72.489
+    },
+    {
+      "word": "واخدوبلنیمشن",
+      "local_start": 6.98,
+      "global_start": 72.489,
+      "global_end": 73.089
+    },
+    {
+      "word": "فاز",
+      "local_start": 7.58,
+      "global_start": 73.089,
+      "global_end": 73.429
+    },
+    {
+      "word": "پلیمش",
+      "local_start": 7.92,
+      "global_start": 73.429,
+      "global_end": 73.889
+    },
+    {
+      "word": "پلیم",
+      "local_start": 8.38,
+      "global_start": 73.889,
+      "global_end": 74.369
+    },
+    {
+      "word": "وفیکس",
+      "local_start": 8.86,
+      "global_start": 74.369,
+      "global_end": 74.889
+    },
+    {
+      "word": "مشف",
+      "local_start": 9.38,
+      "global_start": 74.889,
+      "global_end": 75.089
+    },
+    {
+      "word": "فکس",
+      "local_start": 9.58,
+      "global_start": 75.089,
+      "global_end": 75.329
+    },
+    {
+      "word": "دینگ.",
+      "local_start": 9.82,
+      "global_start": 75.329,
+      "global_end": 75.669
+    },
+    {
+      "word": "تالیی",
+      "local_start": 10.42,
+      "global_start": 75.929,
+      "global_end": 76.189
+    },
+    {
+      "word": "سبوه.",
+      "local_start": 10.68,
+      "global_start": 76.189,
+      "global_end": 76.529
+    },
+    {
+      "word": "حافی",
+      "local_start": 11.16,
+      "global_start": 76.669,
+      "global_end": 76.949
+    },
+    {
+      "word": "ویموری",
+      "local_start": 11.44,
+      "global_start": 76.949,
+      "global_end": 77.389
+    },
+    {
+      "word": "آینجی",
+      "local_start": 11.88,
+      "global_start": 77.389,
+      "global_end": 77.789
+    },
+    {
+      "word": "هرگیز",
+      "local_start": 12.28,
+      "global_start": 77.789,
+      "global_end": 78.249
+    },
+    {
+      "word": "هاز",
+      "local_start": 12.74,
+      "global_start": 78.249,
+      "global_end": 78.409
+    },
+    {
+      "word": "نمشه",
+      "local_start": 12.9,
+      "global_start": 78.409,
+      "global_end": 78.809
+    },
+    {
+      "word": "فاز",
+      "local_start": 13.3,
+      "global_start": 78.809,
+      "global_end": 79.089
+    },
+    {
+      "word": "دادیمشه",
+      "local_start": 13.58,
+      "global_start": 79.089,
+      "global_end": 79.609
+    },
+    {
+      "word": "استدینگ.",
+      "local_start": 14.1,
+      "global_start": 79.609,
+      "global_end": 80.069
+    }
+  ],
+  "exp18_06_cta": [
+    {
+      "word": "این",
+      "local_start": 0.0,
+      "global_start": 80.307,
+      "global_end": 80.487
+    },
+    {
+      "word": "خلال",
+      "local_start": 0.18,
+      "global_start": 80.487,
+      "global_end": 80.707
+    },
+    {
+      "word": "سیشع",
+      "local_start": 0.4,
+      "global_start": 80.707,
+      "global_end": 81.067
+    },
+    {
+      "word": "بیم",
+      "local_start": 0.76,
+      "global_start": 81.067,
+      "global_end": 81.187
+    },
+    {
+      "word": "تان",
+      "local_start": 0.88,
+      "global_start": 81.187,
+      "global_end": 81.327
+    },
+    {
+      "word": "رحمین",
+      "local_start": 1.02,
+      "global_start": 81.327,
+      "global_end": 81.847
+    },
+    {
+      "word": "آلان",
+      "local_start": 1.54,
+      "global_start": 81.847,
+      "global_end": 82.227
+    },
+    {
+      "word": "سیف",
+      "local_start": 1.92,
+      "global_start": 82.227,
+      "global_end": 82.407
+    },
+    {
+      "word": "کون",
+      "local_start": 2.1,
+      "global_start": 82.407,
+      "global_end": 82.527
+    },
+    {
+      "word": "هل",
+      "local_start": 2.22,
+      "global_start": 82.527,
+      "global_end": 82.847
+    },
+    {
+      "word": "اتعادی",
+      "local_start": 2.54,
+      "global_start": 82.847,
+      "global_end": 83.167
+    },
+    {
+      "word": "فرات",
+      "local_start": 2.86,
+      "global_start": 83.167,
+      "global_end": 83.387
+    },
+    {
+      "word": "آینجی",
+      "local_start": 3.08,
+      "global_start": 83.387,
+      "global_end": 83.847
+    },
+    {
+      "word": "تکی",
+      "local_start": 3.54,
+      "global_start": 83.847,
+      "global_end": 84.307
+    },
+    {
+      "word": "این",
+      "local_start": 4.0,
+      "global_start": 84.307,
+      "global_end": 84.507
+    },
+    {
+      "word": "اخانا",
+      "local_start": 4.2,
+      "global_start": 84.507,
+      "global_end": 84.807
+    },
+    {
+      "word": "حاسمیشه",
+      "local_start": 4.5,
+      "global_start": 84.807,
+      "global_end": 85.407
+    },
+    {
+      "word": "که",
+      "local_start": 5.1,
+      "global_start": 85.407,
+      "global_end": 85.767
+    },
+    {
+      "word": "تحسان",
+      "local_start": 5.46,
+      "global_start": 85.767,
+      "global_end": 86.167
+    },
+    {
+      "word": "دیوی",
+      "local_start": 5.86,
+      "global_start": 86.167,
+      "global_end": 86.347
+    },
+    {
+      "word": "چی",
+      "local_start": 6.04,
+      "global_start": 86.347,
+      "global_end": 86.467
+    },
+    {
+      "word": "دوبیمیشه",
+      "local_start": 6.16,
+      "global_start": 86.467,
+      "global_end": 86.927
+    },
+    {
+      "word": "هلانا",
+      "local_start": 6.62,
+      "global_start": 86.927,
+      "global_end": 87.427
+    },
+    {
+      "word": "باتی",
+      "local_start": 7.12,
+      "global_start": 87.427,
+      "global_end": 87.607
+    },
+    {
+      "word": "تور",
+      "local_start": 7.3,
+      "global_start": 87.607,
+      "global_end": 87.707
+    },
+    {
+      "word": "ام",
+      "local_start": 7.4,
+      "global_start": 87.707,
+      "global_end": 88.087
+    },
+    {
+      "word": "لایدرس",
+      "local_start": 7.78,
+      "global_start": 88.087,
+      "global_end": 88.467
+    },
+    {
+      "word": "استطف",
+      "local_start": 8.16,
+      "global_start": 88.467,
+      "global_end": 88.807
+    },
+    {
+      "word": "بازعی",
+      "local_start": 8.5,
+      "global_start": 88.807,
+      "global_end": 89.087
+    },
+    {
+      "word": "آینجی",
+      "local_start": 8.78,
+      "global_start": 89.087,
+      "global_end": 89.447
+    },
+    {
+      "word": "که",
+      "local_start": 9.14,
+      "global_start": 89.447,
+      "global_end": 89.567
+    },
+    {
+      "word": "دمه",
+      "local_start": 9.26,
+      "global_start": 89.567,
+      "global_end": 89.787
+    },
+    {
+      "word": "ای",
+      "local_start": 9.48,
+      "global_start": 89.787,
+      "global_end": 90.127
+    },
+    {
+      "word": "بی",
+      "local_start": 9.82,
+      "global_start": 90.127,
+      "global_end": 90.487
+    },
+    {
+      "word": "یاسی",
+      "local_start": 10.18,
+      "global_start": 90.487,
+      "global_end": 91.027
+    },
+    {
+      "word": "جاو",
+      "local_start": 10.72,
+      "global_start": 91.027,
+      "global_end": 91.367
+    },
+    {
+      "word": "بشقان",
+      "local_start": 11.06,
+      "global_start": 91.367,
+      "global_end": 91.667
+    },
+    {
+      "word": "کن",
+      "local_start": 11.36,
+      "global_start": 91.667,
+      "global_end": 91.807
+    },
+    {
+      "word": "بیفر",
+      "local_start": 11.5,
+      "global_start": 91.807,
+      "global_end": 92.267
+    },
+    {
+      "word": "ساریهام",
+      "local_start": 11.96,
+      "global_start": 92.267,
+      "global_end": 92.607
+    },
+    {
+      "word": "کلال",
+      "local_start": 12.3,
+      "global_start": 92.607,
+      "global_end": 92.807
+    },
+    {
+      "word": "سید",
+      "local_start": 12.5,
+      "global_start": 92.807,
+      "global_end": 93.047
+    },
+    {
+      "word": "وفال",
+      "local_start": 12.74,
+      "global_start": 93.047,
+      "global_end": 93.327
+    },
+    {
+      "word": "اکون",
+      "local_start": 13.02,
+      "global_start": 93.327,
+      "global_end": 93.447
+    },
+    {
+      "word": "که",
+      "local_start": 13.14,
+      "global_start": 93.447,
+      "global_end": 93.587
+    },
+    {
+      "word": "ویدوی",
+      "local_start": 13.28,
+      "global_start": 93.587,
+      "global_end": 93.867
+    },
+    {
+      "word": "باتی",
+      "local_start": 13.56,
+      "global_start": 93.867,
+      "global_end": 94.187
+    },
+    {
+      "word": "تحلی",
+      "local_start": 13.88,
+      "global_start": 94.187,
+      "global_end": 94.467
+    },
+    {
+      "word": "های",
+      "local_start": 14.16,
+      "global_start": 94.467,
+      "global_end": 94.627
+    },
+    {
+      "word": "حالی",
+      "local_start": 14.32,
+      "global_start": 94.627,
+      "global_end": 94.807
+    },
+    {
+      "word": "از",
+      "local_start": 14.5,
+      "global_start": 94.807,
+      "global_end": 94.867
+    },
+    {
+      "word": "دم",
+      "local_start": 14.56,
+      "global_start": 94.867,
+      "global_end": 94.967
+    },
+    {
+      "word": "راریه",
+      "local_start": 14.66,
+      "global_start": 94.967,
+      "global_end": 95.187
+    }
+  ]
+}

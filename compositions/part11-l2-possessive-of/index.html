@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>قسمت ۱۱ — مالکیت اشیاء با of (پایه نهم درس ۲)</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight:900; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Bold.ttf') format('truetype'); font-weight:700; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  width:1080px; height:1920px; overflow:hidden; background:#0F8A4B;
+  font-family:'Vazirmatn',sans-serif; -webkit-font-smoothing:antialiased;
+}
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+
+.en { font-family:'Andika','Vazirmatn',sans-serif; direction:ltr !important; unicode-bidi:isolate; }
+.fa { font-family:'Vazirmatn',sans-serif; direction:rtl !important; unicode-bidi:isolate; }
+.ltr-row { display:flex; flex-direction:row; align-items:center; justify-content:center; direction:ltr !important; unicode-bidi:isolate; }
+.rtl-row { display:flex; flex-direction:row; align-items:center; justify-content:center; direction:rtl !important; unicode-bidi:isolate; }
+
+#bg-layer { position:absolute; inset:0; overflow:hidden; z-index:1; pointer-events:none; }
+#bg-grad { position:absolute; inset:0; }
+#bg-rays {
+  position:absolute; left:50%; top:44%; width:2400px; height:2400px;
+  transform:translate(-50%,-50%); transform-origin:50% 50%; opacity:0.18;
+}
+#bg-ring {
+  position:absolute; left:50%; top:44%; width:820px; height:820px;
+  transform:translate(-50%,-50%); border-radius:50%;
+  border:18px solid rgba(255,255,255,0.14);
+  box-shadow:0 0 110px rgba(255,255,255,0.16) inset, 0 0 90px rgba(255,255,255,0.12);
+}
+#bg-dots {
+  position:absolute; left:0; top:0; width:560px; height:520px;
+  background-image:radial-gradient(rgba(255,255,255,0.26) 4px, transparent 4px);
+  background-size:32px 32px;
+  -webkit-mask-image:radial-gradient(circle at 12% 12%, black 25%, transparent 78%);
+  mask-image:radial-gradient(circle at 12% 12%, black 25%, transparent 78%);
+}
+#bg-yellow-bar {
+  position:absolute; left:-80px; right:-80px; bottom:112px; height:32px;
+  background:#FACC15; border-top:4px solid #111111; border-bottom:4px solid #111111;
+  transform:rotate(-2.2deg); opacity:0.95;
+}
+#top-progress {
+  position:absolute; top:0; left:0; height:12px; background:#FACC15;
+  z-index:80; border-bottom:3px solid #111111;
+}
+#ae-header {
+  position:absolute; top:74px; left:60px; right:60px;
+  display:flex; justify-content:space-between; align-items:center; direction:rtl; z-index:70;
+}
+#ae-chapter {
+  font-size:28px; font-weight:900;
+  background:#111111; color:#FFFFFF; padding:10px 26px;
+  border:4px solid #111111; border-radius:999px; box-shadow:0 5px 0 rgba(0,0,0,0.32);
+}
+#ae-index {
+  font-size:26px; font-weight:900;
+  background:#FACC15; color:#111111; padding:10px 24px;
+  border:4px solid #111111; border-radius:999px; box-shadow:0 5px 0 rgba(0,0,0,0.32);
+}
+#scene-layer { position:absolute; inset:0; z-index:10; }
+
+.card {
+  position:absolute; background:#FFFFFF; border:6px solid #111111;
+  border-radius:36px; box-shadow:0 14px 0 rgba(17,17,17,0.92);
+}
+.wblock {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:14px 28px; border-radius:22px;
+  font-family:'Andika',sans-serif; font-weight:700; line-height:1.08;
+  border:5px solid #111111; box-shadow:0 8px 0 #111111;
+  direction:ltr !important; unicode-bidi:isolate; white-space:nowrap;
+}
+.wblock-fa {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:14px 30px; border-radius:22px;
+  font-family:'Vazirmatn',sans-serif; font-weight:900; line-height:1.15;
+  border:5px solid #111111; box-shadow:0 8px 0 #111111;
+  direction:rtl !important; unicode-bidi:isolate; white-space:nowrap;
+}
+.wb-blue { background:#2563EB; color:#FFFFFF; }
+.wb-red  { background:#FF2E63; color:#FFFFFF; }
+.wb-org  { background:#FF7A00; color:#FFFFFF; }
+.wb-grn  { background:#16A34A; color:#FFFFFF; }
+.wb-gold { background:#FACC15; color:#111111; }
+.wb-purp { background:#7C3AED; color:#FFFFFF; }
+.wb-teal { background:#00A896; color:#FFFFFF; }
+.wb-ink  { background:#111111; color:#FFFFFF; }
+
+/* Flush snapped 's block attached right onto owner noun */
+.snap-pair {
+  display:inline-flex; flex-direction:row; align-items:center;
+  direction:ltr !important; unicode-bidi:isolate;
+}
+.snap-left {
+  border-top-right-radius:0 !important;
+  border-bottom-right-radius:0 !important;
+  border-right-width:3px !important;
+}
+.snap-right {
+  border-top-left-radius:0 !important;
+  border-bottom-left-radius:0 !important;
+  margin-left:-5px !important;
+  padding-left:18px !important;
+  padding-right:20px !important;
+}
+
+.pill-tag {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 28px; border-radius:999px;
+  border:4px solid #111111; box-shadow:0 6px 0 #111111;
+  font-weight:900; white-space:nowrap;
+}
+.step-badge {
+  position:absolute; top:-20px; left:50%; transform:translateX(-50%);
+  width:38px; height:38px; border-radius:50%;
+  background:#111111; color:#FACC15; border:3px solid #FFFFFF;
+  font-family:'Andika',sans-serif; font-weight:700; font-size:22px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 0 rgba(0,0,0,0.35);
+}
+
+.sub-bar {
+  position:absolute; left:48px; right:48px; bottom:248px;
+  text-align:center; direction:rtl; z-index:75;
+  font-size:35px; font-weight:900; line-height:1.5;
+}
+.sub-card {
+  display:inline-block; padding:14px 30px; border-radius:24px;
+  background:rgba(14,14,20,0.92); color:#FFFFFF;
+  border:4px solid #111111; box-shadow:0 8px 0 rgba(0,0,0,0.45);
+  max-width:950px;
+}
+.sub-en {
+  font-family:'Andika',sans-serif; direction:ltr !important; unicode-bidi:isolate;
+  font-weight:700; color:#FACC15; padding:0 8px;
+}
+.sub-hl { color:#FACC15; }
+
+#brand-mark {
+  position:absolute; bottom:166px; left:0; right:0;
+  text-align:center; z-index:76; pointer-events:none;
+}
+#brand-mark span {
+  display:inline-block; font-family:'Andika',sans-serif; font-weight:700;
+  font-size:30px; color:#FFFFFF; background:rgba(17,17,17,0.78);
+  padding:6px 24px; border-radius:999px; border:3px solid rgba(255,255,255,0.28);
+  letter-spacing:0.5px;
+}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-width="1080" data-height="1920" data-duration="151.789">
+  <audio id="audio-track" src="assets/audio/master-mix.mp3" preload="auto"></audio>
+
+  <div id="bg-layer">
+    <div id="bg-grad"></div>
+    <svg id="bg-rays" viewBox="-500 -500 1000 1000"></svg>
+    <div id="bg-ring"></div>
+    <div id="bg-dots"></div>
+    <div id="bg-yellow-bar"></div>
+  </div>
+
+  <div id="top-progress"></div>
+
+  <div id="ae-header">
+    <div id="ae-chapter">پایه نهم • درس ۲</div>
+    <div id="ae-index">قسمت ۱۱</div>
+  </div>
+
+  <div id="scene-layer"></div>
+
+  <div class="sub-bar"><div class="sub-card" id="sub-text"></div></div>
+  <div id="brand-mark"><span>@Prospect.pro</span></div>
+</div>
+
+<script>
+const DURATION = 151.789;
+const SUBS = [[0.12, 4.8, "قسمت قبلی برای آدم‌ها و حیوانات از [['s]] استفاده کردیم"], [4.8, 6.5, "مثل [[Ali's bag]] (کیفِ علی)"], [6.5, 9.65, "اما اگه بخوایم بگیم {{پایهٔ میز}} یا {{درِ کلاس}} چی؟"], [9.65, 11.3, "میز و کلاس که {{جون ندارن}}!"], [11.3, 15.15, "برای اشیاء بی‌جان دیگه [['s]] نمی‌زنیم؛"], [15.15, 17.8, "به‌جاش از کلمهٔ کوچکِ [[of]] استفاده می‌کنیم."], [17.99, 22.3, "خبر خوب؟ برعکسِ [['s]] که جاشون برعکس می‌شد،"], [22.3, 26.0, "با [[of]] ترتیبِ کلمه‌ها {{دقیقاً مثلِ فارسیه}}!"], [26.0, 28.05, "اول اون {{بخش یا جُزء}} رو می‌گیم،"], [28.05, 29.4, "بعد [[of]] می‌ذاریم،"], [29.4, 31.05, "بعد اسمِ {{کُل}} رو میاریم."], [31.05, 33.2, "به تلفظش هم خوب گوش بده:"], [33.2, 35.65, "این کلمه رو می‌خونیم {{آو}}، نه {{آف}}!"], [35.83, 37.85, "بیا قدم‌به‌قدم با هم بسازیم:"], [37.85, 39.25, "{{پایهٔ میز}}:"], [39.25, 41.35, "اول [[the leg]]،"], [41.35, 42.5, "بعد [[of]]،"], [42.5, 43.55, "بعد [[the table]]؛"], [43.55, 45.55, "می‌شه [[the leg of the table]]."], [45.69, 48.1, "توی جمله هم همین‌طوری می‌شینه؛ مثلاً:"], [48.1, 50.35, "[[The leg of the table is broken.]]"], [50.35, 52.45, "یعنی {{پایهٔ میز شکسته}}."], [52.61, 55.15, "مثال دوم: {{درِ کلاس}}."], [55.15, 57.3, "اول [[the door]]،"], [57.3, 58.65, "بعد [[of]]،"], [58.65, 60.05, "بعد [[the classroom]]؛"], [60.05, 62.05, "می‌شه [[the door of the classroom]]."], [62.19, 65.5, "مثلاً [[The door of the classroom is open.]]"], [65.5, 67.65, "یعنی {{درِ کلاس بازه}}."], [67.85, 70.35, "مثال سوم: {{چرخِ ماشین}}."], [70.35, 71.85, "اول [[the wheel]]،"], [71.85, 72.95, "بعد [[of]]،"], [72.95, 74.0, "بعد [[the car]]؛"], [74.0, 75.85, "می‌شه [[the wheel of the car]]."], [75.85, 79.5, "یادت نره برای هر دو طرف از [[the]] استفاده می‌کنیم."], [79.71, 83.1, "بیا هر دو تا رو کنار هم ببینیم تا قاطی نکنی:"], [83.1, 89.85, "آدم و حیوان ← [['s]]: [[Ali's bag]] و [[the cat's tail]]"], [89.85, 95.35, "اشیاء بی‌جان ← [[of]]: [[the leg of the table]]"], [95.35, 97.9, "پس هیچ‌وقت نمی‌گیم [[the table's leg]]؛"], [97.9, 99.95, "درستش می‌شه [[the leg of the table]]."], [100.14, 106.84, "تمرین ۱: {{پنجرهٔ اتاق}} به انگلیسی چی می‌شه؟"], [106.84, 108.84, "بلند بگو!"], [108.84, 114.35, "[[the window of the room]] — آفرین! اول پنجره، بعد [[of]]، بعد اتاق."], [114.57, 118.47, "تمرین ۲: {{سقفِ خونه}} چی می‌شه؟ (سقف = [[roof]])"], [118.47, 120.47, "بلند بگو!"], [120.47, 125.8, "[[the roof of the house]] — عالی! ترتیب دقیقاً مثلِ فارسی."], [126.04, 130.78, "تمرین ۳: کدومش درسته؟ [[the book's cover]] یا [[the cover of the book]]؟"], [130.78, 132.78, "کدومش درسته؟"], [132.78, 138.0, "[[the cover of the book]] — چون کتاب بی‌جانه، با [[of]] می‌گیم."], [138.22, 141.7, "مرور سریع: برای آدم‌ها و حیوانات ← [['s]]"], [141.7, 145.4, "برای اشیاء بی‌جان ← [[of]] (آو) با همون ترتیبِ فارسی"], [145.4, 149.15, "تو کامنت بنویس: {{رنگِ دیوار}} به انگلیسی چی می‌شه؟"], [149.15, 151.79, "برای قسمت‌های بعدی پیج رو فالو داشته باش!"]];
+
+(function buildRays() {
+  const svg = document.getElementById('bg-rays');
+  const n = 18;
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    const a1 = (i * 360 / n) * Math.PI / 180;
+    const a2 = ((i * 360 / n) + (180 / n) * 0.92) * Math.PI / 180;
+    const r = 680;
+    const x1 = (Math.cos(a1) * r).toFixed(1), y1 = (Math.sin(a1) * r).toFixed(1);
+    const x2 = (Math.cos(a2) * r).toFixed(1), y2 = (Math.sin(a2) * r).toFixed(1);
+    html += `<polygon points="0,0 ${x1},${y1} ${x2},${y2}" fill="#FFFFFF"/>`;
+  }
+  svg.innerHTML = html;
+})();
+
+const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
+const prog = (t, st, en) => clamp((t - st) / Math.max(0.001, en - st));
+const easeOutBack = (x) => {
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+};
+const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+const pop = (t, st, d=0.28) => t < st ? 0 : easeOutBack(clamp((t - st) / d));
+const lerp = (a, b, x) => a + (b - a) * x;
+
+function fmtSub(s) {
+  return s
+    .replace(/\[\[(.*?)\]\]/g, '<span class="sub-en">$1</span>')
+    .replace(/\{\{(.*?)\}\}/g, '<span class="sub-hl">$1</span>');
+}
+
+function svgArrow(x1, y1, cx, cy, x2, y2, p, color='#FACC15') {
+  if (p <= 0.01) return '';
+  const len = 600;
+  const dashOffset = (len * (1 - clamp(p))).toFixed(1);
+  // Compute arrowhead angle at end of quadratic bezier (tangent at t=1 is P2 - C)
+  const ang = Math.atan2(y2 - cy, x2 - cx) * 180 / Math.PI;
+  const headOp = clamp((p - 0.72) / 0.25);
+  return `
+    <svg style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;overflow:visible;z-index:25;" viewBox="0 0 1080 1920">
+      <path d="M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}" fill="none" stroke="#111111" stroke-width="18" stroke-linecap="round"
+            stroke-dasharray="${len}" stroke-dashoffset="${dashOffset}" />
+      <path d="M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round"
+            stroke-dasharray="${len}" stroke-dashoffset="${dashOffset}" />
+      <g transform="translate(${x2},${y2}) rotate(${ang})" opacity="${headOp}">
+        <polygon points="10,0 -22,-18 -14,0 -22,18" fill="${color}" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+      </g>
+    </svg>`;
+}
+
+function svgCheck(sz=64) {
+  return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" style="flex-shrink:0;">
+    <circle cx="50" cy="50" r="44" fill="#16A34A" stroke="#111" stroke-width="7"/>
+    <path d="M29 52 L44 67 L73 35" fill="none" stroke="#FFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+function svgCross(sz=64) {
+  return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" style="flex-shrink:0;">
+    <circle cx="50" cy="50" r="44" fill="#DC2626" stroke="#111" stroke-width="7"/>
+    <path d="M33 33 L67 67 M67 33 L33 67" fill="none" stroke="#FFF" stroke-width="11" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function renderBg(sceneKey, t) {
+  const grads = {
+    hook:    'radial-gradient(circle at 50% 35%, #22C55E 0%, #149E52 55%, #0B6A37 100%)',
+    rule:    'radial-gradient(circle at 50% 35%, #0EA5E9 0%, #0369A1 60%, #0C4A6E 100%)',
+    ex1:     'radial-gradient(circle at 50% 35%, #16A34A 0%, #0F7A3E 58%, #074C26 100%)',
+    ex2:     'radial-gradient(circle at 50% 35%, #0D9488 0%, #0F766E 58%, #134E4A 100%)',
+    ex3:     'radial-gradient(circle at 50% 35%, #2563EB 0%, #1D4ED8 58%, #1E3A8A 100%)',
+    compare: 'radial-gradient(circle at 50% 35%, #7C3AED 0%, #5B21B6 60%, #3B0764 100%)',
+    drills:  'radial-gradient(circle at 50% 35%, #EA580C 0%, #C2410C 58%, #7C2D12 100%)',
+    outro:   'radial-gradient(circle at 50% 35%, #16A34A 0%, #0F7A3E 58%, #052E16 100%)',
+  };
+  document.getElementById('bg-grad').style.background = grads[sceneKey] || grads.hook;
+  document.getElementById('bg-rays').style.transform = `translate(-50%,-50%) rotate(${(t * 9) % 360}deg)`;
+  document.getElementById('top-progress').style.width = `${clamp(t / DURATION) * 100}%`;
+}
+
+function renderSubtitle(t) {
+  const el = document.getElementById('sub-text');
+  let active = '';
+  for (let i = 0; i < SUBS.length; i++) {
+    if (t >= SUBS[i][0] && t < SUBS[i][1]) { active = SUBS[i][2]; break; }
+  }
+  if (!active) { el.style.opacity = '0'; return; }
+  el.style.opacity = '1';
+  el.innerHTML = fmtSub(active);
+}
+
+// =========================================================================
+// SCENE 1: HOOK (0.00 .. 17.99)
+// =========================================================================
+function renderHook(t) {
+  const scTitle = pop(t, 0.05, 0.34);
+  const scAli   = pop(t, 4.80, 0.30);
+  const scTable = pop(t, 6.60, 0.36);
+  const scCross = pop(t, 11.40, 0.30);
+  const scOf    = pop(t, 15.20, 0.36);
+  const bob     = Math.sin(t * 2.6) * 8;
+
+  return `
+    <div style="position:absolute;top:172px;left:0;right:0;text-align:center;transform:scale(${scTitle});">
+      <div class="pill-tag fa" style="background:#FACC15;color:#111;font-size:34px;">مالکیت اشیاء بی‌جان</div>
+      <div class="fa" style="margin-top:16px;font-size:74px;font-weight:900;color:#FFF;text-shadow:0 8px 0 #111;">
+        پایهٔ میز چی می‌شه؟
+      </div>
+    </div>
+
+    <!-- Recall Part 10: Ali's bag (snapped 's, strict LTR!) -->
+    <div style="position:absolute;top:405px;left:68px;right:68px;display:flex;justify-content:center;transform:scale(${scAli});opacity:${scAli>0?1:0};">
+      <div class="card" style="position:relative;padding:22px 36px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <div class="fa" style="font-size:28px;font-weight:900;color:#16A34A;">آدم و حیوان (قسمت ۱۰)</div>
+        <div class="ltr-row" style="gap:14px;">
+          <div class="snap-pair">
+            <div class="wblock wb-blue snap-left" style="font-size:48px;">Ali</div>
+            <div class="wblock wb-gold snap-right" style="font-size:48px;">'s</div>
+          </div>
+          <div class="wblock wb-grn" style="font-size:48px;">bag</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean wooden table PNG -->
+    <div style="position:absolute;top:635px;left:50%;transform:translateX(-50%) translateY(${bob}px) scale(${scTable});opacity:${scTable>0?1:0};">
+      <img src="assets/img/table.png" style="width:520px;height:520px;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,0.38));"/>
+    </div>
+
+    <!-- No 's for inanimate objects -> Big OF reveal! -->
+    <div style="position:absolute;top:1150px;left:60px;right:60px;display:flex;flex-direction:column;align-items:center;gap:22px;">
+      ${t < 15.10 ? `
+        <div style="transform:scale(${scCross});opacity:${scCross>0?1:0};">
+          <div class="ltr-row" style="gap:16px;background:#FFF;border:6px solid #111;border-radius:28px;padding:18px 34px;box-shadow:0 10px 0 #111;">
+            ${svgCross(58)}
+            <span class="en" style="font-size:48px;font-weight:700;color:#DC2626;text-decoration:line-through;text-decoration-thickness:6px;">the table's leg</span>
+          </div>
+        </div>
+      ` : `
+        <div style="transform:scale(${scOf});opacity:${scOf>0?1:0};display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <div class="fa" style="font-size:32px;font-weight:900;color:#FFF;text-shadow:0 4px 0 #111;">به‌جاش از این کلمه استفاده می‌کنیم:</div>
+          <div class="wblock wb-gold" style="font-size:96px;padding:18px 66px;border-radius:32px;">of</div>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+// =========================================================================
+// SCENE 2: RULE & PRONUNCIATION (17.99 .. 35.83)
+// Exact timestamps:
+// 17.99: خبر خوب چیه؟
+// 22.45: با of ترتیب کلمه‌ها دقیقاً مثل فارسیه!
+// 26.15: اول بخش یا جزء (1)
+// 28.21: بعد of (2)
+// 29.50: بعد اسمِ کُل (3)
+// 33.32: آو (34.37) نه آف (34.93)!
+// =========================================================================
+function renderRule(t) {
+  const scHead = pop(t, 18.02, 0.30);
+  const scFa   = pop(t, 22.45, 0.32);
+  const scP1   = pop(t, 26.15, 0.30);
+  const scOf   = pop(t, 28.21, 0.30);
+  const scP2   = pop(t, 29.50, 0.30);
+  const scPron = pop(t, 33.20, 0.32);
+  const scAv   = pop(t, 34.25, 0.25);
+  const scOff  = pop(t, 34.85, 0.25);
+
+  return `
+    <div style="position:absolute;top:176px;left:0;right:0;text-align:center;transform:scale(${scHead});">
+      <div class="pill-tag fa" style="background:#FACC15;color:#111;font-size:34px;">ترتیبِ کلمه‌ها با of</div>
+      <div class="fa" style="margin-top:16px;font-size:66px;font-weight:900;color:#FFF;text-shadow:0 7px 0 #111;">
+        دقیقاً مثلِ فارسی!
+      </div>
+    </div>
+
+    <!-- Persian RTL row (strict direction:rtl -> پایهٔ on RIGHT, میز on LEFT) -->
+    <div class="card" style="top:395px;left:64px;right:64px;padding:34px 28px;transform:scale(${scFa});opacity:${scFa>0?1:0};">
+      <div class="fa" style="text-align:center;font-size:30px;font-weight:900;color:#0369A1;margin-bottom:24px;">ترتیب در فارسی (راست به چپ ←)</div>
+      <div class="rtl-row" style="gap:24px;">
+        <div style="position:relative;">
+          <div class="step-badge">۱</div>
+          <div class="wblock-fa wb-blue" style="font-size:52px;">پایهٔ (جُزء)</div>
+        </div>
+        <div class="fa" style="font-size:44px;font-weight:900;color:#111;">←</div>
+        <div style="position:relative;">
+          <div class="step-badge">۲</div>
+          <div class="wblock-fa wb-grn" style="font-size:52px;">میز (کُل)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- English LTR row (strict direction:ltr -> the leg on LEFT, of in MIDDLE, the table on RIGHT) -->
+    <div class="card" style="top:695px;left:52px;right:52px;padding:38px 24px;opacity:${scP1>0?1:0};">
+      <div class="fa" style="text-align:center;font-size:30px;font-weight:900;color:#0F7A3E;margin-bottom:28px;">ترتیب در انگلیسی (چپ به راست →)</div>
+      <div class="ltr-row" style="gap:16px;">
+        <div style="position:relative;transform:scale(${scP1});">
+          <div class="step-badge">1</div>
+          <div class="wblock wb-blue" style="font-size:46px;">the leg</div>
+        </div>
+        <div style="transform:scale(${scOf});">
+          <div class="wblock wb-gold" style="font-size:50px;padding:14px 26px;">of</div>
+        </div>
+        <div style="position:relative;transform:scale(${scP2});">
+          <div class="step-badge">2</div>
+          <div class="wblock wb-grn" style="font-size:46px;">the table</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pronunciation callout card -->
+    <div class="card" style="top:1025px;left:72px;right:72px;padding:30px 28px;transform:scale(${scPron});opacity:${scPron>0?1:0};background:#FEF9C3;">
+      <div class="fa" style="text-align:center;font-size:34px;font-weight:900;color:#111;margin-bottom:22px;">نکتهٔ تلفظیِ مهم:</div>
+      <div class="rtl-row" style="gap:30px;">
+        <div class="rtl-row" style="gap:12px;background:#DCFCE7;border:5px solid #111;border-radius:22px;padding:14px 32px;transform:scale(${scAv});">
+          ${svgCheck(50)}
+          <span class="fa" style="font-size:54px;font-weight:900;color:#15803D;">آو</span>
+        </div>
+        <div class="rtl-row" style="gap:12px;background:#FEE2E2;border:5px solid #111;border-radius:22px;padding:14px 32px;transform:scale(${scOff});">
+          ${svgCross(50)}
+          <span class="fa" style="font-size:54px;font-weight:900;color:#DC2626;text-decoration:line-through;text-decoration-thickness:5px;">آف</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// REUSABLE SINGLE-FOCUS ILLUSTRATED EXAMPLE BUILDER (EX1, EX2, EX3)
+// Guarantees: 1 PNG + 2 animated arrows + word-by-word LTR blocks + optional full sentence!
+// =========================================================================
+function renderIllustratedExample(t, cfg) {
+  const scHead  = pop(t, cfg.tHead, 0.28);
+  const scImg   = pop(t, cfg.tImg, 0.34);
+  const pArr1   = prog(t, cfg.tW1, cfg.tW1 + 0.38);
+  const scW1    = pop(t, cfg.tW1, 0.28);
+  const scOf    = pop(t, cfg.tOf, 0.28);
+  const pArr2   = prog(t, cfg.tW2, cfg.tW2 + 0.38);
+  const scW2    = pop(t, cfg.tW2, 0.28);
+  const pSnap   = prog(t, cfg.tSnap, cfg.tSnap + 0.35);
+  const gapPx   = lerp(22, 10, easeOutCubic(pSnap));
+  const scSent  = cfg.tSent ? pop(t, cfg.tSent, 0.32) : 0;
+  const scRest  = cfg.tSentRest ? pop(t, cfg.tSentRest, 0.28) : 0;
+  const scTrans = cfg.tTrans ? pop(t, cfg.tTrans, 0.28) : 0;
+  const scTheHl = cfg.tTheHl ? clamp((t - cfg.tTheHl) / 0.25) : 0;
+  const bob     = Math.sin(t * 2.4) * 6;
+
+  // Optional highlight of 'the' in Example 3
+  const w1Html = (cfg.tTheHl && scTheHl > 0.05)
+    ? `<span style="background:#FACC15;color:#111;padding:2px 10px;border-radius:10px;margin-right:8px;">the</span>${cfg.w1.replace(/^the\s+/i,'')}`
+    : cfg.w1;
+  const w2Html = (cfg.tTheHl && scTheHl > 0.05)
+    ? `<span style="background:#FACC15;color:#111;padding:2px 10px;border-radius:10px;margin-right:8px;">the</span>${cfg.w2.replace(/^the\s+/i,'')}`
+    : cfg.w2;
+
+  return `
+    <!-- Top Persian Example Title -->
+    <div style="position:absolute;top:172px;left:0;right:0;text-align:center;transform:scale(${scHead});">
+      <div class="pill-tag fa" style="background:#FACC15;color:#111;font-size:32px;">${cfg.badge}</div>
+      <div class="fa" style="margin-top:14px;font-size:74px;font-weight:900;color:#FFF;text-shadow:0 8px 0 #111;">
+        ${cfg.faTitle}
+      </div>
+    </div>
+
+    <!-- Single Crisp Transparent PNG Illustration -->
+    <div style="position:absolute;top:${cfg.imgTop}px;left:50%;transform:translateX(-50%) translateY(${bob}px) scale(${scImg});opacity:${scImg>0?1:0};z-index:15;">
+      <img src="assets/img/${cfg.img}" style="width:${cfg.imgSize}px;height:${cfg.imgSize}px;object-fit:contain;filter:drop-shadow(0 18px 26px rgba(0,0,0,0.36));"/>
+    </div>
+
+    <!-- Animated Curved Arrows pointing from blocks up to exact PNG parts -->
+    ${svgArrow(cfg.a1[0], cfg.a1[1], cfg.a1[2], cfg.a1[3], cfg.a1[4], cfg.a1[5], pArr1, '#60A5FA')}
+    ${svgArrow(cfg.a2[0], cfg.a2[1], cfg.a2[2], cfg.a2[3], cfg.a2[4], cfg.a2[5], pArr2, '#4ADE80')}
+
+    <!-- Word-by-Word English Construction Row (STRICT LTR!) -->
+    <div style="position:absolute;top:925px;left:36px;right:36px;z-index:30;">
+      <div class="ltr-row" style="gap:${gapPx.toFixed(1)}px;">
+        <div class="wblock wb-blue" style="font-size:${cfg.fontSz}px;transform:scale(${scW1});opacity:${scW1>0?1:0};">${w1Html}</div>
+        <div class="wblock wb-gold" style="font-size:${cfg.fontSz}px;padding:14px 24px;transform:scale(${scOf});opacity:${scOf>0?1:0};">of</div>
+        <div class="wblock wb-grn"  style="font-size:${cfg.fontSz}px;transform:scale(${scW2});opacity:${scW2>0?1:0};">${w2Html}</div>
+      </div>
+    </div>
+
+    <!-- Real Full Sentence Card (appears right when narrator says full sentence!) -->
+    ${cfg.tSent ? `
+      <div class="card" style="top:1100px;left:56px;right:56px;padding:28px 30px;transform:scale(${scSent});opacity:${scSent>0?1:0};z-index:30;">
+        <div class="fa" style="text-align:center;font-size:26px;font-weight:900;color:#0F7A3E;margin-bottom:12px;">توی جملهٔ واقعی:</div>
+        <div class="en" style="text-align:center;font-size:44px;font-weight:700;color:#111;line-height:1.25;">
+          <span style="color:#2563EB;">${cfg.sentSubj}</span>
+          <span style="display:inline-block;margin-left:10px;color:#DC2626;transform:scale(${scRest});opacity:${scRest>0?1:0};">${cfg.sentPred}</span>
+        </div>
+        <div class="fa" style="text-align:center;margin-top:14px;font-size:34px;font-weight:900;color:#334155;transform:scale(${scTrans});opacity:${scTrans>0?1:0};">
+          ${cfg.sentFa}
+        </div>
+      </div>
+    ` : ''}
+
+    <!-- Tip Card for Example 3 ('the' on both sides) -->
+    ${cfg.tTheHl ? `
+      <div class="card" style="top:1110px;left:64px;right:64px;padding:26px 32px;background:#FEF9C3;transform:scale(${pop(t, cfg.tTheHl, 0.30)});opacity:${t>=cfg.tTheHl?1:0};z-index:30;">
+        <div class="fa" style="text-align:center;font-size:36px;font-weight:900;color:#111;line-height:1.45;">
+          یادت نره: هر دو طرف <span class="en" style="background:#111;color:#FACC15;padding:2px 14px;border-radius:12px;margin:0 6px;">the</span> می‌گیرن!
+        </div>
+      </div>
+    ` : ''}
+  `;
+}
+
+// =========================================================================
+// SCENE 6: SIDE-BY-SIDE COMPARISON ('s vs of) (79.71 .. 100.14)
+// Exact timestamps:
+// 79.71: هر دو تا رو کنار هم ببینیم
+// 83.19: آدم و حیوان ('s) -> Ali's bag (85.7) + the cat's tail (87.0)
+// 90.06: اشیاء بی‌جان (of) -> the leg of the table (93.0)
+// 95.50: هیچ‌وقت نمی‌گیم the table's leg
+// 98.00: درستش می‌شه the leg of the table
+// =========================================================================
+function renderCompare(t) {
+  const scHead  = pop(t, 79.75, 0.30);
+  const scCard1 = pop(t, 83.15, 0.32);
+  const scEx1a  = pop(t, 85.40, 0.28);
+  const scEx1b  = pop(t, 87.00, 0.28);
+  const scCard2 = pop(t, 90.05, 0.32);
+  const scEx2   = pop(t, 92.80, 0.28);
+  const scBad   = pop(t, 95.50, 0.30);
+  const scGood  = pop(t, 97.90, 0.30);
+
+  return `
+    <div style="position:absolute;top:174px;left:0;right:0;text-align:center;transform:scale(${scHead});">
+      <div class="pill-tag fa" style="background:#FACC15;color:#111;font-size:32px;">مقایسهٔ نهایی</div>
+      <div class="fa" style="margin-top:14px;font-size:62px;font-weight:900;color:#FFF;text-shadow:0 7px 0 #111;">
+        دیگه هیچ‌وقت قاطی نکن!
+      </div>
+    </div>
+
+    <!-- Card 1: People & Animals ('s) -->
+    <div class="card" style="top:375px;left:56px;right:56px;padding:28px 30px;transform:scale(${scCard1});opacity:${scCard1>0?1:0};">
+      <div class="rtl-row" style="justify-content:space-between;margin-bottom:20px;">
+        <div class="fa" style="font-size:36px;font-weight:900;color:#16A34A;">آدم و حیوان</div>
+        <div class="wblock wb-gold" style="font-size:40px;padding:6px 22px;">'s</div>
+      </div>
+      <div class="ltr-row" style="gap:20px;flex-wrap:wrap;">
+        <div class="ltr-row" style="gap:10px;transform:scale(${scEx1a});opacity:${scEx1a>0?1:0};">
+          <div class="snap-pair">
+            <div class="wblock wb-blue snap-left" style="font-size:38px;padding:10px 20px;">Ali</div>
+            <div class="wblock wb-gold snap-right" style="font-size:38px;padding:10px 14px;">'s</div>
+          </div>
+          <div class="wblock wb-grn" style="font-size:38px;padding:10px 20px;">bag</div>
+        </div>
+        <div class="ltr-row" style="gap:10px;transform:scale(${scEx1b});opacity:${scEx1b>0?1:0};">
+          <div class="snap-pair">
+            <div class="wblock wb-blue snap-left" style="font-size:38px;padding:10px 20px;">the cat</div>
+            <div class="wblock wb-gold snap-right" style="font-size:38px;padding:10px 14px;">'s</div>
+          </div>
+          <div class="wblock wb-grn" style="font-size:38px;padding:10px 20px;">tail</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Inanimate Objects (of) -->
+    <div class="card" style="top:665px;left:56px;right:56px;padding:28px 30px;transform:scale(${scCard2});opacity:${scCard2>0?1:0};">
+      <div class="rtl-row" style="justify-content:space-between;margin-bottom:20px;">
+        <div class="fa" style="font-size:36px;font-weight:900;color:#2563EB;">اشیاء بی‌جان</div>
+        <div class="wblock wb-gold" style="font-size:40px;padding:6px 22px;">of</div>
+      </div>
+      <div class="ltr-row" style="gap:12px;transform:scale(${scEx2});opacity:${scEx2>0?1:0};">
+        <div class="wblock wb-blue" style="font-size:42px;padding:12px 22px;">the leg</div>
+        <div class="wblock wb-gold" style="font-size:42px;padding:12px 20px;">of</div>
+        <div class="wblock wb-grn"  style="font-size:42px;padding:12px 22px;">the table</div>
+      </div>
+    </div>
+
+    <!-- Wrong vs Right Stamp -->
+    <div style="position:absolute;top:970px;left:56px;right:56px;display:flex;flex-direction:column;gap:20px;">
+      <div class="ltr-row" style="gap:18px;background:#FEE2E2;border:6px solid #111;border-radius:28px;padding:20px 32px;box-shadow:0 10px 0 #111;transform:scale(${scBad});opacity:${scBad>0?1:0};">
+        ${svgCross(56)}
+        <span class="en" style="font-size:46px;font-weight:700;color:#DC2626;text-decoration:line-through;text-decoration-thickness:6px;">the table's leg</span>
+      </div>
+      <div class="ltr-row" style="gap:18px;background:#DCFCE7;border:6px solid #111;border-radius:28px;padding:20px 32px;box-shadow:0 10px 0 #111;transform:scale(${scGood});opacity:${scGood>0?1:0};">
+        ${svgCheck(56)}
+        <span class="en" style="font-size:46px;font-weight:700;color:#15803D;">the leg of the table</span>
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// SCENE 7: 3 EXACT-SYNC ACTIVE-RECALL DRILLS (100.14 .. 138.22)
+// Exact 2.00s countdowns straight from audio_p11_v2/p11v2_meta.json!
+// =========================================================================
+function renderDrills(t) {
+  let d = null;
+  if (t < 114.57) {
+    d = {
+      num: 'تمرین ۱ از ۳', qFa: 'پنجرهٔ اتاق به انگلیسی چی می‌شه؟', hint: '',
+      waitSt: 106.84, waitEn: 108.84,
+      w1: 'the window', tW1: 108.84,
+      wOf: 'of',        tOf: 109.46,
+      w2: 'the room',   tW2: 109.94,
+      mode: 'build'
+    };
+  } else if (t < 126.04) {
+    d = {
+      num: 'تمرین ۲ از ۳', qFa: 'سقفِ خونه به انگلیسی چی می‌شه؟', hint: 'سقف = roof',
+      waitSt: 118.47, waitEn: 120.47,
+      w1: 'the roof',  tW1: 121.15,
+      wOf: 'of',       tOf: 122.25,
+      w2: 'the house', tW2: 122.57,
+      mode: 'build'
+    };
+  } else {
+    d = {
+      num: 'تمرین ۳ از ۳', qFa: 'کدومش درسته؟',
+      optA: "the book's cover", optB: 'the cover of the book',
+      waitSt: 130.78, waitEn: 132.78,
+      tAns: 133.48,
+      mode: 'choice'
+    };
+  }
+
+  const inWait = (t >= d.waitSt && t < d.waitEn);
+  const waitProg = clamp((t - d.waitSt) / Math.max(0.01, d.waitEn - d.waitSt));
+  const secLeft = Math.max(1, Math.ceil((d.waitEn - t)));
+
+  let bodyHtml = '';
+  if (d.mode === 'build') {
+    const scW1 = pop(t, d.tW1, 0.25);
+    const scOf = pop(t, d.tOf, 0.25);
+    const scW2 = pop(t, d.tW2, 0.25);
+    bodyHtml = `
+      <div class="card" style="top:395px;left:56px;right:56px;padding:42px 32px;text-align:center;">
+        <div class="fa" style="font-size:56px;font-weight:900;color:#111;line-height:1.35;">${d.qFa}</div>
+        ${d.hint ? `<div class="fa" style="margin-top:18px;font-size:36px;font-weight:700;color:#0369A1;">(${d.hint})</div>` : ''}
+      </div>
+
+      ${inWait ? `
+        <div style="position:absolute;top:745px;left:120px;right:120px;text-align:center;">
+          <div class="pill-tag fa" style="background:#FACC15;color:#111;font-size:44px;padding:14px 48px;">بلند بگو! (${secLeft})</div>
+          <div style="margin-top:26px;height:28px;background:rgba(0,0,0,0.35);border:5px solid #111;border-radius:999px;overflow:hidden;">
+            <div style="height:100%;width:${(1 - waitProg)*100}%;background:#FACC15;"></div>
+          </div>
+        </div>
+      ` : ''}
+
+      ${t >= d.waitEn ? `
+        <div class="card" style="top:735px;left:44px;right:44px;padding:42px 20px;background:#DCFCE7;">
+          <div class="ltr-row" style="gap:14px;">
+            <div class="wblock wb-blue" style="font-size:44px;padding:14px 22px;transform:scale(${scW1});opacity:${scW1>0?1:0};">${d.w1}</div>
+            <div class="wblock wb-gold" style="font-size:44px;padding:14px 20px;transform:scale(${scOf});opacity:${scOf>0?1:0};">of</div>
+            <div class="wblock wb-grn"  style="font-size:44px;padding:14px 22px;transform:scale(${scW2});opacity:${scW2>0?1:0};">${d.w2}</div>
+          </div>
+        </div>
+      ` : ''}
+    `;
+  } else {
+    const showAns = (t >= d.tAns);
+    bodyHtml = `
+      <div class="card" style="top:385px;left:56px;right:56px;padding:34px 32px;text-align:center;">
+        <div class="fa" style="font-size:56px;font-weight:900;color:#111;">${d.qFa}</div>
+      </div>
+
+      <div style="position:absolute;top:590px;left:56px;right:56px;display:flex;flex-direction:column;gap:26px;">
+        <div class="ltr-row" style="gap:18px;background:${showAns ? '#FEE2E2' : '#FFFFFF'};border:6px solid #111;border-radius:30px;padding:28px 30px;box-shadow:0 12px 0 #111;opacity:${showAns ? 0.65 : 1};">
+          ${showAns ? svgCross(56) : '<div class="pill-tag en" style="background:#FACC15;color:#111;font-size:34px;padding:6px 20px;">A</div>'}
+          <span class="en" style="font-size:46px;font-weight:700;color:${showAns ? '#DC2626' : '#111'};${showAns ? 'text-decoration:line-through;text-decoration-thickness:5px;' : ''}">${d.optA}</span>
+        </div>
+        <div class="ltr-row" style="gap:18px;background:${showAns ? '#DCFCE7' : '#FFFFFF'};border:6px solid #111;border-radius:30px;padding:28px 30px;box-shadow:0 12px 0 #111;transform:scale(${showAns ? 1.04 : 1});">
+          ${showAns ? svgCheck(56) : '<div class="pill-tag en" style="background:#FACC15;color:#111;font-size:34px;padding:6px 20px;">B</div>'}
+          <span class="en" style="font-size:46px;font-weight:700;color:${showAns ? '#15803D' : '#111'};">${d.optB}</span>
+        </div>
+      </div>
+
+      ${inWait ? `
+        <div style="position:absolute;top:960px;left:120px;right:120px;text-align:center;">
+          <div class="pill-tag fa" style="background:#FACC15;color:#111;font-size:40px;padding:12px 44px;">انتخاب کن! (${secLeft})</div>
+          <div style="margin-top:22px;height:26px;background:rgba(0,0,0,0.35);border:5px solid #111;border-radius:999px;overflow:hidden;">
+            <div style="height:100%;width:${(1 - waitProg)*100}%;background:#FACC15;"></div>
+          </div>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  return `
+    <div style="position:absolute;top:174px;left:0;right:0;text-align:center;">
+      <div class="pill-tag fa" style="background:#111;color:#FACC15;font-size:34px;">${d.num}</div>
+      <div class="fa" style="margin-top:12px;font-size:60px;font-weight:900;color:#FFF;text-shadow:0 7px 0 #111;">نوبتِ توئه!</div>
+    </div>
+    ${bodyHtml}
+  `;
+}
+
+// =========================================================================
+// SCENE 8: OUTRO SUMMARY + COMMENT CTA (138.22 .. 151.79)
+// STRICT LTR formulas on every English row — ZERO RTL/LTR mixup!
+// =========================================================================
+function renderOutro(t) {
+  const scHead = pop(t, 138.25, 0.30);
+  const scR1   = pop(t, 139.35, 0.30);
+  const scR2   = pop(t, 141.80, 0.30);
+  const scCta  = pop(t, 145.50, 0.34);
+
+  return `
+    <div style="position:absolute;top:174px;left:0;right:0;text-align:center;transform:scale(${scHead});">
+      <div class="pill-tag fa" style="background:#FACC15;color:#111;font-size:34px;">مرورِ سریع</div>
+      <div class="fa" style="margin-top:12px;font-size:64px;font-weight:900;color:#FFF;text-shadow:0 7px 0 #111;">کلِ مالکیت تو دو خط!</div>
+    </div>
+
+    <!-- Row 1: People & Animals ('s) -> STRICT LTR! -->
+    <div class="card" style="top:380px;left:56px;right:56px;padding:28px 28px;transform:scale(${scR1});opacity:${scR1>0?1:0};">
+      <div class="fa" style="text-align:center;font-size:34px;font-weight:900;color:#16A34A;margin-bottom:18px;">آدم و حیوان ← آپاستروف اس</div>
+      <div class="ltr-row" style="gap:14px;">
+        <div class="snap-pair">
+          <div class="wblock wb-blue snap-left" style="font-size:48px;">Ali</div>
+          <div class="wblock wb-gold snap-right" style="font-size:48px;">'s</div>
+        </div>
+        <div class="wblock wb-grn" style="font-size:48px;">bag</div>
+      </div>
+    </div>
+
+    <!-- Row 2: Inanimate Objects (of) -> STRICT LTR! -->
+    <div class="card" style="top:650px;left:56px;right:56px;padding:28px 28px;transform:scale(${scR2});opacity:${scR2>0?1:0};">
+      <div class="fa" style="text-align:center;font-size:34px;font-weight:900;color:#2563EB;margin-bottom:18px;">اشیاء بی‌جان ← کلمهٔ of (آو)</div>
+      <div class="ltr-row" style="gap:12px;">
+        <div class="wblock wb-blue" style="font-size:46px;padding:12px 22px;">the leg</div>
+        <div class="wblock wb-gold" style="font-size:46px;padding:12px 20px;">of</div>
+        <div class="wblock wb-grn"  style="font-size:46px;padding:12px 22px;">the table</div>
+      </div>
+    </div>
+
+    <!-- Comment CTA -->
+    <div class="card" style="top:940px;left:64px;right:64px;padding:34px 32px;background:#FEF9C3;transform:scale(${scCta});opacity:${scCta>0?1:0};text-align:center;">
+      <div class="pill-tag fa" style="background:#111;color:#FACC15;font-size:30px;margin-bottom:16px;">چالشِ کامنت</div>
+      <div class="fa" style="font-size:48px;font-weight:900;color:#111;line-height:1.35;">
+        «رنگِ دیوار» به انگلیسی چی می‌شه؟
+      </div>
+      <div class="en" style="margin-top:12px;font-size:32px;font-weight:700;color:#475569;">(color / wall)</div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// MAIN FRAME SEEKER (HyperFrames contract)
+// =========================================================================
+function renderAt(t) {
+  let sceneKey = 'hook';
+  let html = '';
+
+  if (t < 17.99) {
+    sceneKey = 'hook';
+    html = renderHook(t);
+  } else if (t < 35.83) {
+    sceneKey = 'rule';
+    html = renderRule(t);
+  } else if (t < 52.61) {
+    sceneKey = 'ex1';
+    html = renderIllustratedExample(t, {
+      badge: 'مثال ۱', faTitle: 'پایهٔ میز',
+      img: 'table.png', imgTop: 345, imgSize: 520,
+      tHead: 35.85, tImg: 36.20,
+      w1: 'the leg',   tW1: 39.39,
+      w2: 'the table', tOf: 41.57, tW2: 42.71, tSnap: 43.61,
+      fontSz: 46,
+      // Arrow 1: from 'the leg' (left) up to front-left wooden leg (x~345, y~700)
+      a1: [240, 915, 220, 815, 335, 720],
+      // Arrow 2: from 'the table' (right) up to tabletop (x~670, y~540)
+      a2: [810, 915, 860, 740, 695, 575],
+      tSent: 48.10, sentSubj: 'The leg of the table',
+      tSentRest: 49.15, sentPred: 'is broken.',
+      tTrans: 50.45, sentFa: 'پایهٔ میز شکسته.'
+    });
+  } else if (t < 67.85) {
+    sceneKey = 'ex2';
+    html = renderIllustratedExample(t, {
+      badge: 'مثال ۲', faTitle: 'درِ کلاس',
+      img: 'classroom.png', imgTop: 345, imgSize: 520,
+      tHead: 52.65, tImg: 53.00,
+      w1: 'the door',      tW1: 55.60,
+      w2: 'the classroom', tOf: 57.51, tW2: 58.89, tSnap: 60.17,
+      fontSz: 42,
+      // Arrow 1: from 'the door' (left) up to open classroom door (x~360, y~625)
+      a1: [230, 915, 210, 780, 355, 650],
+      // Arrow 2: from 'the classroom' (right) up to chalkboard/classroom (x~660, y~590)
+      a2: [810, 915, 860, 760, 680, 620],
+      tSent: 63.00, sentSubj: 'The door of the classroom',
+      tSentRest: 64.35, sentPred: 'is open.',
+      tTrans: 65.70, sentFa: 'درِ کلاس بازه.'
+    });
+  } else if (t < 79.71) {
+    sceneKey = 'ex3';
+    html = renderIllustratedExample(t, {
+      badge: 'مثال ۳', faTitle: 'چرخِ ماشین',
+      img: 'car.png', imgTop: 345, imgSize: 520,
+      tHead: 67.88, tImg: 68.20,
+      w1: 'the wheel', tW1: 70.65,
+      w2: 'the car',   tOf: 72.05, tW2: 73.09, tSnap: 74.51,
+      fontSz: 48,
+      // Arrow 1: from 'the wheel' (left) up to front car wheel (x~400, y~675)
+      a1: [250, 915, 240, 795, 390, 685],
+      // Arrow 2: from 'the car' (right) up to red car body (x~675, y~600)
+      a2: [790, 915, 835, 740, 620, 565],
+      tTheHl: 76.03
+    });
+  } else if (t < 100.14) {
+    sceneKey = 'compare';
+    html = renderCompare(t);
+  } else if (t < 138.22) {
+    sceneKey = 'drills';
+    html = renderDrills(t);
+  } else {
+    sceneKey = 'outro';
+    html = renderOutro(t);
+  }
+
+  renderBg(sceneKey, t);
+  document.getElementById('scene-layer').innerHTML = html;
+  renderSubtitle(t);
+}
+
+window.__hf = {
+  duration: DURATION,
+  fps: 30,
+  seek: (sec) => renderAt(sec)
+};
+
+// Also hook standard HyperFrames GSAP/timeline seek contract
+const tl = gsap.timeline({ paused: true });
+tl.to({ t: 0 }, {
+  t: DURATION,
+  duration: DURATION,
+  ease: 'none',
+  onUpdate: function() { renderAt(this.targets()[0].t); }
+}, 0);
+window.__timelines = { main: tl };
+window.__hfTimeline = tl;
+
+renderAt(0.5);
+</script>
+</body>
+</html>

@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>Prospect 3 — Lesson 1 — Part 9</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight:900; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Bold.ttf') format('truetype'); font-weight:700; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  width:1080px; height:1920px; overflow:hidden; background:#149E52;
+  font-family:'Vazirmatn',sans-serif; -webkit-font-smoothing:antialiased;
+}
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.en { font-family:'Andika','Vazirmatn',sans-serif; direction:ltr; unicode-bidi:isolate; }
+.fa { font-family:'Vazirmatn',sans-serif; direction:rtl; }
+
+#bg-layer { position:absolute; inset:0; overflow:hidden; z-index:1; pointer-events:none; }
+#bg-rays {
+  position:absolute; left:50%; top:42%; width:2600px; height:2600px;
+  transform:translate(-50%,-50%); transform-origin:50% 50%;
+}
+#bg-dots {
+  position:absolute; inset:0;
+  background-image:radial-gradient(rgba(0,0,0,0.085) 2.2px, transparent 2.2px);
+  background-size:28px 28px;
+}
+#bg-confetti { position:absolute; inset:0; pointer-events:none; }
+#top-progress { position:absolute; top:0; left:0; height:12px; background:#FACC15; z-index:80; border-bottom:3px solid #111111; }
+#ae-header {
+  position:absolute; top:76px; left:64px; right:64px;
+  display:flex; justify-content:space-between; align-items:center; direction:rtl; z-index:70;
+}
+#ae-chapter {
+  font-size:28px; font-weight:900; letter-spacing:-0.3px;
+  background:#111111; color:#FFFFFF; padding:10px 26px;
+  border:4px solid #111111; border-radius:999px; box-shadow:0 5px 0 rgba(0,0,0,0.28);
+}
+#ae-index {
+  font-size:26px; font-weight:900;
+  background:#FACC15; color:#111111; padding:10px 24px;
+  border:4px solid #111111; border-radius:999px; box-shadow:0 5px 0 rgba(0,0,0,0.28);
+}
+#scene-layer { position:absolute; inset:0; z-index:10; }
+
+.wblock {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 28px; border-radius:20px;
+  font-family:'Andika',sans-serif; font-weight:700; line-height:1.06;
+  position:relative; direction:ltr; unicode-bidi:isolate; white-space:nowrap;
+}
+.wb-verb { background:#FF4D2E; color:#FFFFFF; }
+.wb-subj { background:#2563EB; color:#FFFFFF; }
+.wb-yes  { background:#16A34A; color:#FFFFFF; }
+.wb-no   { background:#DB2777; color:#FFFFFF; }
+.wb-not  { background:#7C3AED; color:#FFFFFF; }
+.wb-gold { background:#FACC15; color:#111111; }
+.wb-ink  { background:#111111; color:#FFFFFF; }
+.wblock-hard { border:4px solid #111111; box-shadow:0 9px 0 #111111; }
+
+.swap-pill {
+  display:inline-flex; align-items:center; justify-content:center;
+  background:#FACC15; color:#111111; border:4px solid #111111;
+  border-radius:999px; box-shadow:0 5px 0 #111111;
+  font-family:'Andika',sans-serif; font-weight:700;
+}
+
+.sticker-word {
+  position:absolute; transform-origin:50% 50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:6px 16px; border-radius:18px;
+  font-family:'Andika',sans-serif; font-weight:700; line-height:1;
+  background:#FFFFFF; border:5px solid #111111;
+  direction:ltr; unicode-bidi:isolate; white-space:nowrap;
+}
+
+.sub-bar {
+  position:absolute; left:54px; right:54px; bottom:252px;
+  text-align:center; direction:rtl; z-index:75;
+  font-size:34px; font-weight:900; line-height:1.58;
+}
+.sub-en {
+  font-family:'Andika',sans-serif; direction:ltr; unicode-bidi:isolate; font-weight:700;
+  display:inline-block; padding:0px 10px; margin:0 3px; border-radius:10px;
+  background:rgba(255,255,255,0.12);
+}
+.sub-card {
+  display:inline-block; padding:14px 30px; border-radius:24px;
+  border:4px solid #111111; box-shadow:0 8px 0 #111111; max-width:960px;
+}
+.num-badge {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:62px; height:62px; border-radius:50%; flex-shrink:0;
+  border:4px solid #111111; box-shadow:0 4px 0 #111111;
+  font-size:34px; font-weight:900; color:#FFFFFF;
+}
+.prop-sticker {
+  position:absolute; pointer-events:none; z-index:22;
+  
+  transform-origin:50% 50%;
+}
+.bg-starburst {
+  position:absolute; left:50%; top:44%; width:1500px; height:1500px;
+  transform:translate(-50%,-50%); pointer-events:none; opacity:0.24;
+}
+.bg-ring {
+  position:absolute; left:50%; top:44%; width:760px; height:760px;
+  transform:translate(-50%,-50%); border-radius:50%;
+  border:7px solid rgba(255,255,255,0.42); pointer-events:none;
+}
+.bg-ht-corner {
+  position:absolute; left:36px; top:168px; width:300px; height:160px;
+  background-image:radial-gradient(rgba(255,255,255,0.45) 5.5px, transparent 5.5px);
+  background-size:30px 30px; pointer-events:none; opacity:0.65;
+}
+.bg-diag-bar {
+  position:absolute; left:-60px; right:-60px; bottom:112px; height:22px;
+  background:#FACC15; border-top:4px solid #10233F; border-bottom:4px solid #10233F;
+  transform:rotate(-2.4deg); pointer-events:none; opacity:0.92;
+}
+.geo-star {
+  position:absolute; border:3.5px solid #111111; transform:rotate(45deg);
+  box-shadow:0 4px 0 rgba(0,0,0,0.18);
+}
+
+#brand-mark {
+  position:absolute; left:0; right:0; bottom:168px;
+  text-align:center; font-size:29px; font-weight:700; letter-spacing:0.6px; z-index:75;
+}
+.pill-conf {
+  position:absolute; border:3.5px solid #111111; border-radius:999px;
+  box-shadow:0 4px 0 rgba(0,0,0,0.22);
+}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="reel-grammar9-l1-part9" data-width="1080" data-height="1920" data-duration="173.186">
+  <div id="bg-layer">
+    <div id="bg-rays"></div>
+    <div id="bg-dots"></div>
+    <div id="bg-confetti"></div>
+  </div>
+  <div id="top-progress"></div>
+  <div id="ae-header">
+    <div id="ae-chapter" class="fa"></div>
+    <div id="ae-index" class="fa"></div>
+  </div>
+  <div id="scene-layer"></div>
+  <div id="sub-box" class="sub-bar fa"></div>
+  <div id="brand-mark" class="en">@Prospect.pro</div>
+  <audio id="bgm" src="assets/audio/master-mix.mp3" data-start="0" data-volume="1"></audio>
+</div>
+
+<script>
+const META = {"fps": 30, "durationSec": 173.186, "totalFrames": 5196, "beatsSec": {"hook": 0.0, "hookPromise": 4.9, "stmt": 7.8, "stmtSlot1": 11.8, "stmtSlot2": 13.9, "stmtSlot3": 15.8, "stmtEx": 18.9, "qFlip": 22.7, "qSwap": 24.4, "qMark": 27.2, "qDone": 28.9, "youSingIntro": 30.6, "youSingConv": 34.6, "youSingYes": 40.5, "youSingYesLand": 42.8, "youSingNo": 49.4, "youSingNoLand": 51.9, "youSingTrap": 54.4, "youSingSlash": 57.1, "youSingFix": 59.8, "youPlIntro": 62.59, "youPlConv": 66.59, "youPlYes": 72.09, "youPlYesLand": 74.39, "youPlNo": 78.19, "youPlNoLand": 81.39, "namesIntro": 85.76, "aliStart": 92.46, "aliLand": 97.76, "saraStart": 100.76, "saraLand": 106.66, "pairStart": 109.56, "pairLand": 115.36, "practiceIntro": 118.23, "ex0": 121.78, "ex0Think": 124.91, "ex0Ans": 127.11, "ex1": 128.84, "ex1Think": 132.19, "ex1Ans": 134.39, "ex2": 136.65, "ex2Think": 140.63, "ex2Ans": 142.83, "summary": 144.74, "sum1": 145.84, "sum2": 151.74, "sum3": 155.44, "comment": 161.04, "next": 166.44, "bye": 169.24, "end": 173.19}, "subtitles": [{"start": 0.0, "end": 5.0, "text": "توی امتحان نهم اگه اسم یا you اومد هنوز گیج می‌شی چی جواب بدی؟"}, {"start": 5.0, "end": 7.8, "text": "تو همین دو دقیقه یادش می‌گیری دیگه هیچ‌وقت غلط نزنی!"}, {"start": 7.8, "end": 11.8, "text": "اول خیلی سریع از درس ۱ یادمون بیاد:"}, {"start": 11.8, "end": 18.8, "text": "جمله خبری: فاعل + فعل to be + ادامه جمله."}, {"start": 18.8, "end": 22.6, "text": "مثلاً: You are a student. یعنی تو یک دانش‌آموزی."}, {"start": 22.6, "end": 27.3, "text": "برای سؤالی کردن جای دو کلمه اول عوض می‌شه و ؟ می‌ذاریم:"}, {"start": 27.3, "end": 30.38, "text": "Are you a student? حالا بریم سراغ جواب کوتاه!"}, {"start": 30.6, "end": 34.6, "text": "اگه یک نفر باشه، یعنی you به معنی «تو»،"}, {"start": 34.6, "end": 38.1, "text": "توی جواب، you تبدیل می‌شه به I (یعنی من)!"}, {"start": 38.1, "end": 40.5, "text": "فعلش هم به جای are می‌شه am."}, {"start": 40.5, "end": 45.6, "text": "Are you a student? → Yes, I am. بله، هستم."}, {"start": 45.6, "end": 49.4, "text": "حواست باشه: توی Yes هیچ‌وقت مخفف نکن!"}, {"start": 49.4, "end": 54.4, "text": "اگه منفی باشه: No, I'm not. یعنی نه، نیستم."}, {"start": 54.4, "end": 59.7, "text": "تله مهم امتحان! شکلِ I amn't اصلا وجود نداره؛"}, {"start": 59.7, "end": 62.37, "text": "شکل کوتاه درستش فقط I'm not هست! (یا No, I am not.)"}, {"start": 62.59, "end": 66.59, "text": "حالا اگه از چند نفر بپرسم: Are you students?"}, {"start": 66.59, "end": 69.99, "text": "اینجا you یعنی «شما»؛ پس تو جواب می‌شه we (ما)!"}, {"start": 69.99, "end": 72.09, "text": "فعل are هم سر جاش می‌مونه!"}, {"start": 72.09, "end": 78.19, "text": "مثبتش می‌شه: Yes, we are. یعنی بله، هستیم."}, {"start": 78.19, "end": 85.54, "text": "منفیش برای Are you teachers?: No, we aren't."}, {"start": 85.76, "end": 92.46, "text": "حالا اسم‌ها! اول اسم رو تبدیل کن به ضمیر درست، بعد همون جابه‌جایی."}, {"start": 92.46, "end": 97.76, "text": "Is Ali a student? علی پسره ← Ali می‌شه he!"}, {"start": 97.76, "end": 100.76, "text": "جواب مثبتش: Yes, he is."}, {"start": 100.76, "end": 106.66, "text": "Is Sara a teacher? سارا دختره ← Sara می‌شه she!"}, {"start": 106.66, "end": 109.56, "text": "جواب منفیش: No, she isn't."}, {"start": 109.56, "end": 115.36, "text": "دو نفرن، پس Ali and Reza می‌شن they!"}, {"start": 115.36, "end": 118.01, "text": "جواب مثبتش: Yes, they are."}, {"start": 118.23, "end": 121.78, "text": "نوبت توئه! سه تا تمرین سریع؛ قبل از من جواب بده."}, {"start": 121.78, "end": 124.91, "text": "سؤال اول با Yes: Are you a student?"}, {"start": 124.91, "end": 127.11, "text": "you → I + am ..."}, {"start": 127.11, "end": 128.84, "text": "آفرین! Yes, I am."}, {"start": 128.84, "end": 132.19, "text": "سؤال دوم با No: Is Sara a teacher?"}, {"start": 132.19, "end": 134.39, "text": "Sara → she + isn't ..."}, {"start": 134.39, "end": 136.65, "text": "دقیقاً! No, she isn't."}, {"start": 136.65, "end": 140.63, "text": "سؤال سوم با Yes: Are Ali and Reza students?"}, {"start": 140.63, "end": 142.83, "text": "Ali and Reza → they + are ..."}, {"start": 142.83, "end": 144.74, "text": "عالیه! Yes, they are."}, {"start": 144.74, "end": 151.74, "text": "اول you یا اسم رو تبدیل کن به ضمیر: I / we / he / she / they"}, {"start": 151.74, "end": 155.44, "text": "بعد Yes/No + کاما، ضمیر ⇄ فعل درست!"}, {"start": 155.44, "end": 161.04, "text": "تو Yes مخفف نکن؛ شکل کوتاه منفی I فقط I'm not هست."}, {"start": 161.04, "end": 166.44, "text": "چالش کامنت: Are Ali and Reza teachers? جواب منفیش رو بنویس!"}, {"start": 166.44, "end": 169.24, "text": "قسمت بعد: مالکیت با 's!"}, {"start": 169.24, "end": 173.19, "text": "سیوش کن شب امتحان به دردت می‌خوره. می‌بینمت!"}]};
+const B = META.beatsSec;
+const SUBS = META.subtitles;
+const DURATION = META.durationSec;
+
+const C = {
+  INK:'#111111', PAPER:'#FAF8F2',
+  GOLD:'#FACC15', YES:'#16A34A', NO:'#DB2777',
+  TOBE:'#FF4D2E', SUBJ:'#2563EB', NOT:'#7C3AED',
+  EMERALD:'#18B25E', COBALT:'#2563EB', BERRY:'#E11D48',
+};
+
+// Dynamic cover-inspired rotating background themes (never monotonous!)
+// Authentic Episode 4 (part4-v3) vibrant duo-tone gradient palette!
+const BG_THEMES = {
+  violetPink: {
+    top:'#6C3CE9', bottom:'#FF2E63', glow:'rgba(255,255,255,0.16)', dot:'rgba(255,255,255,0.14)',
+    fg:'#FFFFFF', bar:'#FACC15', brand:'rgba(255,255,255,0.88)',
+    confetti:['#FACC15','#FFFFFF','#38BDF8','#00E5A3'], subBg:'#10233F', subFg:'#FFFFFF', dark:true,
+  },
+  skyViolet: {
+    top:'#00A8FF', bottom:'#6C3CE9', glow:'rgba(255,255,255,0.17)', dot:'rgba(255,255,255,0.14)',
+    fg:'#FFFFFF', bar:'#FACC15', brand:'rgba(255,255,255,0.88)',
+    confetti:['#FACC15','#FF4D2E','#FFFFFF','#00E5A3'], subBg:'#10233F', subFg:'#FFFFFF', dark:true,
+  },
+  tealBlue: {
+    top:'#00B8A9', bottom:'#0077C8', glow:'rgba(255,255,255,0.16)', dot:'rgba(255,255,255,0.14)',
+    fg:'#FFFFFF', bar:'#FACC15', brand:'rgba(255,255,255,0.88)',
+    confetti:['#FACC15','#FF2E63','#FFFFFF','#38BDF8'], subBg:'#10233F', subFg:'#FFFFFF', dark:true,
+  },
+  pinkOrange: {
+    top:'#FF2E63', bottom:'#FF7A00', glow:'rgba(255,255,255,0.16)', dot:'rgba(255,255,255,0.14)',
+    fg:'#FFFFFF', bar:'#FACC15', brand:'rgba(255,255,255,0.90)',
+    confetti:['#FACC15','#FFFFFF','#38BDF8','#7C3AED'], subBg:'#10233F', subFg:'#FFFFFF', dark:true,
+  },
+  orangePink: {
+    top:'#FF7A00', bottom:'#FF2E63', glow:'rgba(255,255,255,0.16)', dot:'rgba(255,255,255,0.14)',
+    fg:'#FFFFFF', bar:'#FACC15', brand:'rgba(255,255,255,0.90)',
+    confetti:['#FACC15','#FFFFFF','#00E5A3','#2563EB'], subBg:'#10233F', subFg:'#FFFFFF', dark:true,
+  },
+  skyTeal: {
+    top:'#00A8FF', bottom:'#00B8A9', glow:'rgba(255,255,255,0.17)', dot:'rgba(255,255,255,0.14)',
+    fg:'#FFFFFF', bar:'#FACC15', brand:'rgba(255,255,255,0.90)',
+    confetti:['#FACC15','#FF2E63','#FFFFFF','#6C3CE9'], subBg:'#10233F', subFg:'#FFFFFF', dark:true,
+  },
+  purplePink: {
+    top:'#7C3AED', bottom:'#FF2E63', glow:'rgba(255,255,255,0.16)', dot:'rgba(255,255,255,0.14)',
+    fg:'#FFFFFF', bar:'#FACC15', brand:'rgba(255,255,255,0.90)',
+    confetti:['#FACC15','#00E5A3','#FFFFFF','#38BDF8'], subBg:'#10233F', subFg:'#FFFFFF', dark:true,
+  },
+  tealViolet: {
+    top:'#00B8A9', bottom:'#6C3CE9', glow:'rgba(255,255,255,0.16)', dot:'rgba(255,255,255,0.14)',
+    fg:'#FFFFFF', bar:'#FACC15', brand:'rgba(255,255,255,0.90)',
+    confetti:['#FACC15','#FF2E63','#FFFFFF','#38BDF8'], subBg:'#10233F', subFg:'#FFFFFF', dark:true,
+  },
+};
+
+const CONF_SEEDS = [
+  { x: 96,  y: 205, w: 46, h: 18, r: -28 },
+  { x: 995, y: 170, w: 36, h: 14, r: 22 },
+  { x: 84,  y: 1525, w: 48, h: 18, r: 18 },
+  { x: 942, y: 1495, w: 50, h: 18, r: -22 },
+];
+
+
+// Hand-crafted Episode-4 comic SVG stickers & contextual avatars (thick #10233F ink outline!)
+function svgStar(x, y, sz, t, phase=0, col='#FACC15', rot=-10) {
+  const dy = Math.sin(t * 2.1 + phase) * 8;
+  const r = rot + Math.sin(t * 1.4 + phase) * 6;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+dy}px;width:${sz}px;height:${sz}px;transform:translate(-50%,-50%) rotate(${r}deg);">
+    <svg viewBox="0 0 100 100" width="${sz}" height="${sz}">
+      <polygon points="50,6 63,34 94,38 71,60 77,91 50,75 23,91 29,60 6,38 37,34" fill="${col}" stroke="#10233F" stroke-width="7" stroke-linejoin="round"/>
+    </svg>
+  </div>`;
+}
+function svgPlus(x, y, sz, t, phase=0, col='#FF7A8A') {
+  const dy = Math.cos(t * 1.8 + phase) * 6;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+dy}px;width:${sz}px;height:${sz}px;transform:translate(-50%,-50%) rotate(${12 + phase*5}deg);">
+    <svg viewBox="0 0 60 60" width="${sz}" height="${sz}">
+      <path d="M22 6h16v16h16v16H38v16H22V38H6V22h16z" fill="${col}" stroke="#10233F" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+  </div>`;
+}
+function svgBoy(x, y, sz, t, label='Ali', hair='#1E293B', shirt='#2563EB') {
+  const dy = Math.sin(t * 2.0) * 6;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+dy}px;width:${sz}px;transform:translate(-50%,-50%);text-align:center;">
+    <svg viewBox="0 0 120 120" width="${sz}" height="${sz}">
+      <circle cx="60" cy="60" r="52" fill="#FFFFFF" stroke="#10233F" stroke-width="7"/>
+      <path d="M28 104c4-22 60-22 64 0" fill="${shirt}" stroke="#10233F" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="60" cy="54" r="28" fill="#FCD5B5" stroke="#10233F" stroke-width="6"/>
+      <path d="M32 50c2-24 54-24 56 0-10-12-46-12-56 0z" fill="${hair}" stroke="#10233F" stroke-width="5"/>
+      <circle cx="50" cy="56" r="4.2" fill="#10233F"/>
+      <circle cx="70" cy="56" r="4.2" fill="#10233F"/>
+      <path d="M49 69c6 8 16 8 22 0" fill="none" stroke="#10233F" stroke-width="4.8" stroke-linecap="round"/>
+    </svg>
+    ${label ? `<div class="en" style="margin-top:-2px;display:inline-block;padding:3px 16px;background:#FACC15;border:4px solid #10233F;border-radius:999px;font-size:22px;font-weight:700;color:#10233F;">${label}</div>` : ''}
+  </div>`;
+}
+function svgGirl(x, y, sz, t, label='Sara') {
+  const dy = Math.sin(t * 2.1 + 1.0) * 6;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+dy}px;width:${sz}px;transform:translate(-50%,-50%);text-align:center;">
+    <svg viewBox="0 0 120 120" width="${sz}" height="${sz}">
+      <circle cx="60" cy="60" r="52" fill="#FFFFFF" stroke="#10233F" stroke-width="7"/>
+      <path d="M28 104c4-22 60-22 64 0" fill="#DB2777" stroke="#10233F" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="92" cy="30" r="11" fill="#FACC15" stroke="#10233F" stroke-width="5"/>
+      <circle cx="60" cy="54" r="28" fill="#FCD5B5" stroke="#10233F" stroke-width="6"/>
+      <path d="M30 56c0-28 60-28 60 0-8-16-52-16-60 0z" fill="#1E293B" stroke="#10233F" stroke-width="5"/>
+      <circle cx="50" cy="56" r="4.2" fill="#10233F"/>
+      <circle cx="70" cy="56" r="4.2" fill="#10233F"/>
+      <path d="M49 69c6 8 16 8 22 0" fill="none" stroke="#10233F" stroke-width="4.8" stroke-linecap="round"/>
+    </svg>
+    ${label ? `<div class="en" style="margin-top:-2px;display:inline-block;padding:3px 16px;background:#FACC15;border:4px solid #10233F;border-radius:999px;font-size:22px;font-weight:700;color:#10233F;">${label}</div>` : ''}
+  </div>`;
+}
+function svgTwoBoys(x, y, sz, t) {
+  const dy = Math.sin(t * 2.0 + 0.5) * 6;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+dy}px;width:${sz*1.65}px;transform:translate(-50%,-50%);text-align:center;">
+    <svg viewBox="0 0 180 110" width="${sz*1.65}" height="${sz}">
+      <circle cx="58" cy="56" r="42" fill="#FFFFFF" stroke="#10233F" stroke-width="7"/>
+      <circle cx="58" cy="54" r="24" fill="#FCD5B5" stroke="#10233F" stroke-width="5"/>
+      <path d="M34 50c2-20 46-20 48 0-8-10-40-10-48 0z" fill="#1E293B" stroke="#10233F" stroke-width="4"/>
+      <circle cx="50" cy="56" r="3.5" fill="#10233F"/><circle cx="66" cy="56" r="3.5" fill="#10233F"/>
+      <path d="M50 67c5 6 11 6 16 0" fill="none" stroke="#10233F" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="122" cy="56" r="42" fill="#FFFFFF" stroke="#10233F" stroke-width="7"/>
+      <circle cx="122" cy="54" r="24" fill="#FCD5B5" stroke="#10233F" stroke-width="5"/>
+      <path d="M98 50c2-20 46-20 48 0-8-10-40-10-48 0z" fill="#78350F" stroke="#10233F" stroke-width="4"/>
+      <circle cx="114" cy="56" r="3.5" fill="#10233F"/><circle cx="130" cy="56" r="3.5" fill="#10233F"/>
+      <path d="M114 67c5 6 11 6 16 0" fill="none" stroke="#10233F" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>`;
+}
+function svgGroup3(x, y, sz, t) {
+  const dy = Math.sin(t * 2.2) * 6;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+dy}px;width:${sz*1.9}px;transform:translate(-50%,-50%);text-align:center;">
+    <svg viewBox="0 0 210 105" width="${sz*1.9}" height="${sz}">
+      <circle cx="48" cy="58" r="34" fill="#38BDF8" stroke="#10233F" stroke-width="6"/>
+      <circle cx="48" cy="56" r="19" fill="#FCD5B5" stroke="#10233F" stroke-width="4.5"/>
+      <circle cx="42" cy="55" r="3" fill="#10233F"/><circle cx="54" cy="55" r="3" fill="#10233F"/>
+      <path d="M41 64c4 5 10 5 14 0" fill="none" stroke="#10233F" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="162" cy="58" r="34" fill="#F472B6" stroke="#10233F" stroke-width="6"/>
+      <circle cx="162" cy="56" r="19" fill="#FCD5B5" stroke="#10233F" stroke-width="4.5"/>
+      <circle cx="156" cy="55" r="3" fill="#10233F"/><circle cx="168" cy="55" r="3" fill="#10233F"/>
+      <path d="M155 64c4 5 10 5 14 0" fill="none" stroke="#10233F" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="105" cy="48" r="40" fill="#FACC15" stroke="#10233F" stroke-width="6.5"/>
+      <circle cx="105" cy="46" r="22" fill="#FCD5B5" stroke="#10233F" stroke-width="5"/>
+      <circle cx="98" cy="45" r="3.4" fill="#10233F"/><circle cx="112" cy="45" r="3.4" fill="#10233F"/>
+      <path d="M97 56c5 6 11 6 16 0" fill="none" stroke="#10233F" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>`;
+}
+function svgGradCap(x, y, sz, t) {
+  const dy = Math.sin(t * 2.1 + 0.6) * 7;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+dy}px;transform:translate(-50%,-50%) rotate(-10deg);">
+    <svg viewBox="0 0 120 100" width="${sz}" height="${sz*0.83}">
+      <path d="M10 40L60 16l50 24-50 24z" fill="#1E293B" stroke="#10233F" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M28 50v22c16 14 48 14 64 0V50" fill="#2563EB" stroke="#10233F" stroke-width="6" stroke-linejoin="round"/>
+      <line x1="100" y1="45" x2="100" y2="76" stroke="#FACC15" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="100" cy="78" r="7" fill="#FACC15" stroke="#10233F" stroke-width="4"/>
+    </svg>
+  </div>`;
+}
+function svgHeartBolt(x, y, sz, t) {
+  const dy = Math.cos(t * 2.2) * 7;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+dy}px;transform:translate(-50%,-50%) rotate(8deg);">
+    <svg viewBox="0 0 110 100" width="${sz}" height="${sz*0.91}">
+      <path d="M55 88C16 62 10 34 26 20c12-10 24-2 29 8 5-10 17-18 29-8 16 14 10 42-29 68z" fill="#FF6B9D" stroke="#10233F" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="64,34 46,56 58,56 50,80 72,50 60,50" fill="#FACC15" stroke="#10233F" stroke-width="4.5" stroke-linejoin="round"/>
+    </svg>
+  </div>`;
+}
+function svgWarning(x, y, sz, t) {
+  const dy = Math.sin(t * 3.0) * 5;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+dy}px;transform:translate(-50%,-50%) rotate(-8deg);">
+    <svg viewBox="0 0 100 95" width="${sz}" height="${sz*0.95}">
+      <polygon points="50,8 92,86 8,86" fill="#FACC15" stroke="#10233F" stroke-width="7" stroke-linejoin="round"/>
+      <line x1="50" y1="34" x2="50" y2="59" stroke="#10233F" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="50" cy="72" r="5" fill="#10233F"/>
+    </svg>
+  </div>`;
+}
+function svgMascotPeek(x, y, sz, t, side='left') {
+  const bob = Math.sin(t * 2.4) * 7;
+  const tilt = (side === 'left' ? 6 : -6) + Math.sin(t * 1.6) * 3;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+bob}px;width:${sz}px;height:${sz}px;transform:translate(-50%,-50%) rotate(${tilt}deg);z-index:50;">
+    <img src="assets/img/mascot.png" style="width:${sz}px;height:${sz}px;object-fit:contain;" />
+  </div>`;
+}
+
+
+function svgBook(x, y, sz, t) {
+  const dy = Math.sin(t * 2.0 + 0.8) * 6;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+dy}px;transform:translate(-50%,-50%) rotate(8deg);">
+    <svg viewBox="0 0 110 90" width="${sz}" height="${sz*0.82}">
+      <path d="M12 18c20-6 36-2 43 8 7-10 23-14 43-8v56c-20-6-36-2-43 8-7-10-23-14-43-8z" fill="#FFFFFF" stroke="#10233F" stroke-width="6" stroke-linejoin="round"/>
+      <line x1="55" y1="26" x2="55" y2="82" stroke="#10233F" stroke-width="5"/>
+      <line x1="22" y1="36" x2="45" y2="38" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+      <line x1="22" y1="50" x2="45" y2="52" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+      <line x1="65" y1="38" x2="88" y2="36" stroke="#FF4D2E" stroke-width="5" stroke-linecap="round"/>
+      <line x1="65" y1="52" x2="88" y2="50" stroke="#FF4D2E" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </div>`;
+}
+function svgCheckBadge(x, y, sz, t) {
+  const sc = 1 + Math.sin(t * 3.0) * 0.04;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(10deg) scale(${sc});">
+    <svg viewBox="0 0 100 100" width="${sz}" height="${sz}">
+      <circle cx="50" cy="50" r="44" fill="#16A34A" stroke="#10233F" stroke-width="7"/>
+      <path d="M29 52l14 14 29-31" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>`;
+}
+function svgCrossBadge(x, y, sz, t) {
+  const sc = 1 + Math.sin(t * 3.0) * 0.04;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(-10deg) scale(${sc});">
+    <svg viewBox="0 0 100 100" width="${sz}" height="${sz}">
+      <circle cx="50" cy="50" r="44" fill="#E11D48" stroke="#10233F" stroke-width="7"/>
+      <path d="M33 33l34 34M67 33L33 67" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+    </svg>
+  </div>`;
+}
+function svgSpeechQ(x, y, sz, t) {
+  const dy = Math.sin(t * 2.2 + 0.4) * 7;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+dy}px;transform:translate(-50%,-50%) rotate(10deg);">
+    <svg viewBox="0 0 110 100" width="${sz}" height="${sz*0.91}">
+      <path d="M16 14h78a12 12 0 0 1 12 12v42a12 12 0 0 1-12 12H46L26 94V80H16a12 12 0 0 1-12-12V26a12 12 0 0 1 12-12z" fill="#FACC15" stroke="#10233F" stroke-width="6" stroke-linejoin="round"/>
+      <text x="55" y="61" text-anchor="middle" font-family="Andika,sans-serif" font-size="52" font-weight="700" fill="#10233F">?</text>
+    </svg>
+  </div>`;
+}
+function svgApple(x, y, sz, t) {
+  const dy = Math.sin(t * 2.1 + 1.2) * 6;
+  return `<div class="prop-sticker" style="left:${x}px;top:${y+dy}px;transform:translate(-50%,-50%) rotate(-8deg);">
+    <svg viewBox="0 0 100 105" width="${sz}" height="${sz*1.05}">
+      <path d="M50 26c18-12 40 2 38 30-2 26-18 42-38 36-20 6-36-10-38-36-2-28 20-42 38-30z" fill="#FF4D2E" stroke="#10233F" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M50 26c2-12 10-18 16-18" fill="none" stroke="#10233F" stroke-width="6" stroke-linecap="round"/>
+      <path d="M52 22c6-12 20-12 24-4-8 8-18 8-24 4z" fill="#22C55E" stroke="#10233F" stroke-width="4.5" stroke-linejoin="round"/>
+      <ellipse cx="34" cy="48" rx="6" ry="12" fill="rgba(255,255,255,0.45)" transform="rotate(-18 34 48)"/>
+    </svg>
+  </div>`;
+}
+function svgArrowUp(x1, y1, x2, y2, col='#FACC15') {
+  const cx = (x1 + x2) / 2 - 22;
+  const cy = (y1 + y2) / 2;
+  return `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;pointer-events:none;z-index:21;">
+    <path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="7" stroke-dasharray="10 12" stroke-linecap="round"/>
+    <circle cx="${x2}" cy="${y2}" r="9" fill="${col}" stroke="#10233F" stroke-width="4"/>
+  </svg>`;
+}
+function svgBurst(cx, cy, t, tStart) {
+  if (t < tStart || t > tStart + 0.65) return '';
+  const p = seg(t, tStart, tStart + 0.65);
+  const dirs = [[-78,-62],[82,-54],[-68,58],[76,60],[0,-84]];
+  let h = '';
+  for (let i = 0; i < dirs.length; i++) {
+    const [dx, dy] = dirs[i];
+    const col = ['#FACC15','#FFFFFF','#00E5A3','#FF6B9D','#38BDF8'][i];
+    h += `<div style="position:absolute;left:${cx + dx*easeOut(p)}px;top:${cy + dy*easeOut(p)}px;width:22px;height:22px;
+      border-radius:${i%2===0?'50%':'5px'};background:${col};border:3px solid #10233F;
+      transform:translate(-50%,-50%) rotate(${p*140}deg) scale(${1 - p*0.65});opacity:${1 - p};pointer-events:none;z-index:68;"></div>`;
+  }
+  return h;
+}
+function svgSpeedLines(cx, cy, t) {
+  const op = 0.65 + Math.sin(t * 24) * 0.2;
+  return `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;pointer-events:none;z-index:24;opacity:${op};">
+    <line x1="${cx-240}" y1="${cy-50}" x2="${cx-155}" y2="${cy-35}" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <line x1="${cx-260}" y1="${cy}" x2="${cx-165}" y2="${cy}" stroke="#FACC15" stroke-width="6" stroke-linecap="round"/>
+    <line x1="${cx+165}" y1="${cy-40}" x2="${cx+245}" y2="${cy-52}" stroke="#FACC15" stroke-width="6" stroke-linecap="round"/>
+    <line x1="${cx+170}" y1="${cy+8}" x2="${cx+255}" y2="${cy+18}" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </svg>`;
+}
+
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const seg = (t, a, b) => clamp01((t - a) / Math.max(0.0001, b - a));
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const easeSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+const easeOutBack = (t) => {
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+};
+function quadBez(x0, y0, cx, cy, x1, y1, u) {
+  const v = 1 - u;
+  return [v*v*x0 + 2*v*u*cx + u*u*x1, v*v*y0 + 2*v*u*cy + u*u*y1];
+}
+
+const stage = document.getElementById('stage');
+const bgRays = document.getElementById('bg-rays');
+const bgDots = document.getElementById('bg-dots');
+const bgConf = document.getElementById('bg-confetti');
+const topProg = document.getElementById('top-progress');
+const hdr = document.getElementById('ae-header');
+const ch = document.getElementById('ae-chapter');
+const idx = document.getElementById('ae-index');
+const layer = document.getElementById('scene-layer');
+const subBox = document.getElementById('sub-box');
+const brand = document.getElementById('brand-mark');
+
+let _lastThemeKey = null;
+function setTheme(key, t) {
+  const th = BG_THEMES[key] || BG_THEMES.violetPink;
+  if (_lastThemeKey !== key) {
+    _lastThemeKey = key;
+    stage.style.background = `linear-gradient(165deg, ${th.top} 0%, ${th.bottom} 100%)`;
+    bgRays.style.background = `radial-gradient(circle at 18% 20%, ${th.glow} 0%, transparent 38%), radial-gradient(circle at 86% 74%, ${th.glow} 0%, transparent 42%), radial-gradient(circle at 72% 18%, rgba(255,255,255,0.10) 0%, transparent 26%)`;
+    bgRays.style.transform = `translate(-50%,-50%)`;
+    bgDots.style.backgroundImage = `radial-gradient(${th.dot} 2.6px, transparent 2.6px)`;
+    bgDots.style.backgroundSize = '34px 34px';
+    stage.style.color = th.fg;
+    topProg.style.background = th.bar;
+    brand.style.color = th.brand;
+    let chHtml = '';
+    for (let i = 0; i < CONF_SEEDS.length; i++) {
+      const cf = CONF_SEEDS[i];
+      if (i % 2 === 1) {
+        chHtml += `<div class="geo-star" style="left:${cf.x}px;top:${cf.y}px;width:28px;height:28px;border-radius:7px;background:${th.confetti[i % th.confetti.length]};border:3.5px solid #10233F;"></div>`;
+      } else {
+        chHtml += `<div class="pill-conf" style="left:${cf.x}px;top:${cf.y}px;width:${cf.w}px;height:${cf.h}px;background:${th.confetti[i % th.confetti.length]};transform:rotate(${cf.r}deg);border:3.5px solid #10233F;"></div>`;
+      }
+    }
+    // Authentic Episode-4 comic starburst + center glow ring + top-left halftone dots + tilted yellow bar!
+    chHtml += `<div class="bg-starburst"><svg viewBox="0 0 1500 1500" width="1500" height="1500"><polygon points="750,750 1490,750 1483,853" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 1445,1003 1403,1097" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 1317,1226 1245,1300" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 1120,1391 1027,1436" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 878,1479 776,1490" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 622,1479 521,1454" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 380,1391 294,1333" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 183,1226 122,1142" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 55,1003 26,904" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 10,750 17,647" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 55,497 97,403" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 183,274 255,200" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 380,109 473,64" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 622,21 724,10" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 878,21 979,46" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 1120,109 1206,167" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 1317,274 1378,358" fill="rgba(255,255,255,0.40)"/><polygon points="750,750 1445,497 1474,596" fill="rgba(255,255,255,0.40)"/></svg></div>`;
+    chHtml += `<div class="bg-ring"></div>`;
+    chHtml += `<div class="bg-ht-corner"></div>`;
+    chHtml += `<div class="bg-diag-bar"></div>`;
+    bgConf.innerHTML = chHtml;
+  }
+  return th;
+}
+
+function measureRow(tokens, fontSize, gap = 22) {
+  const widths = tokens.map((tok) => {
+    let w = 0;
+    for (const c of tok) {
+      if (c === 'i' || c === 'l' || c === 'I' || c === "'" || c === ',' || c === '.') w += 0.28 * fontSize;
+      else if (c === 'm' || c === 'w' || c === 'M' || c === 'W') w += 0.80 * fontSize;
+      else if (c >= 'A' && c <= 'Z') w += 0.65 * fontSize;
+      else w += 0.54 * fontSize;
+    }
+    return Math.max(w, fontSize * 0.45);
+  });
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (tokens.length - 1);
+  let x = 540 - total / 2;
+  const centers = [];
+  for (let i = 0; i < tokens.length; i++) {
+    centers.push(x + widths[i] / 2);
+    x += widths[i] + gap;
+  }
+  return { centers, widths, total };
+}
+
+function formatSubHTML(text, accentColor) {
+  return text.replace(/([A-Za-z][A-Za-z0-9',?\s/-]*[A-Za-z0-9'?]|[A-Za-z]+|⇄|→)/g,
+    (m) => m === '⇄'
+      ? `<span class="swap-pill" style="font-size:24px;padding:0px 9px;margin:0 5px;">⇄</span>`
+      : m === '→'
+      ? `<span class="en" style="color:${accentColor};padding:0 5px;font-weight:700;">→</span>`
+      : `<span class="sub-en" style="color:${accentColor};">${m}</span>`
+  );
+}
+
+const SLOT_X = [225, 515, 815];
+const SLOT_W = [222, 232, 266];
+const SLOT_H = 114;
+
+function renderSourceQuestion(qTokens, qY, qSize, t, tLift, swapIndices, darkBg = false) {
+  const gap = qTokens.join(' ').length > 20 ? 16 : 22;
+  const m = measureRow(qTokens, qSize, gap);
+  const haloP = seg(t, tLift - 0.5, tLift);
+  const dimP = seg(t, tLift, tLift + 0.35);
+  let html = '';
+  for (let i = 0; i < qTokens.length; i++) {
+    const isSwap = swapIndices.includes(i);
+    const col = isSwap
+      ? (i === swapIndices[0] ? C.TOBE : C.SUBJ)
+      : (darkBg ? '#FFFFFF' : C.INK);
+    const op = isSwap ? lerp(1, 0.24, dimP) : 1;
+    html += `<div class="en" style="position:absolute;left:${m.centers[i]}px;top:${qY}px;transform:translate(-50%,-50%);font-size:${qSize}px;font-weight:700;color:${col};opacity:${op};white-space:nowrap;z-index:20;">${qTokens[i]}</div>`;
+    if (isSwap && t >= tLift - 0.5) {
+      const hCol = i === swapIndices[0] ? C.TOBE : C.SUBJ;
+      const bw = Math.max(m.widths[i] + 34, 86);
+      html += `<div style="position:absolute;left:${m.centers[i]}px;top:${qY}px;width:${bw}px;height:${qSize + 30}px;
+        transform:translate(-50%,-50%) scale(${lerp(0.92, 1, easeOut(haloP))});
+        border:5px solid ${hCol};border-radius:20px;background:${hCol}18;
+        opacity:${lerp(0.85, 0.38, dimP)};z-index:18;"></div>`;
+    }
+  }
+  return { html, centers: m.centers, widths: m.widths };
+}
+
+function renderFloatingSticker(x, y, text, color, size, rot, sc, sx, sy, air, z) {
+  const sh = air ? '0 14px 26px rgba(0,0,0,0.22)' : '0 8px 0 #111111';
+  return `<div class="sticker-word" style="left:${x}px;top:${y}px;font-size:${size}px;color:${color};
+    border-color:${color};box-shadow:${sh};z-index:${z};
+    transform:translate(-50%,-50%) rotate(${rot}deg) scale(${sc}) scaleX(${sx}) scaleY(${sy});">${text}</div>`;
+}
+
+function renderSlotRipple(sx, sy, sw, color, t, tLand) {
+  if (t < tLand || t > tLand + 0.55) return '';
+  const p = seg(t, tLand, tLand + 0.55);
+  return `<div style="position:absolute;left:${sx}px;top:${sy}px;width:${sw + p*42}px;height:${SLOT_H + p*30}px;
+    transform:translate(-50%,-50%);border:5px solid ${color};border-radius:24px;
+    opacity:${(1 - p) * 0.72};pointer-events:none;z-index:16;"></div>`;
+}
+
+function renderAnswerBuild(opts) {
+  const {
+    t, qTokens, subject, verb, yes,
+    swapIndices = [0, 1],
+    qY, swapY, rowY,
+    tYes, tComma, tLift, tPronLand, tVerbLand, tNotStart, tNotDur,
+    notText = "n't", directAmNot = false,
+    darkBg = false, showTrayLabels = true, swapCalloutText = '',
+    convBadge = '', // e.g. 'you → I'
+    convColor = C.GOLD,
+  } = opts;
+
+  const badgeColor = yes ? C.YES : C.NO;
+  const qSize = qTokens.join(' ').length > 21 ? 56 : (qTokens.join(' ').length > 17 ? 62 : 70);
+  const src = renderSourceQuestion(qTokens, qY, qSize, t, tLift, swapIndices, darkBg);
+  const vIdx = swapIndices[0];
+  const pIdx = swapIndices[swapIndices.length - 1];
+  const verbX = src.centers[vIdx];
+  const pronX = (src.centers[swapIndices[1]] + src.centers[pIdx]) / 2;
+
+  let html = `<div style="position:absolute;left:64px;right:64px;top:${qY - 58}px;height:116px;
+    background:#FFFFFF;
+    border:5px solid #10233F;
+    border-radius:30px;box-shadow:0 12px 0 rgba(16,35,63,0.42);transform:rotate(-0.8deg);z-index:10;"></div>` + src.html;
+
+  // Optional conversion badge right above/between question and swap lane
+  if (convBadge && t >= tYes - 0.15) {
+    const cp = easeOutBack(seg(t, tYes - 0.15, tYes + 0.35));
+    html += `<div style="position:absolute;left:540px;top:${qY - 102}px;transform:translate(-50%,-50%) scale(${lerp(0.7,1,cp)});opacity:${clamp01(cp)};z-index:42;">
+      <div class="en" style="display:inline-flex;align-items:center;gap:10px;direction:ltr;unicode-bidi:isolate;padding:10px 28px;
+        background:${convColor};color:#111111;border:4px solid #111111;border-radius:999px;
+        box-shadow:0 6px 0 #111111;font-size:36px;font-weight:700;white-space:nowrap;">
+        ${convBadge}
+      </div>
+    </div>`;
+  }
+
+  const liftDur = Math.max(0.28, (tPronLand - tLift) * 0.22);
+  const hold1Dur = Math.max(0.08, (tPronLand - tLift) * 0.08);
+  const swapDur = Math.max(0.42, (tPronLand - tLift) * 0.42);
+  const hold2Dur = Math.max(0.06, (tPronLand - tLift) * 0.06);
+
+  const liftEnd = tLift + liftDur;
+  const swapStart = liftEnd + hold1Dur;
+  const swapEnd = swapStart + swapDur;
+  const dropStart = swapEnd + hold2Dur;
+  const verbDropStart = Math.min(tVerbLand - 0.20, dropStart + 0.14);
+
+  // Answer Tray
+  const trayP = easeOutBack(seg(t, tYes - 0.24, tYes + 0.22));
+  const trayOp = clamp01(seg(t, tYes - 0.24, tYes + 0.08));
+  html += `<div style="position:absolute;left:68px;right:68px;top:${rowY - 82}px;height:164px;
+    background:${darkBg ? 'rgba(255,255,255,0.10)' : '#FFFFFF'};
+    border:6px solid #10233F;border-radius:32px;
+    box-shadow:0 12px 0 ${badgeColor}, 0 18px 0 #10233F;
+    opacity:${trayOp};transform:rotate(0.7deg) scale(${lerp(0.92, 1, trayP)});z-index:12;"></div>`;
+
+  const slotLabels = ['۱. ' + (yes ? 'بله + کاما' : 'نه + کاما'), '۲. ضمیر', directAmNot ? '۳. I\'m not' : (yes ? '۳. فعل' : '۳. فعل منفی')];
+  const slotColors = [badgeColor, C.SUBJ, C.TOBE];
+  const ripples = [tYes + 0.18, tPronLand, tVerbLand];
+
+  for (let i = 0; i < 3; i++) {
+    const sx = SLOT_X[i], sw = SLOT_W[i], sc = slotColors[i];
+    const active = (i === 0 && t >= tYes) || (i === 1 && t >= tPronLand) || (i === 2 && t >= tVerbLand);
+    html += `<div style="position:absolute;left:${sx}px;top:${rowY}px;width:${sw}px;height:${SLOT_H}px;
+      transform:translate(-50%,-50%);border-radius:20px;
+      background:${active ? (sc + '15') : (darkBg ? 'rgba(255,255,255,0.06)' : 'rgba(17,17,17,0.035)')};
+      border:3.5px ${active ? 'solid' : 'dashed'} ${active ? sc : 'rgba(17,17,17,0.28)'};
+      opacity:${trayOp};z-index:14;"></div>`;
+    if (showTrayLabels && directAmNot && t >= tVerbLand + 0.65 && i === 2) {
+      html += `<div class="fa" style="position:absolute;left:665px;top:${rowY + 106}px;transform:translateX(-50%);
+        font-size:25px;font-weight:900;opacity:${trayOp * 0.92};
+        color:#FFFFFF;text-shadow:0 3px 0 rgba(16,35,63,0.45);background:rgba(16,35,63,0.52);padding:4px 18px;border-radius:999px;white-space:nowrap;z-index:15;">۲+۳. I'm not.</div>`;
+    }
+    if (showTrayLabels && !(directAmNot && t >= tVerbLand + 0.65 && (i === 1 || i === 2))) {
+      html += `<div class="fa" style="position:absolute;left:${sx}px;top:${rowY + 106}px;transform:translateX(-50%);
+        font-size:25px;font-weight:900;opacity:${trayOp * 0.85};
+        color:#FFFFFF;text-shadow:0 3px 0 #10233F;background:rgba(16,35,63,0.42);padding:4px 14px;border-radius:999px;white-space:nowrap;z-index:15;">${slotLabels[i]}</div>`;
+    }
+    html += renderSlotRipple(sx, rowY, sw, sc, t, ripples[i]);
+  }
+
+  // NO tray-border ⇄ badge between slots 2 & 3 (removed cleanly per user feedback!)
+
+  // Yes / No token + comma
+  if (t >= tYes) {
+    const enterRaw = seg(t, tYes, tYes + 0.34);
+    const enterScale = easeOutBack(enterRaw);
+    const commaRaw = seg(t, tComma, tComma + 0.24);
+    const commaScale = easeOutBack(commaRaw);
+    const commaHtml = t >= tComma ? `<span style="display:inline-block;transform:scale(${commaScale});margin-left:2px;">,</span>` : '';
+    html += renderFloatingSticker(
+      SLOT_X[0], rowY,
+      (yes ? 'Yes' : 'No') + commaHtml,
+      badgeColor, 66, 0, enterScale, 1, 1, false, 34
+    );
+  }
+
+  // Animated SVG Dashed Guide Trails
+  const pArcCx = (pronX + SLOT_X[1]) / 2;
+  const pArcCy = swapY - 92;
+  const vArcCx = (verbX + SLOT_X[2]) / 2;
+  const vArcCy = swapY + 92;
+  const crossX = (verbX + SLOT_X[2] + pronX + SLOT_X[1]) / 4;
+
+  const guideReveal = seg(t, tLift, swapEnd);
+  const guideFade = 1 - seg(t, tVerbLand + 0.35, tVerbLand + 1.0);
+  if (t >= tLift && guideFade > 0.01) {
+    const dashOff = -(t * 60);
+    html += `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;pointer-events:none;z-index:26;">
+      <path d="M${pronX} ${qY} L${pronX} ${swapY} Q${pArcCx} ${pArcCy} ${SLOT_X[1]} ${swapY} L${SLOT_X[1]} ${rowY}"
+            fill="none" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="8 15" stroke-dashoffset="${dashOff}"
+            stroke-linecap="round" opacity="${0.82 * guideReveal * guideFade}" />
+      <path d="M${verbX} ${qY} L${verbX} ${swapY} Q${vArcCx} ${vArcCy} ${SLOT_X[2]} ${swapY} L${SLOT_X[2]} ${rowY}"
+            fill="none" stroke="#FACC15" stroke-width="6" stroke-dasharray="8 15" stroke-dashoffset="${dashOff}"
+            stroke-linecap="round" opacity="${0.82 * guideReveal * guideFade}" />
+    </svg>`;
+  }
+
+  // Mid-air Yellow ⇄ Crossing Badge (cleanly right at the trail crossing!)
+  const inSwap = t >= swapStart && t < swapEnd;
+  const swapBadgePop = inSwap ? Math.sin(seg(t, swapStart, swapEnd) * Math.PI) : 0;
+  if (swapBadgePop > 0.04) {
+    html += svgSpeedLines(crossX, swapY, t);
+    html += `<div class="en" style="position:absolute;left:${crossX}px;top:${swapY}px;width:68px;height:68px;
+      transform:translate(-50%,-50%) scale(${0.72 + 0.42 * swapBadgePop});
+      background:${C.GOLD};border:5px solid #111111;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:#111111;
+      box-shadow:0 5px 0 #111111;z-index:58;">⇄</div>`;
+    if (swapCalloutText) {
+      const cp = easeOutBack(seg(t, swapStart, swapStart + 0.35));
+      html += `<div class="fa" style="position:absolute;left:${crossX}px;top:${swapY - 82}px;
+        transform:translate(-50%,-50%) scale(${lerp(0.7, 1, cp)});opacity:${clamp01(cp)};
+        padding:9px 22px;background:#111111;color:${C.GOLD};border:4px solid #111111;border-radius:16px;
+        box-shadow:0 6px 0 rgba(0,0,0,0.28);font-size:27px;font-weight:900;white-space:nowrap;z-index:57;">
+        ${swapCalloutText}
+      </div>`;
+    }
+  }
+
+  // Subject/Pronoun 5-Stage Flight (with morph mid-air!)
+  const srcSubjTxt = qTokens.slice(swapIndices[1], pIdx + 1).join(' ');
+  const pronSize = subject.length >= 5 ? 58 : 66;
+  if (t >= tLift) {
+    let px = pronX, py = qY, prot = 0, psc = 1, psx = 1, psy = 1, pAir = true, pTxt = srcSubjTxt;
+    if (t < liftEnd) {
+      const u = easeSine(seg(t, tLift, liftEnd));
+      py = lerp(qY, swapY, u); psc = lerp(1, 1.06, u);
+    } else if (t < swapStart) {
+      const h = seg(t, liftEnd, swapStart);
+      py = swapY - Math.sin(h * Math.PI) * 5; psc = 1.06;
+    } else if (t < swapEnd) {
+      const raw = seg(t, swapStart, swapEnd);
+      const u = easeSine(raw);
+      [px, py] = quadBez(pronX, swapY, pArcCx, pArcCy, SLOT_X[1], swapY, u);
+      const arc = Math.sin(raw * Math.PI);
+      prot = -7 * arc;
+      const morphDip = (raw > 0.34 && raw < 0.66) ? Math.abs(raw - 0.50) / 0.16 : 1;
+      psc = (1.06 + arc * 0.08) * (0.86 + 0.14 * morphDip);
+      pTxt = raw < 0.50 ? srcSubjTxt : subject;
+    } else if (t < dropStart) {
+      const h = seg(t, swapEnd, dropStart);
+      px = SLOT_X[1]; py = swapY - Math.sin(h * Math.PI) * 4; psc = 1.06; pTxt = subject;
+    } else if (t < tPronLand) {
+      const u = easeSine(seg(t, dropStart, tPronLand));
+      px = SLOT_X[1]; py = lerp(swapY, rowY, u); psc = lerp(1.06, 1, u); pTxt = subject;
+    } else {
+      const bounce = t < tPronLand + 0.34 ? Math.sin(seg(t, tPronLand, tPronLand + 0.34) * Math.PI) : 0;
+      px = SLOT_X[1]; py = rowY; psc = 1; psx = 1 + bounce * 0.11; psy = 1 - bounce * 0.08; pAir = false; pTxt = subject;
+    }
+    if (!(directAmNot && t >= tVerbLand)) {
+      html += renderFloatingSticker(px, py, pTxt, C.SUBJ, pTxt.length > 7 ? 42 : pronSize, prot, psc, psx, psy, pAir, 64);
+    }
+  }
+
+  // Verb 5-Stage Flight
+  const srcVerbTxt = qTokens[vIdx];
+  const lowerVerb = verb;
+  const verbSize = yes ? 66 : 58;
+  if (t >= tLift && t < tVerbLand) {
+    let vx = verbX, vy = qY, vrot = 0, vsc = 1, vTxt = srcVerbTxt;
+    if (t < liftEnd) {
+      const u = easeSine(seg(t, tLift, liftEnd));
+      vy = lerp(qY, swapY, u); vsc = lerp(1, 1.05, u);
+    } else if (t < swapStart) {
+      const h = seg(t, liftEnd, swapStart);
+      vy = swapY + Math.sin(h * Math.PI) * 5; vsc = 1.05;
+    } else if (t < swapEnd) {
+      const raw = seg(t, swapStart, swapEnd);
+      const u = easeSine(raw);
+      [vx, vy] = quadBez(verbX, swapY, vArcCx, vArcCy, SLOT_X[2], swapY, u);
+      const arc = Math.sin(raw * Math.PI);
+      vrot = 6 * arc; vsc = 1.05 + arc * 0.04;
+      vTxt = raw < 0.48 ? srcVerbTxt : lowerVerb;
+    } else if (t < verbDropStart) {
+      vx = SLOT_X[2]; vy = swapY; vsc = 1.05; vTxt = lowerVerb;
+    } else {
+      const u = easeSine(seg(t, verbDropStart, tVerbLand));
+      vx = SLOT_X[2]; vy = lerp(swapY, rowY, u); vsc = lerp(1.05, 1, u); vTxt = lowerVerb;
+    }
+    html += renderFloatingSticker(vx, vy, vTxt, C.TOBE, verbSize, vrot, vsc, 1, 1, true, 62);
+  }
+
+  // Special FUSED pill for `No, I'm not.` — I and 'm not stick together as ONE unified block!
+  if (directAmNot && t >= tVerbLand) {
+    const fuseP = easeSine(seg(t, tVerbLand + 0.15, tVerbLand + 0.65));
+    const fused = fuseP >= 0.85;
+    if (fused) {
+      const pop = easeOutBack(seg(t, tVerbLand + 0.65, tVerbLand + 0.95));
+      html += renderFloatingSticker(665, rowY, "I'm not.", C.TOBE, 60, 0, lerp(0.92, 1.0, pop), 1, 1, false, 70);
+      html += svgBurst(665, rowY, t, tVerbLand + 0.65);
+    } else {
+      const ix = lerp(SLOT_X[1], 592, fuseP);
+      const ax = lerp(SLOT_X[2], 742, fuseP);
+      html += renderFloatingSticker(ix, rowY, 'I', C.SUBJ, 64, 0, 1, 1, 1, true, 66);
+      html += renderFloatingSticker(ax, rowY, "'m not", C.TOBE, 52, 0, 1, 1, 1, true, 67);
+    }
+  }
+  // Landed VerbTok (+ optional not->n't spark fusion)
+  else if (t >= tVerbLand) {
+    const bounce = t < tVerbLand + 0.34 ? Math.sin(seg(t, tVerbLand, tVerbLand + 0.34) * Math.PI) : 0;
+    const vsx = 1 + bounce * 0.10, vsy = 1 - bounce * 0.08;
+    let displayVerb = lowerVerb;
+    let periodHtml = '';
+    if (yes) {
+      const perRaw = seg(t, tVerbLand + 0.18, tVerbLand + 0.36);
+      periodHtml = perRaw > 0 ? `<span style="display:inline-block;transform:scale(${easeOutBack(perRaw)});margin-left:2px;">.</span>` : '';
+    } else if (directAmNot) {
+      displayVerb = "'m not";
+      const perRaw = seg(t, tVerbLand + 0.18, tVerbLand + 0.36);
+      periodHtml = perRaw > 0 ? `<span style="display:inline-block;transform:scale(${easeOutBack(perRaw)});margin-left:2px;">.</span>` : '';
+    } else if (t >= tNotStart) {
+      const np = seg(t, tNotStart, tNotStart + tNotDur);
+      if (np >= 0.70) {
+        displayVerb = lowerVerb + "n't";
+        const sparkP = seg(np, 0.70, 0.96);
+        if (sparkP < 1) {
+          html += `<div style="position:absolute;left:${SLOT_X[2] + 44}px;top:${rowY}px;width:${36 + sparkP*64}px;height:${36 + sparkP*64}px;
+            transform:translate(-50%,-50%);border:6px solid #FACC15;border-radius:50%;opacity:${1 - sparkP};pointer-events:none;z-index:68;"></div>`;
+        }
+        periodHtml = `<span style="display:inline-block;transform:scale(${easeOutBack(seg(np, 0.70, 0.96))});margin-left:2px;">.</span>`;
+      } else {
+        const fuseX = lerp(SLOT_X[2] + 178, SLOT_X[2] + 92, easeSine(seg(np, 0.18, 0.70)));
+        const squeeze = seg(np, 0.56, 0.70);
+        html += `<div class="sticker-word" style="left:${fuseX}px;top:${rowY}px;font-size:46px;color:#FFFFFF;background:${C.NOT};border-color:#10233F;z-index:66;transform:translate(-50%,-50%) scale(${lerp(0.8, 1.0, easeOutBack(seg(np, 0, 0.25)))}) scaleX(${1 - squeeze * 0.28});">not</div>`;
+      }
+    }
+    html += renderFloatingSticker(SLOT_X[2], rowY, displayVerb + periodHtml, C.TOBE, directAmNot ? 50 : (displayVerb.length >= 5 ? 54 : 66), 0, 1, vsx, vsy, false, 36);
+  }
+
+  html += svgBurst(SLOT_X[2], rowY, t, tVerbLand);
+  return html;
+}
+
+function render(t) {
+  topProg.style.width = `${(clamp01(t / DURATION) * 100).toFixed(2)}%`;
+
+  // Subtitle
+  const sub = SUBS.find((s) => t >= s.start && t < s.end) || null;
+  let subAccent = C.GOLD;
+  let th = BG_THEMES.emerald;
+  let html = '';
+
+  // 1) HOOK — EMERALD SUNBURST (cover signature!)
+  if (t < B.stmt) {
+    th = setTheme('violetPink', t);
+    ch.textContent = 'پراسپکت نهم • درس ۱';
+    idx.textContent = 'قسمت ۹';
+    subAccent = C.GOLD;
+    const p1 = 0.94 + 0.06 * easeOutBack(seg(t, B.hook, B.hook + 0.25));
+    const p2 = 0.92 + 0.08 * easeOutBack(seg(t, B.hook, B.hook + 0.35));
+    const p3 = easeOut(seg(t, B.hookPromise, B.hookPromise + 0.45));
+
+    html = `
+      <div style="position:absolute;left:64px;right:64px;top:240px;text-align:center;">
+        <div class="fa" style="display:inline-block;padding:10px 28px;background:#FF4D2E;color:#FFFFFF;border:4px solid #111111;border-radius:999px;box-shadow:0 6px 0 #111111;font-size:30px;font-weight:900;opacity:${clamp01(p1)};">نکته طلایی امتحان نهم</div>
+        <div style="position:relative;width:300px;height:300px;margin:28px auto 0;transform:scale(${lerp(0.72,1,clamp01(p1))});">
+          <div style="position:absolute;inset:12px;background:${C.GOLD};border:6px solid #111111;border-radius:50%;box-shadow:0 12px 0 #111111;"></div>
+          <img src="assets/img/mascot.png" style="position:absolute;left:50%;top:50%;width:310px;height:310px;object-fit:contain;transform:translate(-50%,-52%);" />
+        </div>
+        <div class="fa" style="font-size:86px;font-weight:900;line-height:1.14;margin-top:16px;color:#FFFFFF;text-shadow:0 8px 0 #111111;transform:scale(${lerp(0.86,1,clamp01(p1))});">
+          <span class="en" style="color:${C.GOLD};">you</span> و اسم‌ها<br/>گیجت می‌کنن؟
+        </div>
+        <div style="display:flex;justify-content:center;gap:22px;margin-top:42px;direction:ltr;opacity:${clamp01(p2)};transform:scale(${lerp(0.75,1,p2)});">
+          <div class="wblock wb-subj wblock-hard" style="font-size:56px;transform:rotate(-4deg);">you</div>
+          <div class="wblock wb-gold wblock-hard" style="font-size:56px;transform:rotate(2deg);">Ali</div>
+          <div class="wblock wb-no wblock-hard" style="font-size:56px;transform:rotate(4deg);">Sara</div>
+        </div>
+        <div class="fa" style="margin-top:46px;font-size:38px;font-weight:900;color:#111111;background:#FFFFFF;display:inline-block;padding:14px 36px;border:5px solid #111111;border-radius:20px;box-shadow:0 8px 0 #111111;opacity:${p3};transform:translateY(${(1-p3)*20}px);">
+          تو ۲ دقیقه کامل حلش کن!
+        </div>
+      </div>
+      ${svgSpeechQ(145, 395, 112, t)}${svgPlus(945, 360, 56, t, 1, '#FF8DA1')}${svgGradCap(148, 1280, 120, t)}${svgHeartBolt(930, 1270, 108, t)}
+    `;
+  }
+
+  // 2) BRIEF LESSON 1 STATEMENT REMINDER — COBALT SUNBURST
+  else if (t < B.qFlip) {
+    th = setTheme('skyViolet', t);
+    ch.textContent = 'یادآوری سریع درس ۱';
+    idx.textContent = '۱ از ۶';
+    subAccent = C.GOLD;
+    const p1 = easeOutBack(seg(t, B.stmtSlot1, B.stmtSlot1 + 0.35));
+    const p2 = easeOutBack(seg(t, B.stmtSlot2, B.stmtSlot2 + 0.35));
+    const p3 = easeOutBack(seg(t, B.stmtSlot3, B.stmtSlot3 + 0.35));
+    const pe = easeOutBack(seg(t, B.stmtEx, B.stmtEx + 0.4));
+
+    html = `
+      <div style="position:absolute;left:72px;right:72px;top:270px;text-align:right;direction:rtl;">
+        <div style="font-size:32px;font-weight:900;color:${C.GOLD};">قدم اول • جمله خبری</div>
+        <div style="font-size:68px;font-weight:900;line-height:1.18;margin-top:8px;text-shadow:0 6px 0 #111111;">فرمول ساده درس ۱</div>
+      </div>
+      <div style="position:absolute;left:54px;right:54px;top:600px;padding:36px 22px 46px;background:#FFFFFF;border:6px solid #10233F;border-radius:32px;box-shadow:0 14px 0 rgba(16,35,63,0.45);display:flex;justify-content:center;align-items:flex-start;gap:14px;direction:ltr;transform:rotate(-0.8deg);">
+        <div style="text-align:center;opacity:${clamp01(p1)};transform:scale(${lerp(0.75,1,p1)});">
+          <div class="wblock wb-subj wblock-hard" style="font-size:46px;padding:14px 24px;">You</div>
+          <div class="fa" style="margin-top:14px;font-size:24px;font-weight:900;color:#2563EB;">۱. فاعل / ضمیر</div>
+        </div>
+        <div class="en" style="font-size:46px;font-weight:700;color:#10233F;padding-top:16px;opacity:${clamp01(p2)};">+</div>
+        <div style="text-align:center;opacity:${clamp01(p2)};transform:scale(${lerp(0.75,1,p2)});">
+          <div class="wblock wb-verb wblock-hard" style="font-size:46px;padding:14px 24px;">are</div>
+          <div class="fa" style="margin-top:14px;font-size:24px;font-weight:900;color:#FF4D2E;">۲. فعل to be</div>
+        </div>
+        <div class="en" style="font-size:46px;font-weight:700;color:#10233F;padding-top:16px;opacity:${clamp01(p3)};">+</div>
+        <div style="text-align:center;opacity:${clamp01(p3)};transform:scale(${lerp(0.75,1,p3)});">
+          <div class="wblock wb-ink wblock-hard" style="font-size:42px;padding:14px 20px;">a student</div>
+          <div class="fa" style="margin-top:14px;font-size:24px;font-weight:900;color:#10233F;">۳. ادامه جمله</div>
+        </div>
+      </div>
+      <div style="position:absolute;left:72px;right:72px;top:980px;text-align:center;opacity:${clamp01(pe)};transform:scale(${lerp(0.85,1,pe)});">
+        <div class="en" style="display:inline-block;padding:18px 40px;background:${C.GOLD};color:#111111;border:5px solid #111111;border-radius:22px;box-shadow:0 9px 0 #111111;font-size:52px;font-weight:700;">You are a student.</div>
+        <div class="fa" style="margin-top:26px;font-size:38px;font-weight:900;color:#FFFFFF;text-shadow:0 4px 0 #111111;">تو یک دانش‌آموزی.</div>
+      </div>
+      ${svgGradCap(910, 480, 136, t)}${svgBook(145, 475, 124, t)}${svgMascotPeek(120, 1320, 175, t, 'left')}
+    `;
+  }
+
+  // 3) QUESTION FLIP — SUNNY GOLD SUNBURST
+  else if (t < B.youSingIntro) {
+    th = setTheme('tealBlue', t);
+    ch.textContent = 'سؤالی کردن جمله';
+    idx.textContent = '۲ از ۶';
+    subAccent = C.TOBE;
+    const swapRaw = seg(t, B.qSwap, B.qSwap + 1.45);
+    const swapU = easeSine(swapRaw);
+    const arc = Math.sin(swapRaw * Math.PI);
+    const markP = seg(t, B.qMark, B.qMark + 0.4);
+    const rowY = 820;
+    const x0 = 205, x1 = 415, restX = 710, markX = 930;
+    const midX = (x0 + x1) / 2;
+    const [youX, youY] = quadBez(x0, rowY, midX, rowY + 146, x1, rowY, swapU);
+    const [areX, areY] = quadBez(x1, rowY, midX, rowY - 146, x0, rowY, swapU);
+    const inAir = swapRaw > 0.02 && swapRaw < 0.98;
+    const dashOff = -(t * 60);
+
+    html = `
+      <div style="position:absolute;left:72px;right:72px;top:270px;text-align:right;direction:rtl;">
+        <div style="font-size:32px;font-weight:900;color:#FACC15;text-shadow:0 3px 0 rgba(16,35,63,0.35);">قدم دوم • سؤالی کردن</div>
+        <div style="font-size:66px;font-weight:900;line-height:1.18;margin-top:8px;">جای دو کلمه اول عوض می‌شه <span class="swap-pill" style="font-size:36px;padding:2px 16px;vertical-align:middle;">⇄</span></div>
+      </div>
+      <div style="position:absolute;left:58px;right:58px;top:${rowY - 120}px;height:240px;background:#FFFFFF;border:6px solid #111111;border-radius:32px;box-shadow:0 14px 0 #111111;z-index:12;"></div>
+    `;
+    if (swapRaw > 0 && swapRaw < 1) {
+      html += `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;pointer-events:none;z-index:25;">
+        <path d="M${x1} ${rowY} Q${midX} ${rowY - 146} ${x0} ${rowY}" fill="none" stroke="${C.TOBE}" stroke-width="6" stroke-dasharray="8 14" stroke-dashoffset="${dashOff}" stroke-linecap="round" />
+        <path d="M${x0} ${rowY} Q${midX} ${rowY + 146} ${x1} ${rowY}" fill="none" stroke="${C.SUBJ}" stroke-width="6" stroke-dasharray="8 14" stroke-dashoffset="${dashOff}" stroke-linecap="round" />
+      </svg>`;
+    }
+    if (swapRaw > 0.05) {
+      html += `<div class="en" style="position:absolute;left:${midX}px;top:${inAir ? rowY : rowY - 120}px;width:66px;height:66px;transform:translate(-50%,-50%) scale(${inAir ? (0.7 + 0.42 * arc) : 0.95});background:${C.GOLD};border:5px solid #111111;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:#111111;box-shadow:0 5px 0 #111111;z-index:55;">⇄</div>`;
+    }
+    html += renderFloatingSticker(youX, youY, swapRaw < 0.5 ? 'You' : 'you', C.SUBJ, 68, -6 * arc, 1 + 0.07 * arc, 1, 1, inAir, 42);
+    html += renderFloatingSticker(areX, areY, swapRaw < 0.5 ? 'are' : 'Are', C.TOBE, 68, 6 * arc, 1 + 0.07 * arc, 1, 1, inAir, 44);
+    html += `<div class="en" style="position:absolute;left:${restX}px;top:${rowY}px;transform:translate(-50%,-50%);font-size:60px;font-weight:700;color:#111111;white-space:nowrap;z-index:30;">a student</div>`;
+    html += `<div class="en" style="position:absolute;left:${markX}px;top:${rowY}px;transform:translate(-50%,-50%) scale(${easeOutBack(markP)});font-size:84px;font-weight:700;color:${C.TOBE};opacity:${clamp01(markP)};z-index:35;">?</div>${svgSpeechQ(915, 540, 114, t)}${svgMascotPeek(125, 1320, 180, t, 'left')}${svgPlus(940, 1180, 56, t, 0.4, '#FFFFFF')}`;
+  }
+
+  // 4) YOU SINGULAR (you -> I + am) & NO (I'm not) & TRAP (I amn't)
+  else if (t < B.youPlIntro) {
+    if (t < B.youSingNo) {
+      th = setTheme('pinkOrange', t);
+      ch.textContent = 'you مفرد (یعنی «تو»)';
+      idx.textContent = '۳ از ۶';
+      subAccent = C.YES;
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:215px;text-align:right;direction:rtl;">
+          <div style="font-size:32px;font-weight:900;color:#FACC15;text-shadow:0 3px 0 rgba(16,35,63,0.45);">یک نفر • جواب مثبت</div>
+          <div style="font-size:52px;font-weight:900;margin-top:6px;direction:ltr;text-align:center;"><span class="en" style="background:#FFFFFF;padding:4px 16px;border-radius:14px;border:4px solid #10233F;color:${C.SUBJ};">you → I</span> <span class="fa" style="font-size:36px;color:#FFFFFF;margin:0 8px;">و</span> <span class="en" style="background:#FFFFFF;padding:4px 16px;border-radius:14px;border:4px solid #10233F;color:${C.TOBE};">are → am</span></div>
+        </div>
+      ` + renderAnswerBuild({
+        t, qTokens: ['Are', 'you', 'a', 'student?'], subject: 'I', verb: 'am', yes: true,
+        qY: 590, swapY: 805, rowY: 1045,
+        tYes: 44.20, tComma: 44.40,
+        tLift: 44.30, tPronLand: 44.75, tVerbLand: 45.05,
+        tNotStart: 9999, tNotDur: 1,
+        convBadge: t < 38.40 ? 'تو جواب: you → I' : 'you → I   |   are → am',
+        convColor: C.GOLD,
+        swapCalloutText: 'مثل قسمت ۸: جابه‌جایی ⇄',
+      }) + `
+        <div style="position:absolute;left:72px;right:72px;top:1270px;text-align:center;opacity:${easeOut(seg(t, B.youSingYesLand + 1.0, B.youSingYesLand + 1.5))};">
+          <span class="fa" style="display:inline-block;padding:12px 32px;background:${C.YES};color:#FFFFFF;border:4px solid #111111;border-radius:18px;box-shadow:0 7px 0 #111111;font-size:36px;font-weight:900;">تو Yes هیچ‌وقت مخفف نکن!</span>
+        </div>
+        ${svgGradCap(122, 438, 108, t)}${svgCheckBadge(855, 1295, 100, t)}${svgMascotPeek(118, 1365, 165, t, 'left')}
+      `;
+    } else if (t < B.youSingTrap) {
+      th = setTheme('purplePink', t);
+      ch.textContent = 'you مفرد • منفی';
+      idx.textContent = '۳ از ۶';
+      subAccent = C.NO;
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:215px;text-align:right;direction:rtl;">
+          <div style="font-size:32px;font-weight:900;color:#FACC15;text-shadow:0 3px 0 rgba(16,35,63,0.45);">یک نفر • جواب منفی</div>
+          <div style="font-size:56px;font-weight:900;margin-top:6px;">برای منفی: <span class="en" style="background:#FFFFFF;padding:4px 18px;border-radius:14px;border:4px solid #10233F;color:${C.TOBE};">No, I&#39;m not.</span></div>
+        </div>
+      ` + renderAnswerBuild({
+        t, qTokens: ['Are', 'you', 'a', 'student?'], subject: 'I', verb: 'am', yes: false,
+        directAmNot: true,
+        qY: 590, swapY: 805, rowY: 1045,
+        tYes: 51.40, tComma: 51.60,
+        tLift: 51.50, tPronLand: 51.90, tVerbLand: 52.05,
+        tNotStart: 9999, tNotDur: 1,
+        convBadge: 'you → I   •   I am not → I\'m not', convColor: C.GOLD,
+      });
+    } else {
+      // BERRY SUNBURST TRAP ALERT!
+      th = setTheme('orangePink', t);
+      ch.textContent = 'تله مهم امتحان!';
+      idx.textContent = 'خیلی مهم';
+      subAccent = C.GOLD;
+      const pSlash = easeOut(seg(t, B.youSingSlash, B.youSingSlash + 0.35));
+      const pFix = easeOutBack(seg(t, B.youSingFix, B.youSingFix + 0.45));
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:310px;text-align:center;">
+          <div><div class="fa" style="display:inline-block;padding:12px 30px;background:${C.GOLD};color:#111111;border:4px solid #111111;border-radius:16px;box-shadow:0 6px 0 #111111;font-size:34px;font-weight:900;">غلطِ رایج در امتحان!</div></div>
+          <div style="position:relative;display:inline-block;margin-top:72px;padding:34px 70px;background:#FFFFFF;border:6px solid #10233F;border-radius:30px;box-shadow:0 14px 0 #10233F;transform:rotate(-2deg) translateX(${(t >= B.youSingSlash && t < B.youSingSlash + 0.35) ? Math.sin(t * 70) * 14 : 0}px);">
+            <span class="en" style="font-size:82px;font-weight:700;color:#111111;">I amn&#39;t</span>
+            <div style="position:absolute;left:20px;right:20px;top:50%;height:14px;background:#E11D48;border:3px solid #111111;border-radius:999px;transform:translateY(-50%) rotate(-8deg) scaleX(${pSlash});"></div>
+            <div class="fa" style="position:absolute;left:-26px;top:-26px;padding:8px 20px;background:#E11D48;color:#FFFFFF;border:4px solid #111111;border-radius:14px;box-shadow:0 5px 0 #111111;font-size:28px;font-weight:900;transform:rotate(-12deg) scale(${pSlash});">× غلط!</div>
+          </div>
+          <div class="fa" style="font-size:40px;font-weight:900;color:#FFFFFF;margin-top:28px;text-shadow:0 4px 0 #111111;">اصلاً همچین شکلی نداریم!</div>
+          <div style="margin-top:68px;opacity:${clamp01(pFix)};transform:scale(${lerp(0.75,1,pFix)});">
+            <div style="display:inline-block;padding:24px 52px;background:${C.YES};color:#FFFFFF;border:6px solid #111111;border-radius:28px;box-shadow:0 12px 0 #111111;">
+              <span class="en" style="font-size:72px;font-weight:700;">No, I&#39;m not.</span>
+            </div>
+            <div class="fa" style="font-size:38px;font-weight:900;color:${C.GOLD};margin-top:24px;text-shadow:0 4px 0 #111111;">✓ شکل کوتاه درست (غیرمخفف: I am not)</div>
+          </div>
+        </div>
+        ${svgWarning(138, 520, 118, t)}${svgWarning(945, 515, 104, t)}${svgMascotPeek(126, 1310, 195, t, 'left')}${svgStar(940, 1265, 92, t, 1.1)}
+      `;
+    }
+  }
+
+  // 5) YOU PLURAL (you -> we + are)
+  else if (t < B.namesIntro) {
+    if (t < B.youPlNo) {
+      th = setTheme('tealBlue', t);
+      ch.textContent = 'you جمع (یعنی «شما»)';
+      idx.textContent = '۴ از ۶';
+      subAccent = C.YES;
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:215px;text-align:right;direction:rtl;">
+          <div style="font-size:32px;font-weight:900;color:#FACC15;text-shadow:0 3px 0 rgba(16,35,63,0.45);">چند نفر • جواب مثبت</div>
+          <div style="font-size:48px;font-weight:900;margin-top:10px;display:flex;justify-content:flex-end;align-items:center;gap:14px;direction:rtl;"><span class="fa" style="color:#FFFFFF;text-shadow:0 3px 0 rgba(16,35,63,0.45);">فعل می‌مونه</span><span class="en wblock wb-verb" style="font-size:38px;padding:6px 18px;border:4px solid #111111;box-shadow:0 5px 0 #111111;">are</span><span class="en wblock wb-subj" style="font-size:38px;padding:6px 18px;border:4px solid #111111;box-shadow:0 5px 0 #111111;">you → we</span></div>
+        </div>
+      ` + renderAnswerBuild({
+        t, qTokens: ['Are', 'you', 'students?'], subject: 'we', verb: 'are', yes: true,
+        qY: 590, swapY: 805, rowY: 1045,
+        tYes: 72.65, tComma: 72.90,
+        tLift: 72.80, tPronLand: 73.40, tVerbLand: 73.80,
+        tNotStart: 9999, tNotDur: 1,
+        convBadge: '<span class="en">you</span> <span class="fa" style="font-size:28px;">(شما)</span> → <span class="en">we</span> <span class="fa" style="font-size:28px;">(ما)</span>', convColor: C.GOLD,
+      }) + `${svgGroup3(245, 1355, 136, t)}${svgArrowUp(245, 1275, 495, 1125, '#FACC15')}${svgCheckBadge(850, 1285, 104, t)}`;
+    } else {
+      th = setTheme('purplePink', t);
+      ch.textContent = 'you جمع • منفی';
+      idx.textContent = '۴ از ۶';
+      subAccent = C.NO;
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:215px;text-align:right;direction:rtl;">
+          <div style="font-size:32px;font-weight:900;color:#FACC15;text-shadow:0 3px 0 rgba(16,35,63,0.45);">چند نفر • جواب منفی</div>
+          <div style="font-size:54px;font-weight:900;margin-top:6px;direction:ltr;text-align:right;"><span class="en" style="background:#FFFFFF;padding:4px 16px;border-radius:14px;border:4px solid #10233F;color:${C.SUBJ};">we</span> <span class="swap-pill" style="font-size:32px;padding:1px 14px;vertical-align:middle;">⇄</span> <span class="en" style="background:#FFFFFF;padding:4px 16px;border-radius:14px;border:4px solid #10233F;color:${C.TOBE};">aren&#39;t</span></div>
+        </div>
+      ` + renderAnswerBuild({
+        t, qTokens: ['Are', 'you', 'teachers?'], subject: 'we', verb: 'are', yes: false,
+        qY: 590, swapY: 805, rowY: 1045,
+        tYes: 80.90, tComma: 81.10,
+        tLift: 81.00, tPronLand: 81.55, tVerbLand: 81.85,
+        tNotStart: 81.90, tNotDur: 0.65,
+        convBadge: 'you → we', convColor: C.GOLD,
+      });
+    }
+  }
+
+  // 6) NAMES (Ali -> he, Sara -> she, Ali and Reza -> they)
+  else if (t < B.practiceIntro) {
+    if (t < B.aliStart) {
+      th = setTheme('tealBlue', t);
+      ch.textContent = 'اسم‌ها در جواب کوتاه';
+      idx.textContent = '۵ از ۶';
+      subAccent = C.TOBE;
+      const p1 = easeOutBack(seg(t, B.namesIntro + 0.6, B.namesIntro + 1.1));
+      const p2 = easeOutBack(seg(t, B.namesIntro + 1.5, B.namesIntro + 2.0));
+      const p3 = easeOutBack(seg(t, B.namesIntro + 2.4, B.namesIntro + 2.9));
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:290px;text-align:center;">
+          <div class="fa" style="font-size:66px;font-weight:900;line-height:1.2;">اول اسم رو تبدیل کن<br/>به ضمیر درست!</div>
+          <div style="margin-top:78px;display:flex;flex-direction:column;gap:34px;align-items:center;">
+            <div class="en wblock wblock-hard" style="background:#FFFFFF;color:#111111;font-size:52px;padding:22px 48px;opacity:${clamp01(p1)};transform:scale(${lerp(0.8,1,p1)});">Ali → <span style="color:${C.SUBJ};margin-left:10px;">he</span></div>
+            <div class="en wblock wblock-hard" style="background:#FFFFFF;color:#111111;font-size:52px;padding:22px 48px;opacity:${clamp01(p2)};transform:scale(${lerp(0.8,1,p2)});">Sara → <span style="color:${C.NO};margin-left:10px;">she</span></div>
+            <div class="en wblock wblock-hard" style="background:#FFFFFF;color:#111111;font-size:48px;padding:22px 44px;opacity:${clamp01(p3)};transform:scale(${lerp(0.8,1,p3)});">Ali &amp; Reza → <span style="color:${C.YES};margin-left:10px;">they</span></div>
+          </div>
+        </div>
+        ${svgBoy(220, 1210, 150, t, 'Ali')}${svgGirl(540, 1210, 150, t, 'Sara')}${svgTwoBoys(860, 1210, 108, t)}
+      `;
+    } else if (t < B.saraStart) {
+      th = setTheme('pinkOrange', t);
+      ch.textContent = 'اسم مفرد پسر';
+      idx.textContent = '۵ از ۶';
+      subAccent = C.YES;
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:215px;text-align:right;direction:rtl;">
+          <div style="font-size:32px;font-weight:900;color:#FACC15;text-shadow:0 3px 0 rgba(16,35,63,0.45);">مثال ۱ • پسر مفرد</div>
+          <div style="font-size:54px;font-weight:900;margin-top:6px;direction:ltr;text-align:right;"><span class="en" style="background:#FFFFFF;padding:4px 16px;border-radius:14px;border:4px solid #10233F;color:${C.SUBJ};">he</span> <span class="swap-pill" style="font-size:32px;padding:1px 14px;vertical-align:middle;">⇄</span> <span class="en" style="background:#FFFFFF;padding:4px 16px;border-radius:14px;border:4px solid #10233F;color:${C.TOBE};">is</span></div>
+        </div>
+      ` + renderAnswerBuild({
+        t, qTokens: ['Is', 'Ali', 'a', 'student?'], subject: 'he', verb: 'is', yes: true,
+        qY: 590, swapY: 805, rowY: 1045,
+        tYes: 98.05, tComma: 98.25,
+        tLift: 96.35, tPronLand: 98.55, tVerbLand: 98.90,
+        tNotStart: 9999, tNotDur: 1,
+        convBadge: '<span class="en">Ali</span> <span class="fa" style="font-size:28px;">(پسر)</span> → <span class="en">he</span>', convColor: C.GOLD,
+      }) + `${svgBoy(215, 1365, 185, t, 'Ali')}${svgArrowUp(290, 1285, 495, 1125, '#FACC15')}${svgBook(840, 1300, 124, t)}`;
+    } else if (t < B.pairStart) {
+      th = setTheme('purplePink', t);
+      ch.textContent = 'اسم مفرد دختر';
+      idx.textContent = '۵ از ۶';
+      subAccent = C.NO;
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:215px;text-align:right;direction:rtl;">
+          <div style="font-size:32px;font-weight:900;color:#FACC15;text-shadow:0 3px 0 rgba(16,35,63,0.45);">مثال ۲ • دختر مفرد</div>
+          <div style="font-size:54px;font-weight:900;margin-top:6px;direction:ltr;text-align:right;"><span class="en" style="background:#FFFFFF;padding:4px 16px;border-radius:14px;border:4px solid #10233F;color:${C.SUBJ};">she</span> <span class="swap-pill" style="font-size:32px;padding:1px 14px;vertical-align:middle;">⇄</span> <span class="en" style="background:#FFFFFF;padding:4px 16px;border-radius:14px;border:4px solid #10233F;color:${C.TOBE};">isn&#39;t</span></div>
+        </div>
+      ` + renderAnswerBuild({
+        t, qTokens: ['Is', 'Sara', 'a', 'teacher?'], subject: 'she', verb: 'is', yes: false,
+        qY: 590, swapY: 805, rowY: 1045,
+        tYes: 107.00, tComma: 107.20,
+        tLift: 105.45, tPronLand: 107.55, tVerbLand: 107.90,
+        tNotStart: 107.95, tNotDur: 0.65,
+        convBadge: '<span class="en">Sara</span> <span class="fa" style="font-size:28px;">(دختر)</span> → <span class="en">she</span>', convColor: C.GOLD,
+      }) + `${svgGirl(215, 1365, 185, t, 'Sara')}${svgArrowUp(290, 1285, 495, 1125, '#FACC15')}${svgApple(835, 1295, 112, t)}${svgCrossBadge(885, 1228, 70, t)}`;
+    } else {
+      th = setTheme('tealBlue', t);
+      ch.textContent = 'اسم جمع (دو نفر یا بیشتر)';
+      idx.textContent = '۵ از ۶';
+      subAccent = C.YES;
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:215px;text-align:right;direction:rtl;">
+          <div style="font-size:32px;font-weight:900;color:#FACC15;text-shadow:0 3px 0 rgba(16,35,63,0.45);">مثال ۳ • جمع</div>
+          <div style="font-size:54px;font-weight:900;margin-top:6px;direction:ltr;text-align:right;"><span class="en" style="background:#FFFFFF;padding:4px 16px;border-radius:14px;border:4px solid #10233F;color:${C.SUBJ};">they</span> <span class="swap-pill" style="font-size:32px;padding:1px 14px;vertical-align:middle;">⇄</span> <span class="en" style="background:#FFFFFF;padding:4px 16px;border-radius:14px;border:4px solid #10233F;color:${C.TOBE};">are</span></div>
+        </div>
+      ` + renderAnswerBuild({
+        t, qTokens: ['Are', 'Ali', 'and', 'Reza', 'students?'], subject: 'they', verb: 'are', yes: true,
+        swapIndices: [0, 1, 2, 3],
+        qY: 590, swapY: 805, rowY: 1045,
+        tYes: 115.35, tComma: 115.55,
+        tLift: 113.95, tPronLand: 115.95, tVerbLand: 116.35,
+        tNotStart: 9999, tNotDur: 1,
+        convBadge: 'Ali and Reza → they', convColor: C.GOLD,
+      }) + `${svgTwoBoys(245, 1360, 138, t)}${svgArrowUp(285, 1275, 495, 1125, '#FACC15')}${svgCheckBadge(850, 1285, 104, t)}`;
+    }
+  }
+
+  // 7) PRACTICE INTRO + 3 MIXED DRILLS
+  else if (t < B.summary) {
+    if (t < B.ex0) {
+      th = setTheme('skyViolet', t);
+      ch.textContent = 'تمرین سرعتی';
+      idx.textContent = '۶ از ۶';
+      subAccent = C.GOLD;
+      const p = easeOutBack(seg(t, B.practiceIntro, B.practiceIntro + 0.5));
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:610px;text-align:center;transform:scale(${lerp(0.8,1,p)});">
+          <div class="fa" style="display:inline-block;padding:14px 36px;background:${C.GOLD};color:#111111;border:5px solid #111111;border-radius:18px;box-shadow:0 8px 0 #111111;font-size:38px;font-weight:900;">نوبت توئه!</div>
+          <div class="fa" style="font-size:84px;font-weight:900;line-height:1.18;margin-top:34px;color:#FFFFFF;text-shadow:0 8px 0 #111111;">۳ تمرین ترکیبی<br/>قبل از من بگو!</div>
+        </div>
+      `;
+    } else {
+      const drills = [
+        { s: B.ex0, tk: B.ex0Think, ans: B.ex0Ans, e: B.ex1, n: '۱ از ۳', q: ['Are', 'you', 'a', 'student?'], subj: 'I', verb: 'am', yes: true, swapIdx: [0, 1], conv: 'you → I' },
+        { s: B.ex1, tk: B.ex1Think, ans: B.ex1Ans, e: B.ex2, n: '۲ از ۳', q: ['Is', 'Sara', 'a', 'teacher?'], subj: 'she', verb: 'is', yes: false, swapIdx: [0, 1], conv: 'Sara → she' },
+        { s: B.ex2, tk: B.ex2Think, ans: B.ex2Ans, e: B.summary, n: '۳ از ۳', q: ['Are', 'Ali', 'and', 'Reza', 'students?'], subj: 'they', verb: 'are', yes: true, swapIdx: [0, 1, 2, 3], conv: 'Ali and Reza → they' },
+      ];
+      const d = drills.find((x) => t >= x.s && t < x.e) || drills[2];
+      th = setTheme(d.yes ? 'skyTeal' : 'purplePink', t);
+      ch.textContent = 'تمرین سرعتی';
+      idx.textContent = d.n;
+      subAccent = d.yes ? C.YES : C.NO;
+
+      const badge = `<div class="fa" style="position:absolute;left:72px;top:248px;padding:10px 28px;background:${d.yes ? C.YES : C.NO};color:#FFFFFF;border:4px solid #111111;border-radius:16px;box-shadow:0 5px 0 #111111;font-size:32px;font-weight:900;">با <span class="en">${d.yes ? 'Yes' : 'No'}</span> جواب بده</div>`;
+      html = badge + `<div class="fa" style="position:absolute;right:72px;top:256px;font-size:34px;font-weight:900;color:#FFFFFF;text-shadow:0 3px 0 #10233F;">سؤال ${d.n}</div>`;
+
+      if (t < d.ans) {
+        const qSize = d.q.join(' ').length > 21 ? 56 : 68;
+        const m = measureRow(d.q, qSize, 18);
+        html += `<div style="position:absolute;left:58px;right:58px;top:568px;height:134px;background:#FFFFFF;border:5px solid #10233F;border-radius:30px;box-shadow:0 12px 0 rgba(16,35,63,0.42);transform:rotate(-0.8deg);"></div>`;
+        for (let i = 0; i < d.q.length; i++) {
+          const isSwap = d.swapIdx.includes(i);
+          const col = isSwap ? (i === 0 ? C.TOBE : C.SUBJ) : C.INK;
+          html += `<div class="en" style="position:absolute;left:${m.centers[i]}px;top:635px;transform:translate(-50%,-50%);font-size:${qSize}px;font-weight:700;color:${col};white-space:nowrap;">${d.q[i]}</div>`;
+        }
+        if (t >= d.tk) {
+          const p = clamp01(seg(t, d.tk, d.ans));
+          html += `<div style="position:absolute;left:0;right:0;top:900px;text-align:center;">
+            <div class="fa" style="display:inline-block;padding:18px 46px;background:${C.GOLD};color:#111111;border:5px solid #111111;border-radius:22px;box-shadow:0 9px 0 #111111;font-size:46px;font-weight:900;">نوبت تو...</div>
+            <div style="width:520px;height:18px;margin:30px auto 0;background:#E5E7EB;border:4px solid #111111;border-radius:999px;overflow:hidden;">
+              <div style="width:${(1 - p) * 100}%;height:100%;background:${d.yes ? C.YES : C.NO};"></div>
+            </div>
+          </div>`;
+        }
+      } else {
+        const a0 = d.ans;
+        html += renderAnswerBuild({
+          t, qTokens: d.q, subject: d.subj, verb: d.verb, yes: d.yes,
+          swapIndices: d.swapIdx,
+          qY: 590, swapY: 805, rowY: 1045,
+          tYes: a0, tComma: a0 + 0.14,
+          tLift: a0 + 0.08, tPronLand: a0 + 0.62, tVerbLand: a0 + 0.74,
+          tNotStart: a0 + 0.72, tNotDur: 0.50,
+          showTrayLabels: false,
+          convBadge: d.conv, convColor: C.GOLD,
+        });
+      }
+    }
+  }
+
+  // 8) SUMMARY — SKY VIOLET
+  else if (t < B.comment) {
+    th = setTheme('skyViolet', t);
+    ch.textContent = 'جمع‌بندی';
+    idx.textContent = '۳ نکته کلیدی';
+    subAccent = C.GOLD;
+    const items = [
+      [B.sum1, '۱', C.SUBJ, 'اول اسم یا you → ضمیر درست', ''],
+      [B.sum2, '۲', C.TOBE, 'مثل قسمت ۸: ضمیر <span class="swap-pill" style="font-size:24px;padding:0px 10px;margin:0 4px;">⇄</span> فعل', ''],
+      [B.sum3, '۳', C.NO,   "تو Yes کامل • منفی I فقط I'm not", ''],
+    ];
+    let rows = '';
+    for (const [bt, num, col, title, ex] of items) {
+      const p = easeOutBack(seg(t, bt, bt + 0.4));
+      rows += `<div style="display:flex;align-items:center;gap:22px;margin-bottom:18px;padding:18px 26px;background:#FFFFFF;color:#111111;border:5px solid #10233F;border-radius:24px;box-shadow:0 8px 0 rgba(16,35,63,0.45);opacity:${clamp01(p)};transform:translateX(${(1-clamp01(p))*40}px);direction:rtl;text-align:right;">
+        <div class="num-badge" style="background:${col};">${num}</div>
+        <div style="flex:1;">
+          <div class="fa" style="font-size:35px;font-weight:900;line-height:1.25;">${title}</div>
+          ${ex ? `<div class="fa" style="font-size:26px;font-weight:700;color:${col};margin-top:8px;direction:rtl;text-align:right;">${ex}</div>` : ""}
+        </div>
+      </div>`;
+    }
+    html = `
+      <div style="position:absolute;left:72px;right:72px;top:270px;text-align:right;direction:rtl;">
+        <div style="font-size:34px;font-weight:900;color:${C.GOLD};">مرور ۱۰ ثانیه‌ای</div>
+        <div style="font-size:68px;font-weight:900;color:#FFFFFF;text-shadow:0 6px 0 #111111;margin-top:8px;">خلاصه کل قسمت ۹</div>
+      </div>
+      <div style="position:absolute;left:64px;right:64px;top:465px;">${rows}</div>
+      ${svgCheckBadge(200, 1290, 115, t)}${svgMascotPeek(825, 1290, 190, t, 'right')}
+    `;
+  }
+
+  // 9) COMMENT CHALLENGE — BERRY SUNBURST
+  else if (t < B.next) {
+    th = setTheme('orangePink', t);
+    ch.textContent = 'چالش کامنت';
+    idx.textContent = 'نوبت تو!';
+    subAccent = C.GOLD;
+    const p = easeOutBack(seg(t, B.comment, B.comment + 0.5));
+    html = `
+      <div style="position:absolute;left:64px;right:64px;top:370px;text-align:center;transform:scale(${lerp(0.84,1,p)});">
+        <div class="fa" style="display:inline-block;padding:12px 34px;background:${C.GOLD};color:#111111;border:5px solid #111111;border-radius:18px;box-shadow:0 7px 0 #111111;font-size:36px;font-weight:900;">جواب منفیش رو کامنت کن!</div>
+        <div style="margin-top:64px;padding:42px 30px;background:#FFFFFF;border:6px solid #111111;border-radius:30px;box-shadow:0 14px 0 #111111;">
+          <div class="en" style="font-size:58px;font-weight:700;color:#111111;">Are Ali and Reza teachers?</div>
+        </div>
+        <div style="position:relative;width:210px;height:210px;margin:34px auto 0;">
+          <div style="position:absolute;inset:10px;background:${C.GOLD};border:5px solid #111111;border-radius:50%;box-shadow:0 8px 0 #111111;"></div>
+          <img src="assets/img/mascot.png" style="position:absolute;left:50%;top:50%;width:215px;height:215px;object-fit:contain;transform:translate(-50%,-52%);" />
+        </div>
+        <div class="fa" style="margin-top:22px;font-size:38px;font-weight:900;color:#FFFFFF;text-shadow:0 4px 0 #111111;">↓ زیر همین ریلز بنویس ↓</div>
+      </div>
+      ${svgTwoBoys(195, 1290, 90, t)}${svgStar(925, 390, 88, t, 0.9)}${svgHeartBolt(915, 1275, 102, t)}
+    `;
+  }
+
+  // 10) PART 10 TEASER + SAVE CTA — INK SPOTLIGHT
+  else {
+    th = setTheme('tealViolet', t);
+    ch.textContent = 'قسمت بعدی';
+    idx.textContent = 'قسمت ۱۰';
+    subAccent = C.GOLD;
+    const p = easeOutBack(seg(t, B.next, B.next + 0.5));
+    html = `
+      <div style="position:absolute;left:68px;right:68px;top:400px;text-align:center;transform:scale(${lerp(0.85,1,p)});">
+        <div class="fa" style="display:inline-block;padding:12px 32px;background:${C.GOLD};color:#111111;border:4px solid #111111;border-radius:16px;font-size:34px;font-weight:900;">قسمت ۱۰ • درس ۱</div>
+        <div class="fa" style="font-size:80px;font-weight:900;line-height:1.18;color:#FFFFFF;margin-top:34px;">مالکیت با <span class="en" style="color:${C.GOLD};">&#39;s</span></div>
+        <div class="fa" style="font-size:40px;font-weight:700;color:rgba(255,255,255,0.88);margin-top:26px;">یعنی این وسیله مالِ کیه؟</div>
+        <div style="margin-top:78px;display:inline-block;padding:20px 44px;background:${C.YES};color:#FFFFFF;border:5px solid #FFFFFF;border-radius:22px;font-size:40px;font-weight:900;box-shadow:0 8px 0 rgba(0,0,0,0.45);">سیوش کن شب امتحان لازمته 📌</div>
+      </div>
+    `;
+  }
+
+  // Cinematic camera choreography on #scene-layer (cut punch-in, swap focus push, trap shake, organic drift)
+  const sceneCuts = [B.hook, B.stmt, B.qFlip, B.youSingIntro, B.youSingNo, B.youSingTrap, B.youPlIntro, B.youPlNo, B.namesIntro, B.aliStart, B.saraStart, B.pairStart, B.practiceIntro, B.ex0, B.ex1, B.ex2, B.summary, B.comment, B.next];
+  let sinceCut = 99;
+  for (let i = 0; i < sceneCuts.length; i++) {
+    if (t >= sceneCuts[i] && t - sceneCuts[i] < sinceCut) sinceCut = t - sceneCuts[i];
+  }
+  const cutPunch = sinceCut < 0.55 ? (1 + (1 - easeOut(sinceCut / 0.55)) * 0.045) : 1.0;
+  const driftX = Math.sin(t * 0.7) * 5;
+  const driftY = Math.cos(t * 0.55) * 4;
+  let shakeX = 0, shakeY = 0;
+  if (t >= B.youSingSlash && t < B.youSingSlash + 0.34) {
+    const sp = 1 - (t - B.youSingSlash) / 0.34;
+    shakeX = Math.sin(t * 85) * 10 * sp;
+    shakeY = Math.cos(t * 72) * 6 * sp;
+  }
+  const camScale = cutPunch * (1 + Math.sin(t * 0.45) * 0.008);
+  layer.style.transformOrigin = '50% 48%';
+  layer.style.transform = `translate3d(${(driftX + shakeX).toFixed(1)}px, ${(driftY + shakeY).toFixed(1)}px, 0) scale(${camScale.toFixed(4)})`;
+
+  layer.innerHTML = html;
+  if (sub) {
+    subBox.innerHTML = `<span class="sub-card" style="background:${th.subBg};color:${th.subFg};">${formatSubHTML(sub.text, subAccent)}</span>`;
+  } else {
+    subBox.innerHTML = '';
+  }
+}
+
+const master = gsap.timeline({ paused: true });
+const state = { t: 0 };
+master.to(state, {
+  t: DURATION,
+  duration: DURATION,
+  ease: 'none',
+  onUpdate: () => render(state.t),
+});
+render(0);
+window.__timelines = window.__timelines || {};
+window.__timelines['reel-grammar9-l1-part9'] = master;
+</script>
+</body>
+</html>

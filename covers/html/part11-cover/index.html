@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Part 11 Reels Cover</title>
+<style>
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight:900; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Bold.ttf') format('truetype'); font-weight:700; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  width:1080px; height:1920px; overflow:hidden;
+  background:radial-gradient(circle at 50% 44%, #0E9F58 0%, #065F38 56%, #022C1B 100%);
+  font-family:'Vazirmatn',sans-serif;
+}
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.rays {
+  position:absolute; left:50%; top:54%; width:2400px; height:2400px;
+  transform:translate(-50%,-50%); opacity:0.16; pointer-events:none;
+}
+.ring {
+  position:absolute; left:50%; top:62%; width:820px; height:820px;
+  transform:translate(-50%,-50%); border-radius:50%;
+  border:18px solid rgba(0,230,118,0.22);
+  box-shadow:0 0 120px rgba(0,230,118,0.28) inset, 0 0 120px rgba(0,230,118,0.18);
+}
+.top-bar {
+  position:absolute; top:0; left:0; right:0; height:14px;
+  background:linear-gradient(90deg, #00E676 0%, #FFE600 50%, #00E676 100%);
+}
+.eyebrow-row {
+  position:absolute; top:245px; left:0; right:0; display:flex; justify-content:center;
+}
+.eyebrow-pill {
+  display:inline-flex; align-items:center; gap:14px; padding:12px 32px;
+  border-radius:999px; background:rgba(3,35,22,0.82);
+  border:3.5px solid rgba(255,230,0,0.9); box-shadow:0 10px 26px rgba(0,0,0,0.4);
+  color:#FFF; font-size:36px; font-weight:700;
+}
+.ep-dot { width:14px; height:14px; border-radius:50%; background:#FFE600; box-shadow:0 0 14px #FFE600; }
+.ep-tag { color:#FFE600; font-weight:900; }
+
+.headline-wrap {
+  position:absolute; top:345px; left:40px; right:40px;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+}
+.line-1 {
+  font-size:128px; font-weight:900; line-height:1.08; color:#FFFFFF;
+  -webkit-text-stroke:8px #05261A; paint-order:stroke fill;
+  text-shadow:0 10px 0 #05261A, 0 20px 38px rgba(0,0,0,0.55);
+}
+.line-2 {
+  margin-top:8px; font-size:120px; font-weight:900; line-height:1.08; color:#FFE600;
+  -webkit-text-stroke:9px #05261A; paint-order:stroke fill;
+  text-shadow:0 10px 0 #05261A, 0 22px 44px rgba(0,0,0,0.62), 0 0 46px rgba(255,230,0,0.35);
+  transform:rotate(-2deg);
+}
+.trap-zone {
+  position:absolute; top:705px; left:0; right:0; display:flex; justify-content:center; direction:ltr;
+}
+.trap-stamp {
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  padding:18px 46px 20px 46px; border-radius:26px;
+  background:linear-gradient(135deg, #FF1744 0%, #B71C1C 100%);
+  border:6px solid #FFFFFF;
+  box-shadow:0 12px 0 rgba(5,38,26,0.92), 0 24px 44px rgba(0,0,0,0.55), 0 0 42px rgba(255,23,68,0.55);
+  transform:rotate(-4deg);
+}
+.trap-text {
+  font-family:'Andika',sans-serif; font-size:74px; font-weight:700; color:#FFF; line-height:1;
+}
+.trap-slash {
+  position:absolute; left:18px; right:18px; top:54%; height:8px; border-radius:999px;
+  background:rgba(255,230,0,0.95); border:2px solid #05261A;
+  transform:translateY(-50%) rotate(-9deg);
+}
+.trap-x {
+  position:absolute; top:-24px; left:-22px; width:64px; height:64px; border-radius:50%;
+  background:#FFE600; border:5px solid #05261A; display:flex; align-items:center; justify-content:center;
+  font-family:'Andika',sans-serif; font-size:38px; font-weight:700; color:#B71C1C;
+  box-shadow:0 6px 0 #05261A;
+}
+
+.hero-table {
+  position:absolute; top:945px; left:50%; transform:translateX(-50%);
+  width:720px; height:720px; object-fit:contain;
+  filter:drop-shadow(0 26px 36px rgba(0,0,0,0.52));
+}
+.of-badge {
+  position:absolute; top:930px; right:110px;
+  background:#FFE600; color:#05261A; font-family:'Andika',sans-serif; font-weight:700;
+  font-size:88px; padding:12px 44px; border-radius:30px; border:7px solid #05261A;
+  box-shadow:0 12px 0 #05261A, 0 22px 40px rgba(0,0,0,0.45);
+  transform:rotate(8deg); direction:ltr;
+}
+.brand {
+  position:absolute; bottom:110px; left:0; right:0; text-align:center;
+}
+.brand span {
+  display:inline-block; direction:ltr; unicode-bidi:isolate; font-family:'Andika',sans-serif; font-weight:700; font-size:36px;
+  color:#FFF; background:rgba(2,28,18,0.82); padding:10px 32px; border-radius:999px;
+  border:3px solid rgba(255,230,0,0.55);
+}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-width="1080" data-height="1920" data-duration="1">
+  <svg class="rays" viewBox="-500 -500 1000 1000" id="rays"></svg>
+  <div class="ring"></div>
+  <div class="top-bar"></div>
+  <div class="eyebrow-row">
+    <div class="eyebrow-pill">
+      <span class="ep-dot"></span>
+      <span>پایه نهم • درس دوم</span>
+      <span class="ep-tag">قسمت ۱۱</span>
+    </div>
+  </div>
+  <div class="headline-wrap">
+    <div class="line-1">پایهٔ میز به انگلیسی</div>
+    <div class="line-2">با <span style="font-family:'Andika',sans-serif;direction:ltr;display:inline-block;padding:0 14px;">'s</span> غلطه!</div>
+  </div>
+  <div class="trap-zone">
+    <div class="trap-stamp">
+      <div class="trap-x">✕</div>
+      <div class="trap-text">the table's leg</div>
+      <div class="trap-slash"></div>
+    </div>
+  </div>
+  <img class="hero-table" src="assets/img/table.png" />
+  <div class="of-badge">of !</div>
+  <div class="brand"><span>@Prospect.pro</span></div>
+</div>
+<script>
+const svg = document.getElementById('rays');
+let h = '';
+for (let i = 0; i < 18; i++) {
+  const a1 = (i * 20) * Math.PI / 180, a2 = (i * 20 + 9.2) * Math.PI / 180;
+  h += `<polygon points="0,0 ${(Math.cos(a1)*680).toFixed(1)},${(Math.sin(a1)*680).toFixed(1)} ${(Math.cos(a2)*680).toFixed(1)},${(Math.sin(a2)*680).toFixed(1)}" fill="#FFFFFF"/>`;
+}
+svg.innerHTML = h;
+</script>
+</body>
+</html>

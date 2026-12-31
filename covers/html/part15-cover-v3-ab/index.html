@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>@Prospect.pro — V3 A/B Test Cover (40s Anti-Skip)</title>
+<style>
+@font-face { font-family:'Lalezar'; src:url('assets/fonts/Lalezar-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight:900; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Bold.ttf') format('truetype'); font-weight:700; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  width:1080px; height:1920px; overflow:hidden;
+  background:radial-gradient(circle at 50% 42%, #0F9D6E 0%, #05553B 50%, #022017 100%);
+  font-family:'Vazirmatn',sans-serif;
+}
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+
+.bg-glow {
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(circle 540px at 50% 44%, rgba(244,63,94,0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 760px 420px at 50% 24%, rgba(255,230,0,0.16) 0%, transparent 72%);
+}
+.grid-tex {
+  position:absolute; inset:0; pointer-events:none; opacity:0.14;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.55) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(255,255,255,0.55) 1.5px, transparent 1.5px);
+  background-size:62px 62px;
+  mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,0.92) 26%, rgba(0,0,0,0.18) 78%, transparent 100%);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,0.92) 26%, rgba(0,0,0,0.18) 78%, transparent 100%);
+}
+.vignette {
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(circle at 50% 50%, transparent 54%, rgba(1,16,12,0.58) 100%);
+}
+.top-bar { position:absolute; top:0; left:0; right:0; height:16px; background:linear-gradient(90deg, #F43F5E 0%, #FFE600 50%, #22C55E 100%); }
+
+/* Eyebrow pill */
+.eyebrow-row { position:absolute; top:235px; left:0; right:0; display:flex; justify-content:center; }
+.eyebrow-pill {
+  display:inline-flex; align-items:center; gap:14px; padding:12px 34px;
+  border-radius:999px; background:rgba(2,28,21,0.88);
+  border:3.5px solid #FFE600;
+  box-shadow:0 9px 0 rgba(2,22,16,0.78), 0 18px 34px rgba(0,0,0,0.45);
+  color:#FFF; font-size:36px; font-weight:700;
+}
+.ep-dot { width:14px; height:14px; border-radius:50%; background:#F43F5E; box-shadow:0 0 14px #F43F5E; }
+.ep-tag { background:#FFE600; color:#02241B; font-weight:900; font-size:32px; padding:2px 18px; border-radius:999px; }
+
+/* Headline */
+.headline-wrap { position:absolute; top:345px; left:24px; right:24px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.line-1 {
+  font-family:'Lalezar',sans-serif; font-size:150px; line-height:1.04; color:#FFFFFF; white-space:nowrap;
+  -webkit-text-stroke:12px #02241B; paint-order:stroke fill;
+  text-shadow:0 13px 0 #02241B, 0 26px 46px rgba(0,0,0,0.58);
+}
+.line-2 {
+  margin-top:10px; font-family:'Lalezar',sans-serif; font-size:122px; line-height:1.06; color:#FFE600; white-space:nowrap;
+  -webkit-text-stroke:11px #02241B; paint-order:stroke fill;
+  text-shadow:0 12px 0 #02241B, 0 24px 48px rgba(0,0,0,0.62);
+  transform:rotate(-1.5deg);
+}
+
+/* HUGE Wrong Sentence Card (Readable even in small 3-col Instagram grid!) */
+.wrong-wrap { position:absolute; top:735px; left:0; right:0; display:flex; justify-content:center; direction:ltr; }
+.wrong-card {
+  position:relative; display:inline-flex; align-items:center; gap:16px;
+  padding:38px 50px; border-radius:36px;
+  background:#FFFFFF; border:8px solid #02241B;
+  box-shadow:0 16px 0 #02241B, 0 30px 54px rgba(0,0,0,0.52);
+  transform:rotate(-2deg);
+  font-family:'Andika',sans-serif; font-size:70px; font-weight:700; color:#0F172A; line-height:1;
+}
+.does-box {
+  position:relative; display:inline-block; padding:8px 24px; border-radius:20px;
+  background:#FEE2E2; color:#991B1B; border:4.5px solid #EF4444;
+}
+.pen-strike {
+  position:absolute; left:-10px; right:-10px; top:50%; height:13px; border-radius:8px;
+  background:#E11D48; border:2.5px solid #FFFFFF;
+  transform:translateY(-50%) rotate(-12deg);
+  box-shadow:0 4px 12px rgba(225,29,72,0.7);
+}
+.ing-pill {
+  display:inline-block; background:#FFE600; color:#02241B; padding:2px 12px; margin-left:4px;
+  border-radius:14px; border:4px solid #02241B;
+}
+.x-stamp {
+  position:absolute; top:-40px; right:-34px; width:100px; height:100px; border-radius:50%;
+  background:#E11D48; color:#FFFFFF; border:7px solid #FFFFFF;
+  box-shadow:0 10px 0 #02241B, 0 18px 34px rgba(0,0,0,0.45);
+  display:flex; align-items:center; justify-content:center;
+  font-size:56px; font-weight:900; transform:rotate(10deg);
+}
+
+/* Down arrow connector */
+.mid-arrow {
+  position:absolute; top:945px; left:0; right:0; display:flex; justify-content:center;
+}
+.arrow-badge {
+  width:88px; height:88px; border-radius:50%; background:#FFE600; border:6px solid #02241B;
+  box-shadow:0 9px 0 #02241B; display:flex; align-items:center; justify-content:center;
+  font-size:52px; font-weight:900; color:#02241B;
+}
+
+/* HUGE Correct Sentence Card */
+.right-wrap { position:absolute; top:1070px; left:0; right:0; display:flex; justify-content:center; direction:ltr; }
+.right-card {
+  position:relative; display:inline-flex; align-items:center; gap:16px;
+  padding:34px 52px; border-radius:36px;
+  background:#DCFCE7; border:8px solid #02241B;
+  box-shadow:0 15px 0 #02241B, 0 28px 50px rgba(0,0,0,0.48);
+  transform:rotate(1.6deg);
+  font-family:'Andika',sans-serif; font-size:70px; font-weight:700; color:#052E16; line-height:1;
+}
+.is-pill {
+  display:inline-block; background:#38BDF8; color:#0F172A; padding:8px 26px; border-radius:20px; border:4.5px solid #02241B;
+}
+.check-stamp {
+  position:absolute; top:-36px; left:-32px; width:96px; height:96px; border-radius:50%;
+  background:#16A34A; color:#FFFFFF; border:7px solid #FFFFFF;
+  box-shadow:0 10px 0 #02241B, 0 18px 34px rgba(0,0,0,0.45);
+  display:flex; align-items:center; justify-content:center;
+  font-size:52px; font-weight:900; transform:rotate(-8deg);
+}
+
+/* Boy sticker bottom-center-right with crisp white border */
+.hero-sticker {
+  position:absolute; bottom:185px; left:50%; transform:translateX(-50%);
+  width:410px; height:410px; object-fit:contain;
+  filter:drop-shadow(0 24px 34px rgba(0,0,0,0.52));
+}
+
+.brand { position:absolute; bottom:95px; left:0; right:0; text-align:center; }
+.brand span {
+  display:inline-block; direction:ltr; unicode-bidi:isolate;
+  font-family:'Andika',sans-serif; font-weight:700; font-size:38px;
+  color:#FFF; background:rgba(2,24,18,0.88); padding:10px 36px; border-radius:999px;
+  border:3.5px solid rgba(255,230,0,0.75); box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="cover-p15-v3-ab" data-start="0" data-width="1080" data-height="1920" data-duration="1">
+  <div class="bg-glow"></div>
+  <div class="grid-tex"></div>
+  <div class="vignette"></div>
+  <div class="top-bar"></div>
+
+  <div class="eyebrow-row">
+    <div class="eyebrow-pill">
+      <span class="ep-dot"></span>
+      <span>پایه نهم • حال استمراری</span>
+      <span class="ep-tag">۴۰ ثانیه‌ای</span>
+    </div>
+  </div>
+
+  <div class="headline-wrap">
+    <div class="line-1">این جمله غلطه!</div>
+    <div class="line-2">تو ۴۰ ثانیه درستش کن</div>
+  </div>
+
+  <div class="wrong-wrap">
+    <div class="wrong-card">
+      <span class="does-box">Does<span class="pen-strike"></span></span>
+      <span>Reza</span>
+      <span style="display:inline-flex;align-items:center;">read<span class="ing-pill">ing</span></span>
+      <span>?</span>
+      <div class="x-stamp">✕</div>
+    </div>
+  </div>
+
+  <div class="mid-arrow"><div class="arrow-badge">↓</div></div>
+
+  <div class="right-wrap">
+    <div class="right-card">
+      <div class="check-stamp">✓</div>
+      <span class="is-pill">Is</span>
+      <span>Reza</span>
+      <span style="display:inline-flex;align-items:center;">read<span class="ing-pill">ing</span></span>
+      <span>?</span>
+    </div>
+  </div>
+
+  <img class="hero-sticker" src="assets/stickers/hook_boy.png" alt="hook boy" />
+
+  <div class="brand"><span>@Prospect.pro</span></div>
+</div>
+<script>
+  window.__timelines = { 'cover-p15-v3-ab': { duration: () => 1, time: () => {}, pause: () => {} } };
+  window.__hf = { duration: 1, fps: 30, width: 1080, height: 1920, seek() {} };
+</script>
+</body>
+</html>

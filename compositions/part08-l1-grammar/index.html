@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>Prospect 3 — Lesson 1 — Part 8 (v5 Final)</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight:900; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Bold.ttf') format('truetype'); font-weight:700; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  width:1080px; height:1920px; overflow:hidden; background:#111111;
+  font-family:'Vazirmatn',sans-serif; -webkit-font-smoothing:antialiased;
+}
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.en { font-family:'Andika','Vazirmatn',sans-serif; direction:ltr; unicode-bidi:isolate; }
+.fa { font-family:'Vazirmatn',sans-serif; direction:rtl; }
+
+#top-progress { position:absolute; top:0; left:0; height:10px; background:#FACC15; z-index:80; }
+#ae-header {
+  position:absolute; top:84px; left:72px; right:72px;
+  display:flex; justify-content:space-between; align-items:center; direction:rtl;
+  padding-bottom:18px; border-bottom:3px solid rgba(255,255,255,0.22); z-index:70;
+}
+#ae-chapter { font-size:32px; font-weight:900; letter-spacing:-0.4px; }
+#ae-index { font-size:28px; font-weight:700; opacity:0.72; }
+#scene-layer { position:absolute; inset:0; z-index:10; }
+
+.wblock {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 30px; border-radius:20px;
+  font-family:'Andika',sans-serif; font-weight:700; line-height:1.06;
+  position:relative; direction:ltr; unicode-bidi:isolate; white-space:nowrap;
+}
+.wb-verb { background:#FF4D2E; color:#FFFFFF; }
+.wb-subj { background:#2563EB; color:#FFFFFF; }
+.wb-yes  { background:#16A34A; color:#FFFFFF; }
+.wb-no   { background:#DB2777; color:#FFFFFF; }
+.wb-not  { background:#7C3AED; color:#FFFFFF; }
+.wb-gold { background:#FACC15; color:#111111; }
+.wb-ink  { background:#111111; color:#FFFFFF; }
+.wblock-hard { border:4px solid #111111; box-shadow:0 9px 0 #111111; }
+
+.swap-pill {
+  display:inline-flex; align-items:center; justify-content:center;
+  background:#FACC15; color:#111111; border:4px solid #111111;
+  border-radius:999px; box-shadow:0 5px 0 #111111;
+  font-family:'Andika',sans-serif; font-weight:700;
+}
+
+#sub-layer {
+  position:absolute; bottom:210px; left:64px; right:64px;
+  text-align:center; direction:rtl; z-index:75;
+  font-size:44px; font-weight:900; line-height:1.42;
+}
+.sub-en { font-family:'Andika',sans-serif; direction:ltr; unicode-bidi:isolate; font-weight:700; padding:0 6px; }
+#brand-mark {
+  position:absolute; bottom:88px; left:0; right:0; text-align:center;
+  font-family:'Andika',sans-serif; font-size:26px; font-weight:700; opacity:0.44; letter-spacing:0.8px; z-index:65;
+}
+</style>
+</head>
+<body>
+<div id="stage"
+     data-composition-id="reel-grammar9-l1-part8-v5"
+     data-width="1080"
+     data-height="1920"
+     data-duration="169.028"
+     data-fps="30">
+  <div id="top-progress"></div>
+  <div id="ae-header">
+    <div id="ae-chapter" class="fa">پراسپکت نهم • درس ۱</div>
+    <div id="ae-index" class="fa">قسمت ۸</div>
+  </div>
+  <div id="scene-layer"></div>
+  <div id="sub-layer" class="fa"></div>
+  <div id="brand-mark" class="en">@Prospect.pro</div>
+  <audio id="bgm" src="assets/audio/master-mix.mp3" data-start="0" data-volume="1"></audio>
+</div>
+
+<script>
+const META = {"fps": 30, "durationSec": 169.028, "totalFrames": 5071, "beatsSec": {"hook": 0.0, "hookPromise": 4.4, "stmt": 7.8, "stmtSlot1": 12.5, "stmtSlot2": 14.3, "stmtSlot3": 18.4, "stmtEx": 19.95, "qFlip": 22.4, "qSwap": 25.05, "qMark": 27.9, "qDone": 29.6, "yesBuild": 31.51, "yesWord": 34.56, "yesSwapExplain": 37.06, "yesFlip": 40.71, "yesLand": 43.86, "yesRule": 49.41, "yesSlash": 54.36, "yesFix": 56.51, "noBuild": 59.07, "noWord": 60.77, "noFlip": 63.77, "noNot": 68.62, "formula": 76.82, "formulaStep1": 78.77, "formulaStep2": 81.72, "formulaStep3": 83.27, "formulaPairs": 85.22, "practiceIntro": 90.17, "ex0": 93.97, "ex0Think": 97.69, "ex0Ans": 99.89, "ex1": 102.17, "ex1Think": 105.77, "ex1Ans": 107.97, "thereIntro": 110.07, "thereSlot": 114.17, "thereYes": 120.17, "thereYesLand": 123.47, "thereTrap": 124.97, "thereSlash": 128.42, "thereKeep": 130.27, "thereNo": 131.72, "therePractice": 133.37, "thereEx0": 135.52, "thereEx0Think": 137.81, "thereEx0Ans": 140.01, "summary": 142.14, "sum1": 143.99, "sum2": 146.24, "sum3": 148.99, "sum4": 150.44, "comment": 152.59, "next": 158.79, "bye": 165.44, "end": 169.03}, "subtitles": [{"start": 0.0, "end": 4.4, "text": "تو امتحان نهم از جواب کوتاه Yes و No نمره مفت از دست می‌دی؟"}, {"start": 4.4, "end": 7.8, "text": "تو همین دو دقیقه طوری یادش می‌گیری که دیگه غلط نزنی!"}, {"start": 7.8, "end": 12.5, "text": "اول یه یادآوری خیلی کوتاه از درس ۱:"}, {"start": 12.5, "end": 19.95, "text": "جمله خبری: فاعل + فعل to be (am/is/are) + بقیه جمله."}, {"start": 19.95, "end": 22.4, "text": "مثلاً: She is a student."}, {"start": 22.4, "end": 25.05, "text": "حالا چطوری سؤالیش کنیم؟ خیلی راحت!"}, {"start": 25.05, "end": 29.6, "text": "جای فعل to be و فاعل رو عوض می‌کنیم و آخرش ؟ می‌ذاریم:"}, {"start": 29.6, "end": 31.51, "text": "Is she a student?"}, {"start": 31.51, "end": 37.06, "text": "حالا جواب کوتاهش! اگه مثبته، اول Yes و یه کاما بذار."}, {"start": 37.06, "end": 43.86, "text": "دقت کن! جای دو کلمه اول سؤال برعکس می‌شه: اول she بعد is!"}, {"start": 43.86, "end": 49.41, "text": "پس کاملش می‌شه: Yes, she is. یعنی بله، هست."}, {"start": 49.41, "end": 54.36, "text": "تله مهم امتحان! تو جواب Yes هیچ‌وقت مخفف نکن؛"}, {"start": 54.36, "end": 56.51, "text": "Yes, she's غلطه!"}, {"start": 56.51, "end": 59.07, "text": "همیشه کامل بنویس: Yes, she is."}, {"start": 59.07, "end": 63.77, "text": "اگه جوابت منفیه، اول No و یه کاما بذار."}, {"start": 63.77, "end": 73.02, "text": "باز هم همون جابه‌جایی: she بعد is؛ ولی آخرش n't می‌چسبه!"}, {"start": 73.02, "end": 76.82, "text": "پس می‌شه: No, she isn't. یعنی نه، نیست."}, {"start": 76.82, "end": 81.72, "text": "کل قانون فقط ۳ قدمه: ۱. Yes یا No با کاما؛"}, {"start": 81.72, "end": 85.22, "text": "۲. همون ضمیر؛ ۳. همون فعل سؤال."}, {"start": 85.22, "end": 90.17, "text": "برای No: is می‌شه isn't و are می‌شه aren't."}, {"start": 90.17, "end": 93.97, "text": "نوبت توئه! دو تا تمرین سریع؛ قبل از من جواب بده."}, {"start": 93.97, "end": 97.69, "text": "سؤال اول با Yes جواب بده: Is he a student?"}, {"start": 97.69, "end": 99.89, "text": "Yes + ضمیر ⇄ فعل..."}, {"start": 99.89, "end": 102.17, "text": "آفرین! Yes, he is."}, {"start": 102.17, "end": 105.77, "text": "سؤال دوم با No جواب بده: Are they teachers?"}, {"start": 105.77, "end": 107.97, "text": "No + ضمیر ⇄ فعل + n't..."}, {"start": 107.97, "end": 110.07, "text": "دقیقاً! No, they aren't."}, {"start": 110.07, "end": 114.17, "text": "اگه سؤال با Is there یا Are there شروع شد چی؟"}, {"start": 114.17, "end": 120.17, "text": "روش عوض نمی‌شه؛ there جای ضمیر می‌شینه و با فعل جابه‌جا می‌شه!"}, {"start": 120.17, "end": 124.97, "text": "Is there a book? مثبت: Yes, there is."}, {"start": 124.97, "end": 130.27, "text": "تله امتحانی! اینجا ننویس Yes, it is؛"}, {"start": 130.27, "end": 131.72, "text": "همون there باید سر جاش بمونه!"}, {"start": 131.72, "end": 133.37, "text": "برای منفی هم: No, there isn't."}, {"start": 133.37, "end": 135.52, "text": "یه تمرین سریع هم با there حل کنیم!"}, {"start": 135.52, "end": 137.81, "text": "با No جواب بده: Are there pens?"}, {"start": 137.81, "end": 140.01, "text": "No + there ⇄ aren't..."}, {"start": 140.01, "end": 142.14, "text": "عالیه! No, there aren't."}, {"start": 142.14, "end": 148.99, "text": "خلاصه: Yes/No + کاما، بعد ضمیر یا there، آخرش همون فعل سؤال."}, {"start": 148.99, "end": 152.59, "text": "تو Yes کامل بنویس، تو No منفی کن."}, {"start": 152.59, "end": 158.79, "text": "حالا تو بگو: Are there teachers? جواب منفیش رو کامنت کن!"}, {"start": 158.79, "end": 165.44, "text": "قسمت بعدی: با you و اسم‌هایی مثل Ali و Zahra چیکار کنی!"}, {"start": 165.44, "end": 169.03, "text": "این پست رو سیو کن شب امتحان به دردت می‌خوره. تا قسمت بعدی!"}]};
+const B = META.beatsSec;
+const SUBS = META.subtitles;
+const DURATION = META.durationSec;
+
+const C = {
+  INK: '#111111',
+  PAPER: '#F2EFE9',
+  CRIMSON: '#C81E1E',
+  GOLD: '#FACC15',
+  COBALT: '#1D4ED8',
+  TOBE: '#FF4D2E',
+  SUBJ: '#2563EB',
+  YES: '#16A34A',
+  NO: '#DB2777',
+  NOT: '#7C3AED',
+};
+
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const seg = (t, a, b) => (b <= a ? (t >= b ? 1 : 0) : clamp01((t - a) / (b - a)));
+const easeOut = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+const easeIO = (t) => {
+  const u = clamp01(t);
+  return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+};
+const easeSine = (t) => -(Math.cos(Math.PI * clamp01(t)) - 1) / 2;
+const easeOutBack = (t) => {
+  const u = clamp01(t);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+};
+const quadBez = (x0, y0, cx, cy, x1, y1, t) => {
+  const m = 1 - t;
+  return [m * m * x0 + 2 * m * t * cx + t * t * x1, m * m * y0 + 2 * m * t * cy + t * t * y1];
+};
+const multiPath = (pts, t) => {
+  const u = clamp01(t);
+  const segs = pts.length - 1;
+  const scaled = u * segs;
+  const i = Math.min(segs - 1, Math.floor(scaled));
+  const lt = scaled - i;
+  return [lerp(pts[i][0], pts[i + 1][0], lt), lerp(pts[i][1], pts[i + 1][1], lt)];
+};
+
+const CW74 = {
+  a: 43, b: 44, c: 37, d: 44, e: 40, f: 28, g: 43, h: 43, i: 20, j: 22,
+  k: 41, l: 21, m: 63, n: 43, o: 43, p: 44, q: 44, r: 29, s: 35, t: 31,
+  u: 43, v: 41, w: 58, x: 40, y: 41, z: 37,
+  A: 51, B: 47, C: 47, D: 52, E: 43, F: 40, G: 52, H: 52, I: 24, J: 28,
+  K: 47, L: 40, M: 64, N: 53, O: 55, P: 45, Q: 55, R: 47, S: 42, T: 45,
+  U: 52, V: 50, W: 70, X: 49, Y: 48, Z: 45,
+  '?': 36, '.': 21, ',': 21, "'": 17, ' ': 22,
+};
+function measureTextPx(str, fontSize) {
+  const scale = fontSize / 74;
+  let w = 0;
+  for (let i = 0; i < str.length; i++) w += (CW74[str[i]] || 40) * scale;
+  return w;
+}
+function layoutTokens(tokens, fontSize, centerX = 540, gap = 28) {
+  const widths = tokens.map((tk) => measureTextPx(tk, fontSize));
+  const total = widths.reduce((a, b) => a + b, 0) + gap * Math.max(0, tokens.length - 1);
+  let x = centerX - total / 2;
+  const centers = [];
+  for (let i = 0; i < tokens.length; i++) {
+    centers.push(x + widths[i] / 2);
+    x += widths[i] + gap;
+  }
+  return { centers, widths, total };
+}
+
+function formatSubHTML(text, accentColor) {
+  return text.replace(/([A-Za-z][A-Za-z0-9'.,?!\s/-]*[A-Za-z0-9?!.']|[A-Za-z]+|⇄)/g,
+    (m) => m === '⇄'
+      ? `<span class="swap-pill" style="font-size:28px;padding:1px 12px;margin:0 6px;">⇄</span>`
+      : `<span class="sub-en" style="color:${accentColor}">${m}</span>`
+  );
+}
+
+const SLOT_X = [225, 515, 815];
+const SLOT_W = [228, 256, 286];
+
+function renderCopySourceHalo(x, y, w, color, t, liftStart) {
+  const p = seg(t, liftStart, liftStart + 0.65);
+  if (p <= 0 || p >= 1) return '';
+  const burst = Math.sin(p * Math.PI);
+  const sc = 0.92 + burst * 0.14;
+  const op = (1 - p) * 0.9;
+  return `<div style="position:absolute;left:${x}px;top:${y}px;width:${w + 38}px;height:96px;
+    transform:translate(-50%,-50%) scale(${sc});border:5px solid ${color};border-radius:22px;
+    opacity:${op};pointer-events:none;z-index:18;"></div>`;
+}
+
+function renderSourceQuestion(tokens, qY, fontSize, t, liftStart, copyIndices, darkBg = false) {
+  const lay = layoutTokens(tokens, fontSize, 540, 26);
+  const ink = darkBg ? '#FFFFFF' : C.INK;
+  let html = '';
+  for (let i = 0; i < tokens.length; i++) {
+    const tk = tokens[i];
+    const cx = lay.centers[i];
+    const w = lay.widths[i];
+    const isVerb = i === 0;
+    const isSubj = i === 1;
+    const col = isVerb ? C.TOBE : isSubj ? C.SUBJ : ink;
+    const isCopied = copyIndices.includes(i);
+    let op = 1, sc = 1;
+    if (isCopied && t >= liftStart) {
+      const pCopy = seg(t, liftStart, liftStart + 0.55);
+      sc = 1 + Math.sin(clamp01(pCopy) * Math.PI) * 0.11;
+      op = 1 - 0.76 * easeIO(pCopy);
+      html += renderCopySourceHalo(cx, qY, w, col, t, liftStart);
+    }
+    html += `<div class="en" style="position:absolute;left:${cx}px;top:${qY}px;
+      transform:translate(-50%,-50%) scale(${sc});opacity:${op};
+      font-size:${fontSize}px;font-weight:700;color:${col};white-space:nowrap;z-index:20;">${tk}</div>`;
+  }
+  return { html, lay };
+}
+
+function renderFloatingSticker(x, y, text, color, fontSize, rot, scale, sx, sy, inAir, z, suffix = '', suffixP = 0, suffixColor = C.INK) {
+  let html = '';
+  const estW = Math.max(92, measureTextPx(text, fontSize) + 46);
+  const estH = Math.round(fontSize * 1.24);
+  if (inAir) {
+    html += `<div style="position:absolute;left:${x}px;top:${y + 16}px;width:${estW}px;height:${estH - 6}px;
+      transform:translate(-50%,-50%) rotate(${rot}deg) scale(${scale * 0.94});
+      background:rgba(17,17,17,0.22);border-radius:22px;pointer-events:none;z-index:${z - 4};"></div>`;
+    html += `<div style="position:absolute;left:${x}px;top:${y}px;width:${estW + 6}px;height:${estH + 6}px;
+      transform:translate(-50%,-50%) rotate(${rot}deg) scale(${scale * sx}, ${scale * sy});
+      background:#FFFFFF;border:5px solid ${color};border-radius:22px;
+      box-shadow:0 7px 0 #111111;pointer-events:none;z-index:${z - 2};"></div>`;
+  }
+  let sufHtml = '';
+  if (suffix && suffixP > 0) {
+    sufHtml = `<span style="position:absolute;left:100%;top:0;color:${suffixColor};
+      opacity:${clamp01(suffixP * 1.6)};transform:scale(${easeOutBack(suffixP)});
+      transform-origin:left bottom;display:inline-block;">${suffix}</span>`;
+  }
+  html += `<div class="en" style="position:absolute;left:${x}px;top:${y}px;
+    transform:translate(-50%,-50%) rotate(${rot}deg) scale(${scale * sx}, ${scale * sy});
+    font-size:${fontSize}px;font-weight:700;line-height:1.08;color:${color};
+    white-space:nowrap;z-index:${z};pointer-events:none;">
+    <span style="position:relative;display:inline-block;">${text}${sufHtml}</span>
+  </div>`;
+  return html;
+}
+
+function renderSlotRipple(x, y, w, color, t, rippleAt) {
+  const r = seg(t, rippleAt, rippleAt + 0.52);
+  if (r <= 0 || r >= 1) return '';
+  return `<div style="position:absolute;left:${x}px;top:${y}px;
+    width:${w + r * 58}px;height:${112 + r * 42}px;
+    transform:translate(-50%,-50%);border:5px solid ${color};border-radius:26px;
+    opacity:${(1 - r) * 0.85};pointer-events:none;z-index:26;"></div>`;
+}
+
+function renderAnswerBuild(opts) {
+  const {
+    t, qTokens, subject, verb, yes,
+    qY, swapY, rowY,
+    tYes, tComma, tLift, tPronLand, tVerbLand, tNotStart, tNotDur,
+    darkBg = false, showTrayLabels = true, keepSwapBadge = true, swapCalloutText = ''
+  } = opts;
+
+  const badgeColor = yes ? C.YES : C.NO;
+  const qSize = qTokens.join(' ').length > 17 ? 64 : 72;
+  const src = renderSourceQuestion(qTokens, qY, qSize, t, tLift, [0, 1], darkBg);
+  const verbX = src.lay.centers[0];
+  const pronX = src.lay.centers[1];
+
+  let html = src.html;
+
+  const liftDur = Math.max(0.28, (tPronLand - tLift) * 0.22);
+  const hold1Dur = Math.max(0.10, (tPronLand - tLift) * 0.08);
+  const swapDur = Math.max(0.45, (tPronLand - tLift) * 0.42);
+  const hold2Dur = Math.max(0.08, (tPronLand - tLift) * 0.06);
+
+  const liftEnd = tLift + liftDur;
+  const swapStart = liftEnd + hold1Dur;
+  const swapEnd = swapStart + swapDur;
+  const dropStart = swapEnd + hold2Dur;
+  const verbDropStart = Math.min(tVerbLand - 0.22, dropStart + 0.16);
+
+  // Answer Tray
+  const trayP = easeOutBack(seg(t, tYes - 0.24, tYes + 0.22));
+  const trayOp = clamp01(seg(t, tYes - 0.24, tYes + 0.08));
+  const trayBg = darkBg ? '#1C1C21' : '#FFFFFF';
+  const trayBorder = darkBg ? '#FFFFFF' : C.INK;
+
+  const flyingCol = (t >= tLift - 0.12 && t < tPronLand) ? 1 : (t >= tLift - 0.12 && t < tVerbLand) ? 2 : -1;
+  const commaP = seg(t, tComma, tComma + 0.34);
+  const commaHL = (t >= tComma && t < tComma + 0.65) ? Math.sin(seg(t, tComma, tComma + 0.65) * Math.PI) : 0;
+
+  const slotColors = [badgeColor, C.SUBJ, yes ? C.TOBE : C.NOT];
+  const slotLabels = [yes ? '۱. بله + کاما' : '۱. نه + کاما', subject === 'there' ? '۲. there' : '۲. ضمیر', yes ? '۳. فعل' : '۳. فعل منفی'];
+  const ripples = [tYes + 0.36, tPronLand, yes ? tVerbLand : (tNotStart + tNotDur)];
+
+  html += `<div style="position:absolute;left:540px;top:${rowY}px;width:948px;height:152px;
+    transform:translate(-50%,-50%) scale(${lerp(0.92, 1, trayP)});opacity:${trayOp};
+    background:${trayBg};border:5px solid ${trayBorder};border-radius:30px;
+    box-shadow:0 12px 0 ${badgeColor};z-index:11;"></div>`;
+
+  for (let i = 0; i < 3; i++) {
+    const sx = SLOT_X[i], sw = SLOT_W[i], sc = slotColors[i];
+    const hl = (flyingCol === i) || (i === 0 && commaHL > 0.15);
+    const sOp = clamp01(seg(t, tYes - 0.16 + i * 0.08, tYes + 0.08 + i * 0.08));
+    html += `<div style="position:absolute;left:${sx}px;top:${rowY}px;width:${sw}px;height:112px;
+      transform:translate(-50%,-50%);opacity:${sOp};
+      background:${hl ? sc + '18' : (darkBg ? 'rgba(255,255,255,0.05)' : 'rgba(17,17,17,0.04)')};
+      border:3px ${hl ? 'solid' : 'dashed'} ${hl ? sc : (darkBg ? 'rgba(255,255,255,0.28)' : 'rgba(17,17,17,0.24)')};
+      border-radius:20px;z-index:14;"></div>`;
+    if (showTrayLabels) {
+      html += `<div class="fa" style="position:absolute;left:${sx}px;top:${rowY + 106}px;
+        transform:translate(-50%,-50%);opacity:${sOp * 0.78};font-size:24px;font-weight:900;
+        color:${darkBg ? '#FFFFFF' : C.INK};white-space:nowrap;z-index:15;">${slotLabels[i]}</div>`;
+    }
+    html += renderSlotRipple(sx, rowY, sw, sc, t, ripples[i]);
+  }
+
+  // (Removed tray-border ⇄ badge per user feedback so slots stay clean)
+
+  // Yes / No token + comma pop
+  if (t >= tYes) {
+    const enterRaw = seg(t, tYes, tYes + 0.36);
+    const enterU = easeOutBack(enterRaw);
+    const yesX = lerp(-120, SLOT_X[0], enterU) - easeIO(commaP) * 11;
+    const yesTilt = (1 - enterRaw) * -7;
+    html += renderFloatingSticker(
+      yesX, rowY, yes ? 'Yes' : 'No', badgeColor, 66,
+      yesTilt, 1, 1, 1, false, 30, ',', commaP, commaHL > 0.15 ? C.TOBE : (darkBg ? '#FFFFFF' : C.INK)
+    );
+  }
+
+  // Animated SVG Dashed Guide Trails
+  const pArcCx = (pronX + SLOT_X[1]) / 2;
+  const pArcCy = swapY - 92;
+  const vArcCx = (verbX + SLOT_X[2]) / 2;
+  const vArcCy = swapY + 92;
+  const crossX = (verbX + SLOT_X[2] + pronX + SLOT_X[1]) / 4;
+
+  const guideReveal = seg(t, tLift, swapEnd);
+  const guideFade = keepSwapBadge ? 0.52 : (1 - seg(t, tVerbLand + 0.15, tVerbLand + 0.7));
+  if (t >= tLift && guideFade > 0.01) {
+    const dashOff = -(t * 60);
+    html += `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;pointer-events:none;z-index:26;">
+      <path d="M${pronX} ${qY} L${pronX} ${swapY} Q${pArcCx} ${pArcCy} ${SLOT_X[1]} ${swapY} L${SLOT_X[1]} ${rowY}"
+            fill="none" stroke="${C.SUBJ}" stroke-width="5.5" stroke-dasharray="8 15" stroke-dashoffset="${dashOff}"
+            stroke-linecap="round" opacity="${0.78 * guideReveal * (t < tVerbLand + 0.15 ? 1 : guideFade)}" />
+      <path d="M${verbX} ${qY} L${verbX} ${swapY} Q${vArcCx} ${vArcCy} ${SLOT_X[2]} ${swapY} L${SLOT_X[2]} ${rowY}"
+            fill="none" stroke="${C.TOBE}" stroke-width="5.5" stroke-dasharray="8 15" stroke-dashoffset="${dashOff}"
+            stroke-linecap="round" opacity="${0.78 * guideReveal * (t < tVerbLand + 0.15 ? 1 : guideFade)}" />
+    </svg>`;
+  }
+
+  // Hero Mid-Air Yellow ⇄ Crossing Badge (stays subtly visible even after landing!)
+  const inSwap = t >= swapStart && t < swapEnd;
+  const swapBadgePop = inSwap
+    ? Math.sin(seg(t, swapStart, swapEnd) * Math.PI)
+    : (keepSwapBadge && t >= swapEnd ? 0.72 : 0);
+  if (swapBadgePop > 0.04) {
+    html += `<div class="en" style="position:absolute;left:${crossX}px;top:${swapY}px;width:68px;height:68px;
+      transform:translate(-50%,-50%) scale(${inSwap ? (0.72 + 0.44 * swapBadgePop) : 0.92});
+      background:${C.GOLD};border:5px solid #111111;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:#111111;
+      box-shadow:0 5px 0 #111111;opacity:${inSwap ? 1 : 0.88};z-index:58;">⇄</div>`;
+    if (swapCalloutText && t >= swapStart - 0.5) {
+      const cp = easeOutBack(seg(t, swapStart - 0.5, swapStart));
+      html += `<div class="fa" style="position:absolute;left:${crossX + 205}px;top:${swapY}px;
+        transform:translate(-50%,-50%) scale(${lerp(0.7, 1, cp)});opacity:${clamp01(cp)};
+        padding:10px 24px;background:#111111;color:${C.GOLD};border:4px solid #111111;border-radius:16px;
+        box-shadow:0 6px 0 rgba(0,0,0,0.28);font-size:28px;font-weight:900;white-space:nowrap;z-index:57;">
+        ${swapCalloutText}
+      </div>`;
+    }
+  }
+
+  // Pronoun / Subject 5-Stage Flight
+  const pronSize = subject.length >= 5 ? 60 : 68;
+  if (t >= tLift) {
+    let px = pronX, py = qY, prot = 0, psc = 1, psx = 1, psy = 1, pAir = true;
+    if (t < liftEnd) {
+      const u = easeSine(seg(t, tLift, liftEnd));
+      py = lerp(qY, swapY, u); psc = lerp(1, 1.08, u);
+    } else if (t < swapStart) {
+      const h = seg(t, liftEnd, swapStart);
+      py = swapY - Math.sin(h * Math.PI) * 5; psc = 1.08 + Math.sin(h * Math.PI) * 0.02;
+    } else if (t < swapEnd) {
+      const raw = seg(t, swapStart, swapEnd);
+      const u = easeSine(raw);
+      [px, py] = quadBez(pronX, swapY, pArcCx, pArcCy, SLOT_X[1], swapY, u);
+      const arc = Math.sin(raw * Math.PI);
+      prot = -6 * arc; psc = 1.08 + arc * 0.05;
+    } else if (t < dropStart) {
+      const h = seg(t, swapEnd, dropStart);
+      px = SLOT_X[1]; py = swapY - Math.sin(h * Math.PI) * 4; psc = 1.08;
+    } else if (t < tPronLand) {
+      const u = easeSine(seg(t, dropStart, tPronLand));
+      px = SLOT_X[1]; py = lerp(swapY, rowY, u); psc = lerp(1.08, 1, u);
+    } else {
+      const bounce = t < tPronLand + 0.34 ? Math.sin(seg(t, tPronLand, tPronLand + 0.34) * Math.PI) : 0;
+      px = SLOT_X[1]; py = rowY; psc = 1; psx = 1 + bounce * 0.11; psy = 1 - bounce * 0.08; pAir = false;
+    }
+    html += renderFloatingSticker(px, py, subject, C.SUBJ, pronSize, prot, psc, psx, psy, pAir, 64);
+  }
+
+  // Verb 5-Stage Flight
+  const verbText = qTokens[0];
+  const lowerVerb = verb.toLowerCase();
+  const verbSize = yes ? 68 : 60;
+  if (t >= tLift && t < tVerbLand) {
+    let vx = verbX, vy = qY, vrot = 0, vsc = 1, vTxt = verbText;
+    if (t < liftEnd) {
+      const u = easeSine(seg(t, tLift, liftEnd));
+      vy = lerp(qY, swapY, u); vsc = lerp(1, 1.06, u);
+    } else if (t < swapStart) {
+      const h = seg(t, liftEnd, swapStart);
+      vy = swapY + Math.sin(h * Math.PI) * 5; vsc = 1.06 + Math.sin(h * Math.PI) * 0.02;
+    } else if (t < swapEnd) {
+      const raw = seg(t, swapStart, swapEnd);
+      const u = easeSine(raw);
+      [vx, vy] = quadBez(verbX, swapY, vArcCx, vArcCy, SLOT_X[2], swapY, u);
+      const arc = Math.sin(raw * Math.PI);
+      vrot = 6 * arc; vsc = 1.06 + arc * 0.04;
+      vTxt = raw < 0.5 ? verbText : lowerVerb;
+    } else if (t < verbDropStart) {
+      const h = seg(t, swapEnd, dropStart);
+      vx = SLOT_X[2]; vy = swapY + (t < dropStart ? Math.sin(h * Math.PI) * 4 : 0); vsc = 1.06; vTxt = lowerVerb;
+    } else {
+      const u = easeSine(seg(t, verbDropStart, tVerbLand));
+      vx = SLOT_X[2]; vy = lerp(swapY, rowY, u); vsc = lerp(1.06, 1, u); vTxt = lowerVerb;
+    }
+    html += renderFloatingSticker(vx, vy, vTxt, C.TOBE, verbSize, vrot, vsc, 1, 1, true, 62);
+  }
+
+  // Landed VerbTok
+  const dockP = !yes ? seg(t, tNotStart + tNotDur * 0.56, tNotStart + tNotDur) : 0;
+  const periodAt = !yes ? (tNotStart + tNotDur + 0.04) : (tVerbLand + 0.04);
+  const periodP = seg(t, periodAt, periodAt + 0.30);
+  const settleAt = !yes ? (tNotStart + tNotDur) : tVerbLand;
+
+  if (t >= tVerbLand) {
+    const baseW = measureTextPx(lowerVerb, verbSize);
+    const ntW = measureTextPx("n't", 60);
+    const periodShift = easeIO(periodP) * 9;
+    const pulse = (t >= settleAt && t < settleAt + 0.42) ? Math.sin(seg(t, settleAt, settleAt + 0.42) * Math.PI) * 0.09 : 0;
+    const verbLeft = !yes ? (SLOT_X[2] - easeIO(dockP) * (ntW / 2) - periodShift) : (SLOT_X[2] - periodShift);
+    const ntLeft = verbLeft + baseW / 2 + ntW / 2;
+
+    html += renderFloatingSticker(
+      verbLeft, rowY, lowerVerb, C.TOBE, verbSize, 0,
+      1 + pulse, 1 + pulse * 0.8, 1 - pulse * 0.4, false, 32,
+      yes ? '.' : '', yes ? periodP : 0, darkBg ? '#FFFFFF' : C.INK
+    );
+
+    if (!yes && t >= tNotStart + tNotDur) {
+      const pSuf = periodP > 0
+        ? `<span style="position:absolute;left:100%;top:0;color:${darkBg ? '#FFFFFF' : C.INK};
+            opacity:${clamp01(periodP * 1.6)};transform:scale(${easeOutBack(periodP)});
+            transform-origin:left bottom;display:inline-block;">.</span>` : '';
+      html += `<div class="en" style="position:absolute;left:${ntLeft}px;top:${rowY}px;
+        transform:translate(-50%,-50%) scale(${1 + pulse});
+        font-size:60px;font-weight:700;line-height:1.08;white-space:nowrap;z-index:33;">
+        <span style="position:relative;display:inline-block;">
+          <span style="color:${C.NOT}">n</span><span style="color:${C.TOBE}">&#39;</span><span style="color:${C.NOT}">t</span>${pSuf}
+        </span></div>`;
+    }
+  }
+
+  // NotTok flying arc -> 'o' drops -> coral "'" pops -> 6 sparks
+  if (!yes && t >= tNotStart && t < tNotStart + tNotDur) {
+    const travel = tNotDur * 0.56;
+    const u = easeIO(seg(t, tNotStart, tNotStart + travel));
+    const baseW = measureTextPx(lowerVerb, 60);
+    const ntW = measureTextPx("n't", 60);
+    const m = seg(t, tNotStart + travel, tNotStart + tNotDur);
+    const dock = easeIO(m);
+    const curVerbLeft = SLOT_X[2] - dock * (ntW / 2);
+    const endX = curVerbLeft + baseW / 2 + ntW / 2 + (1 - dock) * 16;
+    const laneY = rowY - 125;
+    const pts = [[-80, laneY], [SLOT_X[2] - 70, laneY], [Math.min(endX + 14, 935), rowY]];
+    const [nx, ny] = multiPath(pts, u);
+    const mx = lerp(nx, endX, dock);
+    const isFlying = t < tNotStart + travel;
+    const pillW = lerp(116, 94, u);
+    const midW = lerp(35, 14, dock);
+
+    if (isFlying) {
+      html += `<div style="position:absolute;left:${mx}px;top:${ny}px;width:${pillW}px;height:70px;
+        transform:translate(-50%,-50%);background:#F3E8FF;border:5px solid ${C.NOT};border-radius:20px;
+        box-shadow:0 6px 0 #111111;z-index:56;"></div>`;
+    }
+
+    const oSpan = m < 1
+      ? `<span style="position:absolute;left:50%;bottom:0;color:${C.NOT};
+          transform:translate(-50%, ${dock * 54}px) rotate(${dock * 28}deg) scale(${1 - dock * 0.85});
+          opacity:${1 - m * m};transform-origin:center bottom;">o</span>` : '';
+    const apSpan = `<span style="position:absolute;left:50%;bottom:0;color:${C.TOBE};
+      transform:translateX(-50%) scale(${m > 0 ? easeOutBack(m) : 0});transform-origin:center bottom;">&#39;</span>`;
+
+    html += `<div class="en" style="position:absolute;left:${mx}px;top:${ny}px;
+      transform:translate(-50%,-50%);font-size:60px;font-weight:700;line-height:1.08;
+      display:inline-flex;align-items:baseline;white-space:nowrap;z-index:60;">
+      <span style="color:${C.NOT}">n</span>
+      <span style="position:relative;display:inline-block;width:${midW}px;height:1.08em;vertical-align:baseline;">${oSpan}${apSpan}</span>
+      <span style="color:${C.NOT}">t</span>
+    </div>`;
+
+    if (m > 0.14 && m < 0.96) {
+      const p = seg(m, 0.14, 0.96);
+      let circles = '';
+      for (let i = 0; i < 6; i++) {
+        const ang = Math.PI * 0.1 + (i / 5) * Math.PI * 0.8;
+        const cx = mx + Math.cos(ang) * p * 42;
+        const cy = ny + 26 + Math.sin(ang) * p * 30;
+        const rad = 6.5 * (1 - p * 0.55);
+        circles += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${i % 2 === 0 ? C.NOT : C.GOLD}" opacity="${(1 - p) * 0.95}" />`;
+      }
+      html += `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;pointer-events:none;z-index:59;">${circles}</svg>`;
+    }
+  }
+
+  return html;
+}
+
+function setTheme(bg, fg, borderCol, progCol) {
+  const st = document.getElementById('stage');
+  st.style.background = bg;
+  st.style.color = fg;
+  document.getElementById('ae-header').style.borderBottomColor = borderCol;
+  document.getElementById('top-progress').style.background = progCol;
+}
+
+function renderAt(t) {
+  const prog = clamp01(t / DURATION);
+  document.getElementById('top-progress').style.width = (prog * 1080) + 'px';
+
+  const sl = document.getElementById('scene-layer');
+  const ch = document.getElementById('ae-chapter');
+  const idx = document.getElementById('ae-index');
+  let subAccent = C.GOLD;
+  let html = '';
+
+  // 1) HOOK
+  if (t < B.stmt) {
+    setTheme(C.INK, '#FFFFFF', 'rgba(255,255,255,0.22)', C.GOLD);
+    ch.textContent = 'پراسپکت نهم • درس ۱';
+    idx.textContent = 'قسمت ۸';
+    subAccent = C.GOLD;
+
+    const p1 = easeOut(seg(t, 0.0, 0.55));
+    const p2 = easeOutBack(seg(t, 0.5, 1.15));
+    const p3 = easeOut(seg(t, B.hookPromise, B.hookPromise + 0.55));
+    const slashP = easeOut(seg(t, 2.2, 2.65));
+
+    html = `
+      <div style="position:absolute;left:72px;right:72px;top:310px;text-align:right;direction:rtl;">
+        <div style="font-size:40px;font-weight:900;color:${C.GOLD};opacity:${p1};transform:translateY(${(1-p1)*24}px);">نکته طلایی امتحان نهم</div>
+        <div style="font-size:88px;font-weight:900;line-height:1.15;margin-top:20px;opacity:${p1};transform:translateY(${(1-p1)*36}px);">
+          نمره مفت<br/>از دست نده!
+        </div>
+      </div>
+
+      <div style="position:absolute;left:0;right:0;top:790px;display:flex;justify-content:center;gap:34px;direction:ltr;
+           transform:scale(${lerp(0.65,1,p2)});opacity:${clamp01(p2)};">
+        <div class="wblock wb-yes wblock-hard" style="font-size:86px;padding:18px 46px;transform:rotate(-3deg);">Yes,</div>
+        <div class="wblock wb-no wblock-hard" style="font-size:86px;padding:18px 46px;transform:rotate(3deg);">No,</div>
+      </div>
+
+      <div style="position:absolute;left:72px;right:72px;top:1035px;text-align:center;opacity:${slashP};">
+        <div style="display:inline-flex;align-items:center;gap:18px;padding:14px 32px;background:#1C1C21;border:3px solid ${C.TOBE};border-radius:20px;">
+          <span class="en" style="font-size:50px;font-weight:700;color:#FF7B66;text-decoration:line-through;text-decoration-thickness:5px;">Yes, she&#39;s.</span>
+          <span class="fa" style="font-size:32px;font-weight:900;color:${C.GOLD};">چرا غلطه؟</span>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:72px;right:72px;top:1215px;text-align:center;opacity:${p3};transform:translateY(${(1-p3)*26}px);">
+        <div class="fa" style="display:inline-block;padding:18px 42px;background:${C.GOLD};color:#111111;border-radius:18px;font-size:40px;font-weight:900;">
+          تو ۲ دقیقه کامل یادش بگیر
+        </div>
+      </div>
+    `;
+  }
+
+  // 2) STATEMENT FORMULA REMINDER
+  else if (t < B.qFlip) {
+    setTheme(C.PAPER, C.INK, 'rgba(17,17,17,0.18)', C.SUBJ);
+    ch.textContent = 'یادآوری درس ۱';
+    idx.textContent = '۱ از ۵';
+    subAccent = C.SUBJ;
+
+    const pTitle = easeOut(seg(t, B.stmt, B.stmt + 0.45));
+    const pS1 = easeOutBack(seg(t, B.stmtSlot1, B.stmtSlot1 + 0.42));
+    const pS2 = easeOutBack(seg(t, B.stmtSlot2, B.stmtSlot2 + 0.42));
+    const pS3 = easeOutBack(seg(t, B.stmtSlot3, B.stmtSlot3 + 0.42));
+    const pEx = easeOutBack(seg(t, B.stmtEx, B.stmtEx + 0.45));
+
+    html = `
+      <div style="position:absolute;left:72px;right:72px;top:270px;text-align:right;direction:rtl;opacity:${pTitle};">
+        <div style="font-size:32px;font-weight:900;color:${C.SUBJ};">قدم اول • جمله خبری</div>
+        <div style="font-size:66px;font-weight:900;line-height:1.18;margin-top:8px;">فرمول ساده جمله خبری</div>
+      </div>
+
+      <div style="position:absolute;left:64px;right:64px;top:560px;display:flex;justify-content:center;align-items:center;gap:20px;direction:ltr;">
+        <div style="text-align:center;opacity:${clamp01(pS1)};transform:scale(${lerp(0.7,1,pS1)});">
+          <div class="wblock wb-subj wblock-hard" style="font-size:40px;padding:18px 28px;">Subject</div>
+          <div class="fa" style="font-size:28px;font-weight:900;margin-top:16px;color:${C.SUBJ};">فاعل / ضمیر</div>
+        </div>
+        <div class="en" style="font-size:52px;font-weight:700;opacity:${clamp01(pS2)};">+</div>
+        <div style="text-align:center;opacity:${clamp01(pS2)};transform:scale(${lerp(0.7,1,pS2)});">
+          <div class="wblock wb-verb wblock-hard" style="font-size:40px;padding:18px 28px;">to be</div>
+          <div class="en" style="font-size:26px;font-weight:700;margin-top:16px;color:${C.TOBE};">am / is / are</div>
+        </div>
+        <div class="en" style="font-size:52px;font-weight:700;opacity:${clamp01(pS3)};">+</div>
+        <div style="text-align:center;opacity:${clamp01(pS3)};transform:scale(${lerp(0.7,1,pS3)});">
+          <div class="wblock wb-ink wblock-hard" style="font-size:40px;padding:18px 28px;">...</div>
+          <div class="fa" style="font-size:28px;font-weight:900;margin-top:16px;">بقیه جمله</div>
+        </div>
+      </div>
+
+      <div style="position:absolute;left:72px;right:72px;top:920px;text-align:center;
+           opacity:${clamp01(pEx)};transform:translateY(${(1-clamp01(pEx))*28}px);">
+        <div class="fa" style="font-size:30px;font-weight:900;opacity:0.62;margin-bottom:24px;">مثال</div>
+        <div style="display:inline-flex;align-items:center;gap:20px;padding:28px 46px;background:#FFFFFF;border:5px solid #111111;border-radius:26px;box-shadow:0 12px 0 #111111;direction:ltr;">
+          <span class="wblock wb-subj" style="font-size:66px;padding:8px 24px;">She</span>
+          <span class="wblock wb-verb" style="font-size:66px;padding:8px 24px;">is</span>
+          <span class="en" style="font-size:66px;font-weight:700;color:#111111;">a student.</span>
+        </div>
+      </div>
+    `;
+  }
+
+  // 3) QUESTION FORMATION WITH PERSISTENT ⇄ BADGE
+  else if (t < B.yesBuild) {
+    setTheme(C.GOLD, C.INK, 'rgba(17,17,17,0.22)', C.INK);
+    ch.textContent = 'سؤالی کردن جمله';
+    idx.textContent = '۲ از ۵';
+    subAccent = C.TOBE;
+
+    const pTitle = easeOut(seg(t, B.qFlip, B.qFlip + 0.4));
+    const swapRaw = seg(t, B.qSwap, B.qSwap + 1.45);
+    const swapU = easeSine(swapRaw);
+    const arc = Math.sin(swapRaw * Math.PI);
+    const markP = seg(t, B.qMark, B.qMark + 0.42);
+    const doneP = easeOut(seg(t, B.qDone, B.qDone + 0.35));
+
+    const rowY = 840;
+    const x0 = 225, x1 = 395, restX = 670, markX = 890;
+    const midX = (x0 + x1) / 2;
+
+    const [sheX, sheY] = quadBez(x0, rowY, midX, rowY + 125, x1, rowY, swapU);
+    const [isX, isY] = quadBez(x1, rowY, midX, rowY - 125, x0, rowY, swapU);
+    const sheTxt = swapRaw < 0.5 ? 'She' : 'she';
+    const isTxt = swapRaw < 0.5 ? 'is' : 'Is';
+    const inAir = swapRaw > 0.02 && swapRaw < 0.98;
+
+    const sheLandBounce = (t >= B.qSwap + 1.45 && t < B.qSwap + 1.80) ? Math.sin(seg(t, B.qSwap + 1.45, B.qSwap + 1.80) * Math.PI) : 0;
+    const dashOff = -(t * 60);
+
+    html = `
+      <div style="position:absolute;left:72px;right:72px;top:270px;text-align:right;direction:rtl;opacity:${pTitle};">
+        <div style="font-size:32px;font-weight:900;color:${C.TOBE};">قدم دوم • سؤالی کردن</div>
+        <div style="font-size:66px;font-weight:900;line-height:1.18;margin-top:8px;">جای فاعل و <span class="en">to be</span> عوض می‌شه <span class="swap-pill" style="font-size:38px;padding:2px 18px;vertical-align:middle;">⇄</span></div>
+      </div>
+
+      <div style="position:absolute;left:64px;right:64px;top:${rowY - 115}px;height:230px;
+           background:#FFFFFF;border:6px solid #111111;border-radius:32px;box-shadow:0 14px 0 #111111;z-index:12;"></div>
+    `;
+
+    if (swapRaw > 0 && swapRaw < 1.0) {
+      html += `<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;pointer-events:none;z-index:25;">
+        <path d="M${x1} ${rowY} Q${midX} ${rowY - 125} ${x0} ${rowY}" fill="none" stroke="${C.TOBE}" stroke-width="6" stroke-dasharray="8 14" stroke-dashoffset="${dashOff}" stroke-linecap="round" opacity="${0.85 * Math.sin(swapRaw * Math.PI) + 0.15}" />
+        <path d="M${x0} ${rowY} Q${midX} ${rowY + 125} ${x1} ${rowY}" fill="none" stroke="${C.SUBJ}" stroke-width="6" stroke-dasharray="8 14" stroke-dashoffset="${dashOff}" stroke-linecap="round" opacity="${0.85 * Math.sin(swapRaw * Math.PI) + 0.15}" />
+      </svg>`;
+    }
+
+    // Always show ⇄ badge during and after swap
+    if (swapRaw > 0.05) {
+      html += `<div class="en" style="position:absolute;left:${midX}px;top:${inAir ? rowY : rowY - 115}px;width:66px;height:66px;
+        transform:translate(-50%,-50%) scale(${inAir ? (0.7 + 0.45 * arc) : 0.95});background:${C.GOLD};border:5px solid #111111;border-radius:50%;
+        display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:#111111;box-shadow:0 5px 0 #111111;z-index:55;">⇄</div>`;
+    }
+
+    html += renderFloatingSticker(sheX, sheY, sheTxt, C.SUBJ, 74, -6 * arc, 1 + 0.08 * arc, 1 + sheLandBounce * 0.1, 1 - sheLandBounce * 0.08, inAir, 42);
+    html += renderFloatingSticker(isX, isY, isTxt, C.TOBE, 74, 6 * arc, 1 + 0.08 * arc, 1 + sheLandBounce * 0.1, 1 - sheLandBounce * 0.08, inAir, 44);
+    html += `<div class="en" style="position:absolute;left:${restX}px;top:${rowY}px;transform:translate(-50%,-50%);
+      font-size:72px;font-weight:700;color:#111111;white-space:nowrap;z-index:30;">a student</div>`;
+
+    if (markP < 0.35) {
+      html += `<div class="en" style="position:absolute;left:${markX - 24}px;top:${rowY}px;transform:translate(-50%,-50%) scale(${1 - markP * 2});
+        font-size:76px;font-weight:700;color:#111111;z-index:32;">.</div>`;
+    }
+    if (markP > 0) {
+      html += `<div class="en" style="position:absolute;left:${markX - 10}px;top:${rowY}px;
+        transform:translate(-50%,-50%) scale(${easeOutBack(markP)});
+        font-size:90px;font-weight:700;color:${C.TOBE};z-index:36;">?</div>`;
+      html += renderSlotRipple(markX - 10, rowY, 76, C.TOBE, t, B.qMark + 0.05);
+    }
+
+    html += `<div style="position:absolute;left:72px;right:72px;top:1145px;text-align:center;opacity:${doneP};transform:translateY(${(1-doneP)*20}px);">
+      <div class="fa" style="display:inline-block;padding:16px 38px;background:#111111;color:${C.GOLD};border-radius:18px;font-size:36px;font-weight:900;">
+        سؤال آماده شد! حالا بریم سراغ جواب کوتاه
+      </div>
+    </div>`;
+  }
+
+  // 4) POSITIVE SHORT ANSWER — EXPLICIT FIRST-TIME SWAP CALLOUT + PERSISTENT ⇄
+  else if (t < B.yesRule) {
+    setTheme(C.PAPER, C.INK, 'rgba(17,17,17,0.18)', C.YES);
+    ch.textContent = 'جواب کوتاه مثبت';
+    idx.textContent = '۳ از ۵';
+    subAccent = C.YES;
+
+    const pTitle = easeOut(seg(t, B.yesBuild, B.yesBuild + 0.4));
+    const explainP = easeOutBack(seg(t, B.yesSwapExplain, B.yesSwapExplain + 0.45));
+    const meaningP = easeOut(seg(t, B.yesLand + 1.8, B.yesLand + 2.3));
+
+    html = `
+      <div style="position:absolute;left:72px;right:72px;top:245px;text-align:right;direction:rtl;opacity:${pTitle};">
+        <div style="font-size:32px;font-weight:900;color:${C.YES};">جواب مثبت • برعکسِ سؤال!</div>
+        <div style="font-size:58px;font-weight:900;line-height:1.15;margin-top:6px;">اول ضمیر، بعد فعل <span class="swap-pill" style="font-size:34px;padding:1px 16px;vertical-align:middle;">⇄</span></div>
+      </div>
+
+      <div style="position:absolute;left:72px;right:72px;top:418px;text-align:center;opacity:${clamp01(explainP)};transform:scale(${lerp(0.85, 1, explainP)});z-index:40;">
+        <div class="fa" style="display:inline-flex;align-items:center;gap:14px;padding:12px 30px;background:${C.GOLD};color:#111111;border:4px solid #111111;border-radius:16px;box-shadow:0 6px 0 #111111;font-size:30px;font-weight:900;">
+          <span>توی سؤال: <span class="en" style="color:${C.TOBE};">Is she</span></span>
+          <span class="en" style="font-size:32px;">⇄</span>
+          <span>توی جواب: <span class="en" style="color:${C.SUBJ};">she</span> <span class="en" style="color:${C.TOBE};">is</span></span>
+        </div>
+      </div>
+    ` + renderAnswerBuild({
+      t, qTokens: ['Is', 'she', 'a', 'student?'], subject: 'she', verb: 'is', yes: true,
+      qY: 585, swapY: 805, rowY: 1045,
+      tYes: B.yesWord, tComma: B.yesWord + 0.65,
+      tLift: B.yesFlip, tPronLand: B.yesLand - 0.15, tVerbLand: B.yesLand + 0.25,
+      tNotStart: 9999, tNotDur: 1,
+      keepSwapBadge: true,
+      swapCalloutText: 'جاشون عوض می‌شه!',
+    }) + `
+      <div style="position:absolute;left:72px;right:72px;top:1265px;text-align:center;opacity:${meaningP};transform:translateY(${(1-meaningP)*18}px);">
+        <span class="fa" style="display:inline-block;padding:14px 36px;background:${C.YES};color:#FFFFFF;border:4px solid #111111;border-radius:18px;box-shadow:0 7px 0 #111111;font-size:38px;font-weight:900;">
+          بله، هست.
+        </span>
+      </div>
+    `;
+  }
+
+  // 5) EXAM TRAP 1
+  else if (t < B.noBuild) {
+    const isFixed = t >= B.yesFix;
+    setTheme(isFixed ? C.PAPER : C.CRIMSON, isFixed ? C.INK : '#FFFFFF',
+             isFixed ? 'rgba(17,17,17,0.18)' : 'rgba(255,255,255,0.25)', isFixed ? C.YES : C.GOLD);
+    ch.textContent = 'تله امتحانی ۱';
+    idx.textContent = 'مهم!';
+    subAccent = isFixed ? C.YES : C.GOLD;
+
+    const pTitle = easeOut(seg(t, B.yesRule, B.yesRule + 0.4));
+    const slashP = easeOut(seg(t, B.yesSlash, B.yesSlash + 0.45));
+    const fixP = easeOutBack(seg(t, B.yesFix, B.yesFix + 0.45));
+
+    html = `
+      <div style="position:absolute;left:72px;right:72px;top:270px;text-align:right;direction:rtl;opacity:${pTitle};">
+        <div style="font-size:34px;font-weight:900;color:${isFixed ? C.YES : C.GOLD};">نکته کلیدی امتحان</div>
+        <div style="font-size:66px;font-weight:900;line-height:1.18;margin-top:8px;">
+          ${isFixed ? 'همیشه کامل بنویس!' : 'تو جواب Yes مخفف نکن!'}
+        </div>
+      </div>
+
+      <div style="position:absolute;left:72px;right:72px;top:670px;text-align:center;">
+        <div style="position:relative;display:inline-block;padding:34px 58px;background:${isFixed ? '#FFFFFF' : '#111111'};
+             border:6px solid #111111;border-radius:28px;box-shadow:0 12px 0 rgba(0,0,0,0.35);
+             opacity:${isFixed ? 0.32 : 1};transform:scale(${isFixed ? 0.86 : 1});">
+          <span class="en" style="font-size:82px;font-weight:700;color:${isFixed ? '#111111' : '#FFFFFF'};">Yes, she&#39;s.</span>
+          <svg width="100%" height="100%" viewBox="0 0 600 160" style="position:absolute;inset:0;pointer-events:none;">
+            <line x1="25" y1="140" x2="${25 + 550 * slashP}" y2="${140 - 120 * slashP}" stroke="${C.GOLD}" stroke-width="16" stroke-linecap="round" />
+            <line x1="25" y1="20" x2="${25 + 550 * slashP}" y2="${20 + 120 * slashP}" stroke="${C.GOLD}" stroke-width="16" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+    `;
+    if (isFixed) {
+      html += `
+        <div style="position:absolute;left:72px;right:72px;top:980px;text-align:center;transform:scale(${lerp(0.7,1,fixP)});opacity:${clamp01(fixP)};">
+          <div style="display:inline-flex;align-items:center;gap:20px;padding:32px 54px;background:${C.YES};color:#FFFFFF;
+               border:6px solid #111111;border-radius:28px;box-shadow:0 14px 0 #111111;direction:ltr;">
+            <span class="en" style="font-size:84px;font-weight:700;">Yes, she is.</span>
+          </div>
+          <div class="fa" style="font-size:38px;font-weight:900;color:${C.YES};margin-top:26px;">درست و کامل ✓</div>
+        </div>
+      `;
+    }
+  }
+
+  // 6) NEGATIVE SHORT ANSWER — PERSISTENT ⇄ + NOT->N'T SPARK FUSION
+  else if (t < B.formula) {
+    setTheme(C.PAPER, C.INK, 'rgba(17,17,17,0.18)', C.NO);
+    ch.textContent = 'جواب کوتاه منفی';
+    idx.textContent = '۳ از ۵';
+    subAccent = C.NO;
+
+    const pTitle = easeOut(seg(t, B.noBuild, B.noBuild + 0.4));
+    const meaningP = easeOut(seg(t, B.noNot + 3.2, B.noNot + 3.7));
+
+    html = `
+      <div style="position:absolute;left:72px;right:72px;top:255px;text-align:right;direction:rtl;opacity:${pTitle};">
+        <div style="font-size:32px;font-weight:900;color:${C.NO};">جواب منفی • اتصال <span class="en">n&#39;t</span></div>
+        <div style="font-size:58px;font-weight:900;line-height:1.15;margin-top:6px;">همون جابه‌جایی <span class="swap-pill" style="font-size:34px;padding:1px 16px;vertical-align:middle;">⇄</span> + <span class="en" style="color:${C.NOT};">not → n&#39;t</span></div>
+      </div>
+    ` + renderAnswerBuild({
+      t, qTokens: ['Is', 'she', 'a', 'student?'], subject: 'she', verb: 'is', yes: false,
+      qY: 565, swapY: 790, rowY: 1035,
+      tYes: B.noWord, tComma: B.noWord + 0.55,
+      tLift: B.noFlip, tPronLand: B.noFlip + 2.4, tVerbLand: B.noFlip + 2.85,
+      tNotStart: B.noNot, tNotDur: 2.0,
+      keepSwapBadge: true,
+    }) + `
+      <div style="position:absolute;left:72px;right:72px;top:1255px;text-align:center;opacity:${meaningP};transform:translateY(${(1-meaningP)*18}px);">
+        <span class="fa" style="display:inline-block;padding:14px 36px;background:${C.NO};color:#FFFFFF;border:4px solid #111111;border-radius:18px;box-shadow:0 7px 0 #111111;font-size:38px;font-weight:900;">
+          نه، نیست.
+        </span>
+      </div>
+    `;
+  }
+
+  // 7) 3-STEP FORMULA WITH ⇄ CUE
+  else if (t < B.practiceIntro) {
+    setTheme(C.INK, '#FFFFFF', 'rgba(255,255,255,0.22)', C.GOLD);
+    ch.textContent = 'فرمول ۳ قدمی';
+    idx.textContent = 'جمع‌بندی سریع';
+    subAccent = C.GOLD;
+
+    const s1 = easeOutBack(seg(t, B.formulaStep1, B.formulaStep1 + 0.4));
+    const s2 = easeOutBack(seg(t, B.formulaStep2, B.formulaStep2 + 0.4));
+    const s3 = easeOutBack(seg(t, B.formulaStep3, B.formulaStep3 + 0.4));
+    const sp = easeOutBack(seg(t, B.formulaPairs, B.formulaPairs + 0.45));
+
+    const row = (num, text, tag, bg, p) => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:24px 34px;
+           background:#1B1B20;border:4px solid ${bg};border-radius:22px;margin-bottom:22px;direction:rtl;
+           opacity:${clamp01(p)};transform:translateX(${(1-clamp01(p))*45}px);">
+        <div style="display:flex;align-items:center;gap:22px;">
+          <div class="fa" style="width:54px;height:54px;border-radius:14px;background:${bg};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;">${num}</div>
+          <div class="fa" style="font-size:40px;font-weight:900;">${text}</div>
+        </div>
+        <div class="en" style="font-size:38px;font-weight:700;color:${bg};">${tag}</div>
+      </div>`;
+
+    html = `
+      <div style="position:absolute;left:72px;right:72px;top:255px;text-align:right;direction:rtl;">
+        <div style="font-size:32px;font-weight:900;color:${C.GOLD};">کل قانون تو ۳ قدم</div>
+        <div style="font-size:64px;font-weight:900;margin-top:6px;">همیشه همین ترتیب! <span class="swap-pill" style="font-size:36px;padding:1px 16px;vertical-align:middle;">⇄</span></div>
+      </div>
+      <div style="position:absolute;left:72px;right:72px;top:480px;">
+        ${row('۱', 'اول Yes یا No با کاما', 'Yes, / No,', C.YES, s1)}
+        ${row('۲', 'بعد همون ضمیر سؤال', 'he / she / it', C.SUBJ, s2)}
+        ${row('۳', 'آخر همون فعل سؤال', '⇄ is / are', C.TOBE, s3)}
+      </div>
+      <div style="position:absolute;left:72px;right:72px;top:1060px;display:flex;justify-content:center;gap:28px;direction:ltr;
+           opacity:${clamp01(sp)};transform:scale(${lerp(0.8,1,sp)});">
+        <div class="wblock wb-not wblock-hard" style="font-size:44px;padding:18px 30px;">is → isn&#39;t</div>
+        <div class="wblock wb-not wblock-hard" style="font-size:44px;padding:18px 30px;">are → aren&#39;t</div>
+      </div>
+    `;
+  }
+
+  // 8) PRACTICE INTRO (2 exercises!)
+  else if (t < B.ex0) {
+    setTheme(C.COBALT, '#FFFFFF', 'rgba(255,255,255,0.28)', C.GOLD);
+    ch.textContent = 'تمرین سرعتی';
+    idx.textContent = '۴ از ۵';
+    subAccent = C.GOLD;
+    const p = easeOutBack(seg(t, B.practiceIntro, B.practiceIntro + 0.5));
+    html = `
+      <div style="position:absolute;left:72px;right:72px;top:640px;text-align:center;direction:rtl;
+           transform:scale(${lerp(0.75,1,p)});opacity:${clamp01(p)};">
+        <div style="display:inline-block;padding:12px 32px;background:${C.GOLD};color:#111111;border-radius:14px;font-size:34px;font-weight:900;">نوبت توئه!</div>
+        <div style="font-size:88px;font-weight:900;line-height:1.18;margin-top:26px;">۲ تمرین سریع<br/>قبل از من بگو!</div>
+      </div>
+    `;
+  }
+
+  // 9) 2 GUIDED DRILLS — WITH PERSISTENT ⇄ SWAP
+  else if (t < B.thereIntro) {
+    setTheme(C.PAPER, C.INK, 'rgba(17,17,17,0.18)', C.COBALT);
+    subAccent = C.COBALT;
+    const drills = [
+      { s: B.ex0, tk: B.ex0Think, ans: B.ex0Ans, e: B.ex1, n: '۱ از ۲', q: ['Is', 'he', 'a', 'student?'], subj: 'he', verb: 'is', yes: true },
+      { s: B.ex1, tk: B.ex1Think, ans: B.ex1Ans, e: B.thereIntro, n: '۲ از ۲', q: ['Are', 'they', 'teachers?'], subj: 'they', verb: 'are', yes: false },
+    ];
+    const d = drills.find((x) => t >= x.s && t < x.e) || drills[drills.length - 1];
+    ch.textContent = 'تمرین سرعتی';
+    idx.textContent = d.n;
+
+    const badgeCol = d.yes ? C.YES : C.NO;
+    const isThinking = t >= d.tk && t < d.ans;
+    const isAns = t >= d.ans;
+
+    let cdHtml = '';
+    if (isThinking) {
+      const p = seg(t, d.tk, d.ans);
+      const rem = p < 0.34 ? '۳' : p < 0.67 ? '۲' : '۱';
+      const barCol = p > 0.72 ? C.TOBE : p > 0.4 ? '#F59E0B' : C.YES;
+      cdHtml = `
+        <div style="position:absolute;left:140px;right:140px;top:910px;text-align:center;">
+          <div class="fa" style="font-size:112px;font-weight:900;color:${barCol};line-height:1;">${rem}</div>
+          <div style="width:100%;height:20px;background:rgba(17,17,17,0.12);border:3px solid #111111;border-radius:12px;overflow:hidden;margin-top:16px;">
+            <div style="width:${(1 - p) * 100}%;height:100%;background:${barCol};"></div>
+          </div>
+        </div>`;
+    }
+
+    html = `
+      <div style="position:absolute;left:72px;right:72px;top:250px;display:flex;justify-content:space-between;align-items:center;direction:rtl;">
+        <div style="font-size:44px;font-weight:900;">سؤال ${d.n}</div>
+        <div class="fa" style="padding:12px 30px;background:${badgeCol};color:#FFFFFF;border:4px solid #111111;border-radius:16px;box-shadow:0 6px 0 #111111;font-size:32px;font-weight:900;">
+          با <span class="en">${d.yes ? 'Yes' : 'No'}</span> جواب بده
+        </div>
+      </div>
+    `;
+
+    if (!isAns) {
+      const srcOnly = renderSourceQuestion(d.q, 575, 72, t, 9999, [], false);
+      html += srcOnly.html + cdHtml;
+    } else {
+      const a0 = d.ans;
+      html += renderAnswerBuild({
+        t, qTokens: d.q, subject: d.subj, verb: d.verb, yes: d.yes,
+        qY: 575, swapY: 790, rowY: 1035,
+        tYes: a0, tComma: a0 + 0.14,
+        tLift: a0 + 0.08, tPronLand: a0 + 0.62, tVerbLand: a0 + 0.74,
+        tNotStart: a0 + 0.72, tNotDur: 0.52,
+        showTrayLabels: false,
+        keepSwapBadge: true,
+      });
+    }
+  }
+
+  // 10) IS THERE / ARE THERE + YES + TRAP 2 + NO (WITH ⇄)
+  else if (t < B.therePractice) {
+    if (t < B.thereYes) {
+      setTheme(C.INK, '#FFFFFF', 'rgba(255,255,255,0.22)', C.GOLD);
+      ch.textContent = 'حالت خاص • there';
+      idx.textContent = '۵ از ۵';
+      subAccent = C.GOLD;
+      const p1 = easeOut(seg(t, B.thereIntro, B.thereIntro + 0.45));
+      const pSlot = easeOutBack(seg(t, B.thereSlot, B.thereSlot + 0.5));
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:270px;text-align:right;direction:rtl;opacity:${p1};">
+          <div style="font-size:34px;font-weight:900;color:${C.GOLD};">نکته مهم</div>
+          <div style="font-size:66px;font-weight:900;line-height:1.18;margin-top:8px;">اگه با <span class="en">Is there / Are there</span> شروع شد چی؟</div>
+        </div>
+        <div style="position:absolute;left:72px;right:72px;top:720px;display:flex;justify-content:center;align-items:center;gap:22px;direction:ltr;">
+          <div class="wblock wb-verb wblock-hard" style="font-size:66px;padding:18px 34px;">Is</div>
+          <div class="swap-pill" style="width:68px;height:68px;font-size:38px;">⇄</div>
+          <div class="wblock wb-subj wblock-hard" style="font-size:66px;padding:18px 34px;">there</div>
+        </div>
+        <div style="position:absolute;left:72px;right:72px;top:980px;text-align:center;opacity:${clamp01(pSlot)};transform:scale(${lerp(0.8,1,pSlot)});">
+          <div class="fa" style="display:inline-block;padding:22px 42px;background:${C.GOLD};color:#111111;border-radius:20px;font-size:40px;font-weight:900;">
+            <span class="en" style="color:${C.SUBJ};">there</span> دقیقاً جای ضمیر می‌شینه!
+          </div>
+        </div>
+      `;
+    } else if (t < B.thereTrap) {
+      setTheme(C.PAPER, C.INK, 'rgba(17,17,17,0.18)', C.YES);
+      ch.textContent = 'جواب مثبت با there';
+      idx.textContent = '۵ از ۵';
+      subAccent = C.YES;
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:255px;text-align:right;direction:rtl;">
+          <div style="font-size:32px;font-weight:900;color:${C.YES};">مثال مثبت</div>
+          <div style="font-size:58px;font-weight:900;margin-top:6px;"><span class="en" style="color:${C.SUBJ};">there</span> <span class="swap-pill" style="font-size:32px;padding:1px 14px;vertical-align:middle;">⇄</span> فعل سؤال</div>
+        </div>
+      ` + renderAnswerBuild({
+        t, qTokens: ['Is', 'there', 'a', 'book?'], subject: 'there', verb: 'is', yes: true,
+        qY: 565, swapY: 790, rowY: 1035,
+        tYes: B.thereYes + 0.9, tComma: B.thereYes + 1.25,
+        tLift: B.thereYes + 1.35, tPronLand: B.thereYesLand - 0.12, tVerbLand: B.thereYesLand + 0.18,
+        tNotStart: 9999, tNotDur: 1,
+        keepSwapBadge: true,
+      });
+    } else if (t < B.thereNo) {
+      const isKeep = t >= B.thereKeep;
+      setTheme(isKeep ? C.PAPER : C.CRIMSON, isKeep ? C.INK : '#FFFFFF',
+               isKeep ? 'rgba(17,17,17,0.18)' : 'rgba(255,255,255,0.25)', isKeep ? C.SUBJ : C.GOLD);
+      ch.textContent = 'تله امتحانی ۲';
+      idx.textContent = 'خیلی مهم!';
+      subAccent = isKeep ? C.SUBJ : C.GOLD;
+      const slashP = easeOut(seg(t, B.thereSlash, B.thereSlash + 0.45));
+      const keepP = easeOutBack(seg(t, B.thereKeep, B.thereKeep + 0.4));
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:270px;text-align:right;direction:rtl;">
+          <div style="font-size:34px;font-weight:900;color:${isKeep ? C.SUBJ : C.GOLD};">تله رایج امتحان</div>
+          <div style="font-size:64px;font-weight:900;line-height:1.18;margin-top:8px;">
+            ${isKeep ? 'همون there سر جاش می‌مونه!' : 'اینجا it ننویس!'}
+          </div>
+        </div>
+        <div style="position:absolute;left:72px;right:72px;top:670px;text-align:center;">
+          <div style="position:relative;display:inline-block;padding:34px 58px;background:#111111;border:6px solid #111111;border-radius:28px;
+               opacity:${isKeep ? 0.28 : 1};transform:scale(${isKeep ? 0.84 : 1});">
+            <span class="en" style="font-size:82px;font-weight:700;color:#FFFFFF;">Yes, it is.</span>
+            <svg width="100%" height="100%" viewBox="0 0 600 160" style="position:absolute;inset:0;pointer-events:none;">
+              <line x1="25" y1="140" x2="${25 + 550 * slashP}" y2="${140 - 120 * slashP}" stroke="${C.GOLD}" stroke-width="16" stroke-linecap="round" />
+              <line x1="25" y1="20" x2="${25 + 550 * slashP}" y2="${20 + 120 * slashP}" stroke="${C.GOLD}" stroke-width="16" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+        ${isKeep ? `<div style="position:absolute;left:72px;right:72px;top:980px;text-align:center;transform:scale(${lerp(0.7,1,keepP)});opacity:${clamp01(keepP)};">
+          <div style="display:inline-block;padding:30px 52px;background:${C.YES};color:#FFFFFF;border:6px solid #111111;border-radius:28px;box-shadow:0 14px 0 #111111;">
+            <span class="en" style="font-size:80px;font-weight:700;">Yes, there is.</span>
+          </div>
+        </div>` : ''}
+      `;
+    } else {
+      setTheme(C.PAPER, C.INK, 'rgba(17,17,17,0.18)', C.NO);
+      ch.textContent = 'جواب منفی با there';
+      idx.textContent = '۵ از ۵';
+      subAccent = C.NO;
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:255px;text-align:right;direction:rtl;">
+          <div style="font-size:32px;font-weight:900;color:${C.NO};">مثال منفی</div>
+          <div style="font-size:58px;font-weight:900;margin-top:6px;"><span class="en" style="color:${C.SUBJ};">there</span> <span class="swap-pill" style="font-size:32px;padding:1px 14px;vertical-align:middle;">⇄</span> فعل منفی</div>
+        </div>
+      ` + renderAnswerBuild({
+        t, qTokens: ['Is', 'there', 'a', 'book?'], subject: 'there', verb: 'is', yes: false,
+        qY: 565, swapY: 790, rowY: 1035,
+        tYes: B.thereNo + 0.12, tComma: B.thereNo + 0.28,
+        tLift: B.thereNo + 0.25, tPronLand: B.thereNo + 0.85, tVerbLand: B.thereNo + 1.0,
+        tNotStart: B.thereNo + 1.0, tNotDur: 0.55,
+        keepSwapBadge: true,
+      });
+    }
+  }
+
+  // 11) 1 THERE DRILL (WITH ⇄)
+  else if (t < B.summary) {
+    if (t < B.thereEx0) {
+      setTheme(C.COBALT, '#FFFFFF', 'rgba(255,255,255,0.28)', C.GOLD);
+      ch.textContent = 'تمرین با there';
+      idx.textContent = 'سؤال آخر';
+      subAccent = C.GOLD;
+      const p = easeOutBack(seg(t, B.therePractice, B.therePractice + 0.45));
+      html = `<div style="position:absolute;left:72px;right:72px;top:670px;text-align:center;direction:rtl;transform:scale(${lerp(0.78,1,p)});opacity:${clamp01(p)};">
+        <div style="font-size:82px;font-weight:900;line-height:1.2;">یه تمرین سریع<br/>با <span class="en" style="color:${C.GOLD};">there</span>!</div>
+      </div>`;
+    } else {
+      setTheme(C.PAPER, C.INK, 'rgba(17,17,17,0.18)', C.COBALT);
+      subAccent = C.COBALT;
+      const d = { s: B.thereEx0, tk: B.thereEx0Think, ans: B.thereEx0Ans, q: ['Are', 'there', 'pens?'], verb: 'are', yes: false };
+      ch.textContent = 'تمرین با there';
+      idx.textContent = 'سؤال آخر';
+      const isThinking = t >= d.tk && t < d.ans;
+      const isAns = t >= d.ans;
+
+      html = `
+        <div style="position:absolute;left:72px;right:72px;top:250px;display:flex;justify-content:space-between;align-items:center;direction:rtl;">
+          <div style="font-size:44px;font-weight:900;">سؤال آخر</div>
+          <div class="fa" style="padding:12px 30px;background:${C.NO};color:#FFFFFF;border:4px solid #111111;border-radius:16px;box-shadow:0 6px 0 #111111;font-size:32px;font-weight:900;">
+            با <span class="en">No</span> جواب بده
+          </div>
+        </div>`;
+
+      if (!isAns) {
+        const srcOnly = renderSourceQuestion(d.q, 575, 72, t, 9999, [], false);
+        let cdHtml = '';
+        if (isThinking) {
+          const p = seg(t, d.tk, d.ans);
+          const rem = p < 0.34 ? '۳' : p < 0.67 ? '۲' : '۱';
+          const barCol = p > 0.72 ? C.TOBE : p > 0.4 ? '#F59E0B' : C.YES;
+          cdHtml = `<div style="position:absolute;left:140px;right:140px;top:910px;text-align:center;">
+            <div class="fa" style="font-size:112px;font-weight:900;color:${barCol};line-height:1;">${rem}</div>
+            <div style="width:100%;height:20px;background:rgba(17,17,17,0.12);border:3px solid #111111;border-radius:12px;overflow:hidden;margin-top:16px;">
+              <div style="width:${(1 - p) * 100}%;height:100%;background:${barCol};"></div>
+            </div></div>`;
+        }
+        html += srcOnly.html + cdHtml;
+      } else {
+        const a0 = d.ans;
+        html += renderAnswerBuild({
+          t, qTokens: d.q, subject: 'there', verb: d.verb, yes: d.yes,
+          qY: 575, swapY: 790, rowY: 1035,
+          tYes: a0, tComma: a0 + 0.14,
+          tLift: a0 + 0.08, tPronLand: a0 + 0.60, tVerbLand: a0 + 0.74,
+          tNotStart: a0 + 0.72, tNotDur: 0.56,
+          showTrayLabels: false,
+          keepSwapBadge: true,
+        });
+      }
+    }
+  }
+
+  // 12) SUMMARY (WITH ⇄) + COMMENT CHALLENGE + PART 9 TEASER
+  else if (t < B.comment) {
+    setTheme(C.GOLD, C.INK, 'rgba(17,17,17,0.22)', C.INK);
+    ch.textContent = 'جمع‌بندی';
+    idx.textContent = '۴ نکته کلیدی';
+    subAccent = C.TOBE;
+    const items = [
+      [B.sum1, '۱. اول Yes یا No + کاما'],
+      [B.sum2, '۲. ضمیر (یا there) <span class="swap-pill" style="font-size:28px;padding:1px 12px;margin:0 4px;">⇄</span> فعل سؤال'],
+      [B.sum3, '۳. تو Yes هیچ‌وقت مخفف نکن'],
+      [B.sum4, "۴. تو No آخر فعل n't بچسبون"],
+    ];
+    let rows = '';
+    for (const [bt, label] of items) {
+      const p = easeOutBack(seg(t, bt, bt + 0.4));
+      rows += `<div class="fa" style="padding:24px 34px;background:#FFFFFF;border:5px solid #111111;border-radius:20px;box-shadow:0 8px 0 #111111;
+        font-size:38px;font-weight:900;margin-bottom:22px;direction:rtl;text-align:right;
+        opacity:${clamp01(p)};transform:translateY(${(1-clamp01(p))*28}px);">${label}</div>`;
+    }
+    html = `<div style="position:absolute;left:72px;right:72px;top:270px;text-align:right;direction:rtl;">
+      <div style="font-size:66px;font-weight:900;">خلاصه کل درس</div>
+    </div><div style="position:absolute;left:72px;right:72px;top:450px;">${rows}</div>`;
+  } else if (t < B.next) {
+    setTheme(C.INK, '#FFFFFF', 'rgba(255,255,255,0.22)', C.GOLD);
+    ch.textContent = 'چالش کامنت';
+    idx.textContent = 'نوبت تو!';
+    subAccent = C.GOLD;
+    const p = easeOutBack(seg(t, B.comment, B.comment + 0.5));
+    html = `<div style="position:absolute;left:72px;right:72px;top:430px;text-align:center;opacity:${clamp01(p)};transform:scale(${lerp(0.82,1,p)});">
+      <div class="fa" style="font-size:40px;font-weight:900;color:${C.GOLD};">جواب منفیش رو کامنت کن!</div>
+      <div style="margin-top:46px;padding:38px 46px;background:#FFFFFF;color:#111111;border:6px solid ${C.GOLD};border-radius:28px;box-shadow:0 14px 0 ${C.GOLD};">
+        <div class="en" style="font-size:74px;font-weight:700;">Are there teachers?</div>
+      </div>
+      <div class="wblock wb-no wblock-hard" style="margin-top:52px;font-size:52px;padding:16px 46px;">No, ... ?</div>
+    </div>`;
+  } else {
+    setTheme(C.INK, '#FFFFFF', 'rgba(255,255,255,0.22)', C.GOLD);
+    ch.textContent = 'قسمت بعدی';
+    idx.textContent = 'قسمت ۹';
+    subAccent = C.GOLD;
+    const pN = easeOutBack(seg(t, B.next, B.next + 0.45));
+    const pB = easeOutBack(seg(t, B.bye, B.bye + 0.45));
+    html = `<div style="position:absolute;left:72px;right:72px;top:430px;text-align:center;opacity:${clamp01(pN)};">
+      <div class="fa" style="font-size:36px;font-weight:900;color:${C.GOLD};">تو قسمت ۹ چی یاد می‌گیریم؟</div>
+      <div style="display:flex;justify-content:center;gap:22px;margin-top:44px;direction:ltr;">
+        <span class="wblock wb-subj wblock-hard" style="font-size:56px;">you</span>
+        <span class="wblock wb-verb wblock-hard" style="font-size:56px;">Ali</span>
+        <span class="wblock wb-not wblock-hard" style="font-size:56px;">Zahra</span>
+      </div>
+      <div class="fa" style="margin-top:95px;opacity:${clamp01(pB)};transform:scale(${lerp(0.8,1,pB)});">
+        <span style="display:inline-block;padding:22px 44px;background:${C.GOLD};color:#111111;border-radius:20px;font-size:42px;font-weight:900;">
+          سیو کن شب امتحان به دردت می‌خوره
+        </span>
+      </div>
+    </div>`;
+  }
+
+  sl.innerHTML = html;
+
+  const subEl = document.getElementById('sub-layer');
+  let cur = '';
+  for (let i = 0; i < SUBS.length; i++) {
+    if (t >= SUBS[i].start && t < SUBS[i].end) { cur = SUBS[i].text; break; }
+  }
+  subEl.innerHTML = cur ? formatSubHTML(cur, subAccent) : '';
+}
+
+const master = gsap.timeline({ paused: true });
+const proxy = { t: 0 };
+master.to(proxy, {
+  t: DURATION,
+  duration: DURATION,
+  ease: 'none',
+  onUpdate: () => renderAt(proxy.t),
+}, 0);
+renderAt(0);
+window.__timelines = window.__timelines || {};
+window.__timelines["reel-grammar9-l1-part8-v5"] = master;
+window.__hf = { timeline: master, duration: DURATION, fps: 30 };
+</script>
+</body>
+</html>

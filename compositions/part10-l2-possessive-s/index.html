@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>قسمت ۱۰ — مالکیت با 's (نسخه ۲)</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight:900; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Bold.ttf') format('truetype'); font-weight:700; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  width:1080px; height:1920px; overflow:hidden; background:#6C3CE9;
+  font-family:'Vazirmatn',sans-serif; -webkit-font-smoothing:antialiased;
+}
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.en { font-family:'Andika','Vazirmatn',sans-serif; direction:ltr; unicode-bidi:isolate; }
+.fa { font-family:'Vazirmatn',sans-serif; direction:rtl; }
+
+#bg-layer { position:absolute; inset:0; overflow:hidden; z-index:1; pointer-events:none; }
+#bg-grad { position:absolute; inset:0; }
+#bg-rays {
+  position:absolute; left:50%; top:44%; width:2400px; height:2400px;
+  transform:translate(-50%,-50%); transform-origin:50% 50%; opacity:0.18;
+}
+#bg-ring {
+  position:absolute; left:50%; top:44%; width:820px; height:820px;
+  transform:translate(-50%,-50%); border-radius:50%;
+  border:18px solid rgba(255,255,255,0.14);
+  box-shadow:0 0 110px rgba(255,255,255,0.16) inset, 0 0 90px rgba(255,255,255,0.12);
+}
+#bg-dots {
+  position:absolute; left:0; top:0; width:560px; height:520px;
+  background-image:radial-gradient(rgba(255,255,255,0.26) 4px, transparent 4px);
+  background-size:32px 32px;
+  -webkit-mask-image:radial-gradient(circle at 12% 12%, black 25%, transparent 78%);
+  mask-image:radial-gradient(circle at 12% 12%, black 25%, transparent 78%);
+}
+#bg-yellow-bar {
+  position:absolute; left:-80px; right:-80px; bottom:100px; height:30px;
+  background:#FACC15; border-top:4px solid #111111; border-bottom:4px solid #111111;
+  transform:rotate(-2.0deg); opacity:0.95;
+}
+#top-progress {
+  position:absolute; top:0; left:0; height:12px; background:#FACC15;
+  z-index:80; border-bottom:3px solid #111111;
+}
+#ae-header {
+  position:absolute; top:68px; left:56px; right:56px;
+  display:flex; justify-content:space-between; align-items:center; direction:rtl; z-index:70;
+}
+#ae-chapter {
+  font-size:27px; font-weight:900;
+  background:#111111; color:#FFFFFF; padding:10px 26px;
+  border:4px solid #111111; border-radius:999px; box-shadow:0 5px 0 rgba(0,0,0,0.32);
+}
+#ae-index {
+  font-size:25px; font-weight:900;
+  background:#FACC15; color:#111111; padding:10px 24px;
+  border:4px solid #111111; border-radius:999px; box-shadow:0 5px 0 rgba(0,0,0,0.32);
+}
+#scene-layer { position:absolute; inset:0; z-index:10; transform-origin:50% 45%; direction:rtl; }
+
+.card {
+  position:absolute; background:#FFFFFF; border:6px solid #111111;
+  border-radius:36px; box-shadow:0 14px 0 rgba(17,17,17,0.92);
+}
+.wblock {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:12px 28px; border-radius:22px;
+  font-family:'Andika',sans-serif; font-weight:700; line-height:1.1;
+  border:5px solid #111111; box-shadow:0 8px 0 #111111;
+  direction:ltr; unicode-bidi:isolate; white-space:nowrap;
+}
+.wb-blue { background:#2563EB; color:#FFFFFF; }
+.wb-red  { background:#FF2E63; color:#FFFFFF; }
+.wb-org  { background:#FF7A00; color:#FFFFFF; }
+.wb-grn  { background:#16A34A; color:#FFFFFF; }
+.wb-gold { background:#FACC15; color:#111111; }
+.wb-purp { background:#7C3AED; color:#FFFFFF; }
+.wb-teal { background:#00A896; color:#FFFFFF; }
+.wb-ink  { background:#111111; color:#FFFFFF; }
+.wb-soft { background:#F1F5F9; color:#111111; }
+.wb-fa   { font-family:'Vazirmatn',sans-serif; direction:rtl; font-weight:900; }
+
+/* Snap-together owner + 's / ' block unit */
+.snap-unit {
+  display:inline-flex; align-items:stretch; direction:ltr;
+}
+.snap-owner {
+  border-top-right-radius: 6px !important;
+  border-bottom-right-radius: 6px !important;
+  position:relative; z-index:2;
+}
+.snap-suffix {
+  border-top-left-radius: 6px !important;
+  border-bottom-left-radius: 6px !important;
+  margin-left: -5px;
+  padding-left: 16px !important;
+  padding-right: 18px !important;
+  position:relative; z-index:3;
+}
+
+.pill-tag {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 28px; border-radius:999px;
+  border:4px solid #111111; box-shadow:0 6px 0 #111111;
+  font-weight:900; white-space:nowrap;
+}
+
+.png-stage {
+  position:absolute;
+  background:radial-gradient(ellipse closest-side at 50% 50%, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 76%, rgba(255,255,255,0) 100%);
+  display:flex; align-items:center; justify-content:center;
+  pointer-events:none;
+}
+.png-art {
+  width:100%; height:100%; object-fit:contain;
+  filter:drop-shadow(0 12px 18px rgba(17,17,17,0.28));
+}
+
+.sub-bar {
+  position:absolute; left:48px; right:48px; bottom:242px;
+  text-align:center; direction:rtl; z-index:75;
+  font-size:34px; font-weight:900; line-height:1.5;
+}
+.sub-card {
+  display:inline-block; padding:13px 28px; border-radius:24px;
+  background:rgba(14,14,20,0.93); color:#FFFFFF;
+  border:4px solid #111111; box-shadow:0 8px 0 rgba(0,0,0,0.45);
+  max-width:960px;
+}
+.sub-en {
+  font-family:'Andika',sans-serif; direction:ltr; unicode-bidi:isolate;
+  font-weight:700; color:#FACC15; padding:0 7px;
+}
+.sub-hl { color:#FACC15; }
+
+#brand-mark {
+  position:absolute; bottom:160px; left:0; right:0;
+  text-align:center; z-index:76; pointer-events:none;
+}
+#brand-mark span {
+  display:inline-block; font-family:'Andika',sans-serif; font-weight:700;
+  font-size:29px; color:#FFFFFF; background:rgba(17,17,17,0.80);
+  padding:5px 24px; border-radius:999px; border:3px solid rgba(255,255,255,0.28);
+  letter-spacing:0.5px;
+}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-width="1080" data-height="1920" data-duration="176.051">
+  <audio id="audio-track" src="assets/audio/master-mix.mp3" preload="auto"></audio>
+
+  <div id="bg-layer">
+    <div id="bg-grad"></div>
+    <svg id="bg-rays" viewBox="-500 -500 1000 1000"></svg>
+    <div id="bg-ring"></div>
+    <div id="bg-dots"></div>
+    <div id="bg-yellow-bar"></div>
+  </div>
+
+  <div id="top-progress"></div>
+
+  <div id="ae-header">
+    <div id="ae-chapter">پایه نهم • درس دوم</div>
+    <div id="ae-index">قسمت ۱۰ • مالکیت با 's</div>
+  </div>
+
+  <div id="scene-layer"></div>
+
+  <div class="sub-bar"><div class="sub-card" id="sub-text"></div></div>
+  <div id="brand-mark"><span>@Prospect.pro</span></div>
+</div>
+
+<script>
+const DURATION = 176.051;
+const SUBS = [[0.12, 4.8, "تا حالا دقت کردی تو انگلیسی وقتی می‌خوای بگی {{کیفِ علی}}،"], [4.8, 9.0, "جای کلمه‌ها برعکسِ فارسیه؟ تو انگلیسی می‌گیم [[Ali's bag]]!"], [9.0, 15.6, "تو این قسمت از پایه نهم، درس دوم، مالکیت با [['s]] رو کامل یاد می‌گیری."], [15.6, 20.6, "اصلِ ماجرا ساده‌ست: تو فارسی اول {{وسیله}} میاد، بعد {{صاحب}}: کیفِ علی."], [20.6, 28.8, "تو انگلیسی برعکسه: اول {{صاحب}} + [['s]]، بعد {{وسیله}} ← [[Ali's bag]]"], [28.8, 33.6, "تو جمله هم همین‌طوری می‌شینه: [[Ali's bag is heavy.]] (کیفِ علی سنگینه)"], [33.884, 37.5, "بیا سه تا مثال رو {{قدم‌به‌قدم}} بسازیم:"], [37.5, 42.2, "کتابِ سارا: [[Sara]] + [['s]] + [[book]] ← [[Sara's book]]"], [42.2, 47.8, "ماشینِ پدرم: [[my father]] + [['s]] + [[car]] ← [[my father's car]]"], [47.8, 52.2, "مثلاً: [[My father's car is new.]] (ماشینِ پدرم نوعه)"], [52.2, 57.8, "برای {{حیوانات}} هم همین‌طوره: دمِ گربه ← [[the cat's tail]]"], [57.8, 64.8, "نکته: برای اسمِ آدم [[the]] نمی‌آریم، ولی برای اسم معمولی می‌گیم [[the cat]]!"], [65.109, 71.2, "وقتی صاحب {{چند نفر}} باشه چی؟"], [71.2, 77.6, "اگه اسم جمع خودش [[s]] داشته باشه، فقط یه {{آپاستروف}} می‌ذاریم آخرش!"], [77.6, 83.2, "[[the teachers' room]] (اتاق معلم‌ها) • [[my parents' house]]"], [83.2, 88.0, "اما جمعِ {{بی‌قاعده}} مثل [[children]] و [[men]] کامل [['s]] می‌گیره!"], [88.0, 92.4, "مثلاً [[the children's toys]] (اسباب‌بازی‌های بچه‌ها)"], [92.668, 98.2, "از کجا بفهمیم [['s]] {{مالکیته}} یا مخففِ [[is]]؟"], [98.2, 102.0, "لازم نیست فرمول حفظ کنی، فقط به {{معنیش}} نگاه کن!"], [102.0, 110.2, "[[Ali's kind.]] / [[Ali's a student.]] ← معنی «است» می‌ده ← مخفف [[is]]!"], [110.2, 117.6, "ولی [[Ali's bag is blue.]] ← کیف مالِ علی‌ئه ← {{مالکیته}}!"], [117.956, 124.611, "تمرین ۱: {{کتابِ رضا}} به انگلیسی چی می‌شه؟"], [124.611, 126.611, "فکر کن... ⏳"], [126.611, 131.5, "[[Reza's book]] — آفرین! اول رضا، بعد [['s]]، بعد [[book]]."], [131.81, 136.463, "تمرین ۲: {{مدرسهٔ پسرها}}؟ حواست باشه [[boys]] آخرش [[s]] داره!"], [136.463, 138.463, "فکر کن... ⏳"], [138.463, 142.5, "[[the boys' school]] — عالی! فقط یه آپاستروف آخرِ [[boys]]."], [142.876, 148.479, "تمرین ۳: تو [[Sara's my friend.]] این [['s]] مالکیته یا [[is]]؟"], [148.479, 150.479, "فکر کن... ⏳"], [150.479, 158.0, "مخففِ [[is]]! چون معنیش می‌شه سارا دوستِ منه ([[Sara is my friend.]])."], [158.43, 166.5, "مرور سریع: {{صاحب}} + [['s]] + {{وسیله}} • جمع با [[s]] فقط {{آپاستروف}}!"], [166.5, 170.8, "تو کامنت بنویس: {{ماشینِ برادرم}} به انگلیسی چی می‌شه؟"], [170.8, 175.8, "قسمت بعدی: مالکیتِ اشیاء با کلمهٔ [[of]] (آو)!"]];
+const SCENES = [{"id": "hook_formula", "s": 0.0, "e": 33.884, "c1": "#6C3CE9", "c2": "#FF2E63"}, {"id": "examples", "s": 33.884, "e": 65.109, "c1": "#00B8A9", "c2": "#0077C8"}, {"id": "plural", "s": 65.109, "e": 92.668, "c1": "#FF2E63", "c2": "#FF7A00"}, {"id": "meaning_is", "s": 92.668, "e": 117.956, "c1": "#FF7A00", "c2": "#6C3CE9"}, {"id": "drills", "s": 117.956, "e": 158.43, "c1": "#00A8FF", "c2": "#00B8A9"}, {"id": "outro", "s": 158.43, "e": 176.051, "c1": "#00B8A9", "c2": "#6C3CE9"}];
+
+(function buildRays() {
+  const svg = document.getElementById('bg-rays');
+  const n = 18;
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    const a1 = (i * 360 / n) * Math.PI / 180;
+    const a2 = ((i * 360 / n) + (180 / n) * 0.92) * Math.PI / 180;
+    const r = 680;
+    const x1 = (Math.cos(a1) * r).toFixed(1), y1 = (Math.sin(a1) * r).toFixed(1);
+    const x2 = (Math.cos(a2) * r).toFixed(1), y2 = (Math.sin(a2) * r).toFixed(1);
+    html += `<polygon points="0,0 ${x1},${y1} ${x2},${y2}" fill="#FFFFFF"/>`;
+  }
+  svg.innerHTML = html;
+})();
+
+const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
+const prog = (t, st, en) => clamp((t - st) / Math.max(0.001, en - st));
+const easeOutBack = (x) => {
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+};
+const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+const pop = (t, st, d=0.32) => t < st ? 0 : easeOutBack(clamp((t - st) / d));
+const fade = (t, st, d=0.25) => clamp((t - st) / d);
+const lerp = (a, b, x) => a + (b - a) * x;
+
+function fmtSub(s) {
+  return s
+    .replace(/\[\[(.*?)\]\]/g, '<span class="sub-en">$1</span>')
+    .replace(/\{\{(.*?)\}\}/g, '<span class="sub-hl">$1</span>');
+}
+
+function svgCheck(sz=72, sc=1) {
+  return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" style="transform:scale(${sc});flex-shrink:0;">
+    <circle cx="50" cy="50" r="44" fill="#16A34A" stroke="#111" stroke-width="7"/>
+    <path d="M29 52 L44 67 L73 35" fill="none" stroke="#FFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+// Snap-together possessive word blocks: [owner][suffix] + gap + [object]
+function buildSnapPhrase(opts) {
+  const {
+    t, owner, suffix, obj,
+    tOwner, tSnap, tObj,
+    ownerCls='wb-blue', suffixCls='wb-gold', objCls='wb-org',
+    fontSize=56, gap=28, showLabels=false
+  } = opts;
+
+  const sOwner = pop(t, tOwner, 0.30);
+  const pSnap = clamp((t - tSnap) / 0.34);
+  const eSnap = easeOutBack(pSnap);
+  const snapX = t < tSnap ? 72 : lerp(72, 0, clamp(eSnap, 0, 1.15));
+  const opSnap = t < tSnap ? 0 : clamp((t - tSnap) / 0.14);
+  const sObj = pop(t, tObj, 0.30);
+
+  // When snapped (pSnap > 0.6), owner right corners flatten slightly to visually lock
+  const ownerRadius = pSnap > 0.4 ? 'border-top-right-radius:6px;border-bottom-right-radius:6px;' : '';
+  const suffixPad = suffix === "'" ? 'padding:12px 18px 12px 16px;' : 'padding:12px 20px 12px 16px;';
+
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;direction:ltr;gap:${gap}px;">
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <div class="snap-unit">
+        <div class="wblock ${ownerCls}" style="font-size:${fontSize}px;transform:scale(${sOwner});${ownerRadius}">${owner}</div>
+        <div class="wblock ${suffixCls} snap-suffix" style="font-size:${fontSize}px;${suffixPad}opacity:${opSnap};transform:translateX(${snapX.toFixed(1)}px);">${suffix}</div>
+      </div>
+      ${showLabels ? `<div style="margin-top:10px;font-size:24px;font-weight:900;color:#2563EB;opacity:${fade(t,tOwner+0.15)};">صاحب + ${suffix}</div>` : ''}
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <div class="wblock ${objCls}" style="font-size:${fontSize}px;transform:scale(${sObj});">${obj}</div>
+      ${showLabels ? `<div style="margin-top:10px;font-size:24px;font-weight:900;color:#EA580C;opacity:${fade(t,tObj+0.15)};">وسیله / چیز</div>` : ''}
+    </div>
+  </div>`;
+}
+
+// Animated word-by-word sentence strip
+function buildWordSentence(words, t, tStart, step=0.22, fontSize=46) {
+  let html = `<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;direction:ltr;">`;
+  words.forEach((w, i) => {
+    const sc = pop(t, tStart + i * step, 0.28);
+    const cls = w.cls || 'wb-soft';
+    html += `<span class="wblock ${cls}" style="font-size:${fontSize}px;padding:10px 22px;transform:scale(${sc});">${w.txt}</span>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+// Animated curved SVG arrow with stroke-dashoffset draw-in
+function drawCurvedArrowSVG(x1, y1, cx, cy, x2, y2, color, p) {
+  if (p <= 0.01) return '';
+  const len = 520;
+  const off = len * (1 - easeOutCubic(clamp(p)));
+  const headOp = clamp((p - 0.65) / 0.25);
+  // Tangent angle at end (x2, y2) from control point (cx, cy)
+  const ang = Math.atan2(y2 - cy, x2 - cx) * 180 / Math.PI;
+  return `
+    <path d="M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}"
+      fill="none" stroke="#111111" stroke-width="14" stroke-linecap="round"
+      stroke-dasharray="${len}" stroke-dashoffset="${off.toFixed(1)}" />
+    <path d="M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}"
+      fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round"
+      stroke-dasharray="${len}" stroke-dashoffset="${off.toFixed(1)}" />
+    <g transform="translate(${x2},${y2}) rotate(${ang.toFixed(1)})" opacity="${headOp.toFixed(2)}">
+      <polygon points="8,0 -18,-13 -12,0 -18,13" fill="${color}" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+    </g>`;
+}
+
+// ==================== SCENE RENDERER ====================
+function renderScene(id, t, lt) {
+  // ---------------- SCENE 1: HOOK + FORMULA + ALI PNG (0.00 -> 33.884) ----------------
+  if (id === 'hook_formula') {
+    // Beat 1A: Hook (0.00 -> 15.60)
+    if (t < 15.60) {
+      const sTitle = pop(t, 0.15, 0.35);
+      const sFa = pop(t, 2.20, 0.35);
+      const sSwapIcon = pop(t, 4.90, 0.30);
+      const sEnCard = pop(t, 5.20, 0.35);
+      const sBadge = pop(t, 9.20, 0.35);
+
+      return `
+        <div style="position:absolute;top:210px;left:64px;right:64px;text-align:center;transform:scale(${sTitle});">
+          <div class="pill-tag" style="background:#FACC15;color:#111;font-size:34px;margin-bottom:24px;">چرا جاشون برعکسه؟ 🤔</div>
+          <div style="font-size:66px;font-weight:900;color:#FFFFFF;text-shadow:0 8px 0 #111;line-height:1.28;">
+            مالکیت با <span class="en" style="color:#FACC15;font-size:76px;">'s</span>
+          </div>
+        </div>
+
+        <div class="card" style="top:490px;left:64px;right:64px;padding:38px 34px;text-align:center;transform:scale(${sFa});">
+          <div style="font-size:28px;font-weight:900;color:#64748B;margin-bottom:18px;">توی فارسی می‌گیم:</div>
+          <div style="display:flex;justify-content:center;gap:22px;direction:rtl;">
+            <span class="wblock wb-org wb-fa" style="font-size:52px;">کیفِ</span>
+            <span class="wblock wb-blue wb-fa" style="font-size:52px;">علی</span>
+          </div>
+        </div>
+
+        <div style="position:absolute;top:772px;left:50%;transform:translateX(-50%) scale(${sSwapIcon});z-index:20;">
+          <div style="width:88px;height:88px;border-radius:50%;background:#FACC15;border:5px solid #111;box-shadow:0 6px 0 #111;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#111;">⇅</div>
+        </div>
+
+        <div class="card" style="top:845px;left:64px;right:64px;padding:42px 34px 36px;text-align:center;transform:scale(${sEnCard});">
+          <div style="font-size:28px;font-weight:900;color:#64748B;margin-bottom:22px;">ولی توی انگلیسی برعکسه:</div>
+          ${buildSnapPhrase({
+            t, owner:'Ali', suffix:"'s", obj:'bag',
+            tOwner: 5.50, tSnap: 6.10, tObj: 6.65,
+            fontSize: 64, gap: 26, showLabels: true
+          })}
+        </div>
+
+        <div style="position:absolute;top:1245px;left:64px;right:64px;text-align:center;transform:scale(${sBadge});">
+          <div class="pill-tag" style="background:#111111;color:#FFFFFF;font-size:32px;padding:16px 36px;">
+            کتاب پایه نهم • درس دوم • آموزش کامل
+          </div>
+        </div>
+      `;
+    }
+
+    // Beat 1B: Formula + RTL->LTR Swap + Ali & Bag PNG + Arrows + Full Sentence (15.60 -> 33.884)
+    const pCard = pop(t, 15.65, 0.35);
+    const pSwap = easeOutCubic(prog(t, 20.60, 21.80));
+    const faOp = 1 - clamp(prog(t, 20.60, 21.30));
+    const enOp = clamp(prog(t, 21.10, 21.80));
+
+    // Ali + bag PNG pops in around 16.4
+    const sPng = pop(t, 16.20, 0.40);
+    // Arrows draw when English owner & object are named (21.8 -> 26.5)
+    const pArr1 = prog(t, 22.00, 23.00);
+    const pArr2 = prog(t, 24.50, 25.50);
+
+    // Full sentence card pops at 28.80
+    const sSent = pop(t, 28.80, 0.35);
+
+    return `
+      <div class="card" style="top:178px;left:56px;right:56px;height:345px;padding:28px 30px;text-align:center;transform:scale(${pCard});">
+        <div style="font-size:29px;font-weight:900;color:#6C3CE9;margin-bottom:20px;">
+          ${t < 20.60 ? 'توی فارسی: اول وسیله، بعد صاحب' : 'توی انگلیسی: اول صاحب + <span class="en">\'s</span>، بعد وسیله'}
+        </div>
+
+        <div style="position:relative;height:210px;display:flex;align-items:center;justify-content:center;">
+          ${faOp > 0.01 ? `
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:${faOp.toFixed(2)};">
+            <div style="display:flex;gap:34px;direction:rtl;">
+              <div style="display:flex;flex-direction:column;align-items:center;transform:translateX(${(-pSwap*140).toFixed(1)}px);">
+                <span class="wblock wb-org wb-fa" style="font-size:56px;">کیفِ</span>
+                <span style="margin-top:10px;font-size:24px;font-weight:900;color:#EA580C;">۱. وسیله</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;transform:translateX(${(pSwap*140).toFixed(1)}px);">
+                <span class="wblock wb-blue wb-fa" style="font-size:56px;">علی</span>
+                <span style="margin-top:10px;font-size:24px;font-weight:900;color:#2563EB;">۲. صاحب</span>
+              </div>
+            </div>
+          </div>` : ''}
+
+          ${enOp > 0.01 ? `
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:${enOp.toFixed(2)};">
+            ${buildSnapPhrase({
+              t, owner:'Ali', suffix:"'s", obj:'bag',
+              tOwner: 21.50, tSnap: 22.80, tObj: 24.40,
+              fontSize: 64, gap: 44, showLabels: true
+            })}
+            <div class="en" style="margin-top:14px;font-size:36px;font-weight:700;color:#334155;opacity:${fade(t, 26.0)};">
+              Ali's bag
+            </div>
+          </div>` : ''}
+        </div>
+      </div>
+
+      <!-- Ali + Blue Backpack PNG (Flipped so Ali is LEFT, Backpack is RIGHT) -->
+      <div class="png-stage" style="top:585px;left:130px;width:820px;height:560px;transform:scale(${sPng});">
+        <img class="png-art" src="assets/img/ali_bag.png" style="transform:scaleX(-1);" />
+      </div>
+
+      <!-- Animated Curved Arrows connecting PNG to Word Blocks -->
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;pointer-events:none;z-index:25;">
+        ${drawCurvedArrowSVG(340, 665, 255, 560, 385, 470, '#2563EB', pArr1)}
+        ${drawCurvedArrowSVG(725, 725, 815, 580, 705, 470, '#FF7A00', pArr2)}
+      </svg>
+
+      <!-- Full Sentence Card at bottom of safe zone (28.80 -> 33.884) -->
+      ${t >= 28.60 ? `
+      <div class="card" style="top:1165px;left:56px;right:56px;padding:26px 28px;text-align:center;transform:scale(${sSent});">
+        <div style="font-size:25px;font-weight:900;color:#16A34A;margin-bottom:16px;">کاربرد در جمله واقعی:</div>
+        ${buildWordSentence([
+          {txt:"Ali's", cls:'wb-blue'},
+          {txt:'bag', cls:'wb-org'},
+          {txt:'is', cls:'wb-soft'},
+          {txt:'heavy.', cls:'wb-grn'}
+        ], t, 29.10, 0.35, 44)}
+        <div style="margin-top:14px;font-size:31px;font-weight:900;color:#334155;opacity:${fade(t, 31.2)};">
+          کیفِ علی سنگینه.
+        </div>
+      </div>` : ''}
+    `;
+  }
+
+  // ---------------- SCENE 2: 3 STEP-BY-STEP EXAMPLES + CAT PNG (33.884 -> 65.109) ----------------
+  if (id === 'examples') {
+    // Sub-beat 2A: Sara's book (33.884 -> 42.10)
+    if (t < 42.10) {
+      const sHead = pop(t, 33.95, 0.30);
+      const sCard = pop(t, 36.20, 0.35);
+      return `
+        <div style="position:absolute;top:210px;left:64px;right:64px;text-align:center;transform:scale(${sHead});">
+          <div class="pill-tag" style="background:#FACC15;color:#111;font-size:32px;margin-bottom:18px;">مثال ۱ از ۳</div>
+          <div style="font-size:58px;font-weight:900;color:#FFFFFF;text-shadow:0 7px 0 #111;">قدم‌به‌قدم بسازیم!</div>
+        </div>
+
+        <div class="card" style="top:450px;left:60px;right:60px;padding:48px 34px;text-align:center;transform:scale(${sCard});">
+          <div style="font-size:36px;font-weight:900;color:#0F172A;margin-bottom:36px;">
+            کتابِ سارا = ؟
+          </div>
+          ${buildSnapPhrase({
+            t, owner:'Sara', suffix:"'s", obj:'book',
+            tOwner: 37.30, tSnap: 38.40, tObj: 39.40,
+            ownerCls:'wb-purp', suffixCls:'wb-gold', objCls:'wb-red',
+            fontSize: 64, gap: 28, showLabels: true
+          })}
+          <div class="en" style="margin-top:38px;font-size:50px;font-weight:700;color:#111;opacity:${fade(t, 40.3)};">
+            Sara's book
+          </div>
+        </div>
+      `;
+    }
+
+    // Sub-beat 2B: My father's car + full sentence (42.10 -> 52.10)
+    if (t < 52.10) {
+      const sHead = pop(t, 42.15, 0.28);
+      const sCard = pop(t, 42.30, 0.32);
+      const sSent = pop(t, 47.60, 0.35);
+      return `
+        <div style="position:absolute;top:195px;left:64px;right:64px;text-align:center;transform:scale(${sHead});">
+          <div class="pill-tag" style="background:#FACC15;color:#111;font-size:32px;">مثال ۲ از ۳ • ماشینِ پدرم</div>
+        </div>
+
+        <div class="card" style="top:310px;left:56px;right:56px;padding:42px 26px;text-align:center;transform:scale(${sCard});">
+          <div style="font-size:32px;font-weight:900;color:#64748B;margin-bottom:30px;">ماشینِ پدرم</div>
+          ${buildSnapPhrase({
+            t, owner:'my father', suffix:"'s", obj:'car',
+            tOwner: 43.10, tSnap: 44.30, tObj: 45.30,
+            ownerCls:'wb-blue', suffixCls:'wb-gold', objCls:'wb-org',
+            fontSize: 52, gap: 22, showLabels: true
+          })}
+          <div class="en" style="margin-top:30px;font-size:44px;font-weight:700;color:#111;opacity:${fade(t, 46.2)};">
+            my father's car
+          </div>
+        </div>
+
+        ${t >= 47.50 ? `
+        <div class="card" style="top:770px;left:56px;right:56px;padding:34px 26px;text-align:center;transform:scale(${sSent});">
+          <div style="font-size:27px;font-weight:900;color:#16A34A;margin-bottom:22px;">توی جمله:</div>
+          ${buildWordSentence([
+            {txt:"My father's", cls:'wb-blue'},
+            {txt:'car', cls:'wb-org'},
+            {txt:'is', cls:'wb-soft'},
+            {txt:'new.', cls:'wb-grn'}
+          ], t, 48.00, 0.38, 42)}
+          <div style="margin-top:20px;font-size:33px;font-weight:900;color:#334155;opacity:${fade(t, 50.0)};">
+            ماشینِ پدرم نوعه.
+          </div>
+        </div>` : ''}
+      `;
+    }
+
+    // Sub-beat 2C: Cat + Tail PNG + Animated Arrows + `the` Tip (52.10 -> 65.109)
+    const sCard = pop(t, 52.15, 0.35);
+    const sPng = pop(t, 52.50, 0.40);
+    const pArr1 = prog(t, 54.00, 55.00);
+    const pArr2 = prog(t, 55.20, 56.20);
+    const sTip = pop(t, 57.80, 0.35);
+
+    return `
+      <div class="card" style="top:178px;left:56px;right:56px;padding:28px 26px 26px;text-align:center;transform:scale(${sCard});">
+        <div style="font-size:29px;font-weight:900;color:#0077C8;margin-bottom:20px;">
+          مثال ۳ • برای حیوانات هم دقیقاً همین‌طوره!
+        </div>
+        ${buildSnapPhrase({
+          t, owner:'the cat', suffix:"'s", obj:'tail',
+          tOwner: 53.20, tSnap: 54.10, tObj: 55.00,
+          ownerCls:'wb-teal', suffixCls:'wb-gold', objCls:'wb-org',
+          fontSize: 56, gap: 38, showLabels: true
+        })}
+        <div class="en" style="margin-top:16px;font-size:38px;font-weight:700;color:#334155;opacity:${fade(t, 55.8)};">
+          the cat's tail <span class="fa" style="font-size:28px;color:#64748B;">(دمِ گربه)</span>
+        </div>
+      </div>
+
+      <!-- Cat + Raised Tail PNG (Flipped so Cat is LEFT, Tail is RIGHT) -->
+      <div class="png-stage" style="top:580px;left:140px;width:800px;height:540px;transform:scale(${sPng});">
+        <img class="png-art" src="assets/img/cat_tail.png" style="transform:scaleX(-1);" />
+      </div>
+
+      <!-- Animated Curved Arrows -->
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;pointer-events:none;z-index:25;">
+        ${drawCurvedArrowSVG(345, 720, 230, 610, 355, 530, '#00A896', pArr1)}
+        ${drawCurvedArrowSVG(765, 650, 845, 575, 735, 530, '#FF7A00', pArr2)}
+      </svg>
+
+      <!-- the callout card (57.80 -> 65.109) -->
+      ${t >= 57.60 ? `
+      <div class="card" style="top:1150px;left:56px;right:56px;padding:24px 28px;text-align:center;background:#FEF9C3;transform:scale(${sTip});">
+        <div style="font-size:28px;font-weight:900;color:#111;margin-bottom:14px;">نکتهٔ مهم <span class="en" style="color:#DC2626;">the</span>:</div>
+        <div style="display:flex;justify-content:center;gap:24px;direction:rtl;align-items:center;">
+          <div style="background:#FFF;border:4px solid #111;border-radius:18px;padding:10px 20px;font-size:28px;font-weight:900;">
+            اسمِ آدم ← بدون <span class="en" style="color:#DC2626;">the</span><br/>
+            <span class="en" style="color:#2563EB;font-size:30px;">Ali / Sara</span>
+          </div>
+          <div style="background:#FFF;border:4px solid #111;border-radius:18px;padding:10px 20px;font-size:28px;font-weight:900;">
+            اسمِ معمولی ← با <span class="en" style="color:#16A34A;">the</span><br/>
+            <span class="en" style="color:#00A896;font-size:30px;">the cat</span>
+          </div>
+        </div>
+      </div>` : ''}
+    `;
+  }
+
+  // ---------------- SCENE 3: REGULAR vs IRREGULAR PLURALS + KIDS PNG (65.109 -> 92.668) ----------------
+  if (id === 'plural') {
+    // Sub-beat 3A: Regular plurals ending in -s (65.109 -> 83.20)
+    if (t < 83.20) {
+      const sHead = pop(t, 65.20, 0.32);
+      const sRule = pop(t, 70.50, 0.35);
+      const sEx1 = pop(t, 77.20, 0.35);
+      const sEx2 = pop(t, 80.00, 0.35);
+
+      return `
+        <div style="position:absolute;top:185px;left:60px;right:60px;text-align:center;transform:scale(${sHead});">
+          <div class="pill-tag" style="background:#FACC15;color:#111;font-size:31px;margin-bottom:14px;">وقتی صاحب چند نفر باشه!</div>
+          <div style="font-size:52px;font-weight:900;color:#FFFFFF;text-shadow:0 7px 0 #111;">جمعِ باقاعده (آخرش <span class="en" style="color:#FACC15;">s</span> داره)</div>
+        </div>
+
+        <div class="card" style="top:385px;left:56px;right:56px;padding:30px 28px;text-align:center;background:#FEF9C3;transform:scale(${sRule});">
+          <div style="font-size:34px;font-weight:900;color:#111;line-height:1.5;">
+            دیگه <span class="en" style="color:#DC2626;text-decoration:line-through;">'s</span> اضافه نمی‌کنیم!
+            <br/>فقط یه <span style="background:#FF2E63;color:#FFF;padding:2px 16px;border-radius:12px;border:3px solid #111;">آپاستروف ( ' )</span> می‌چسبونیم آخرش!
+          </div>
+        </div>
+
+        ${t >= 77.00 ? `
+        <div class="card" style="top:610px;left:56px;right:56px;padding:32px 24px;text-align:center;transform:scale(${sEx1});">
+          <div style="font-size:28px;font-weight:900;color:#64748B;margin-bottom:20px;">اتاقِ معلم‌ها:</div>
+          ${buildSnapPhrase({
+            t, owner:'the teachers', suffix:"'", obj:'room',
+            tOwner: 77.40, tSnap: 78.10, tObj: 78.75,
+            ownerCls:'wb-blue', suffixCls:'wb-red', objCls:'wb-org',
+            fontSize: 48, gap: 22, showLabels: false
+          })}
+          <div class="en" style="margin-top:16px;font-size:38px;font-weight:700;color:#111;opacity:${fade(t, 79.1)};">
+            the teachers' room
+          </div>
+        </div>` : ''}
+
+        ${t >= 79.80 ? `
+        <div class="card" style="top:965px;left:56px;right:56px;padding:32px 24px;text-align:center;transform:scale(${sEx2});">
+          <div style="font-size:28px;font-weight:900;color:#64748B;margin-bottom:20px;">خونهٔ پدر و مادرم:</div>
+          ${buildSnapPhrase({
+            t, owner:'my parents', suffix:"'", obj:'house',
+            tOwner: 80.10, tSnap: 80.80, tObj: 81.40,
+            ownerCls:'wb-purp', suffixCls:'wb-red', objCls:'wb-teal',
+            fontSize: 48, gap: 22, showLabels: false
+          })}
+          <div class="en" style="margin-top:16px;font-size:38px;font-weight:700;color:#111;opacity:${fade(t, 81.8)};">
+            my parents' house
+          </div>
+        </div>` : ''}
+      `;
+    }
+
+    // Sub-beat 3B: Irregular plural + Children & Toys PNG + Arrows (83.20 -> 92.668)
+    const sCard = pop(t, 83.25, 0.35);
+    const sPng = pop(t, 84.00, 0.40);
+    const pArr1 = prog(t, 87.20, 88.20);
+    const pArr2 = prog(t, 88.30, 89.30);
+
+    return `
+      <div class="card" style="top:178px;left:56px;right:56px;padding:28px 24px 26px;text-align:center;transform:scale(${sCard});">
+        <div style="font-size:29px;font-weight:900;color:#DC2626;margin-bottom:14px;">
+          اما جمعِ بی‌قاعده (بدون <span class="en">s</span>) ← کامل <span class="en">'s</span> می‌گیره!
+        </div>
+        <div style="margin-bottom:18px;font-size:26px;font-weight:900;color:#475569;">
+          مثل <span class="en" style="color:#111;">children / men / women</span>
+        </div>
+        ${buildSnapPhrase({
+          t, owner:'the children', suffix:"'s", obj:'toys',
+          tOwner: 86.20, tSnap: 87.10, tObj: 88.00,
+          ownerCls:'wb-purp', suffixCls:'wb-gold', objCls:'wb-org',
+          fontSize: 48, gap: 30, showLabels: true
+        })}
+        <div class="en" style="margin-top:14px;font-size:36px;font-weight:700;color:#111;opacity:${fade(t, 88.9)};">
+          the children's toys <span class="fa" style="font-size:26px;color:#64748B;">(اسباب‌بازی‌های بچه‌ها)</span>
+        </div>
+      </div>
+
+      <!-- Children + Toys PNG (Natural orientation: Children LEFT, Toys RIGHT) -->
+      <div class="png-stage" style="top:645px;left:110px;width:860px;height:620px;transform:scale(${sPng});">
+        <img class="png-art" src="assets/img/children_toys.png" />
+      </div>
+
+      <!-- Animated Curved Arrows -->
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;pointer-events:none;z-index:25;">
+        ${drawCurvedArrowSVG(335, 765, 230, 660, 355, 588, '#7C3AED', pArr1)}
+        ${drawCurvedArrowSVG(745, 815, 845, 680, 740, 588, '#FF7A00', pArr2)}
+      </svg>
+    `;
+  }
+
+  // ---------------- SCENE 4: MEANING-BASED 's vs is (92.668 -> 117.956) ----------------
+  if (id === 'meaning_is') {
+    const sHead = pop(t, 92.75, 0.35);
+    const sCard1 = pop(t, 101.60, 0.35);
+    const sCard2 = pop(t, 110.00, 0.35);
+
+    return `
+      <div style="position:absolute;top:180px;left:60px;right:60px;text-align:center;transform:scale(${sHead});">
+        <div class="pill-tag" style="background:#FACC15;color:#111;font-size:30px;margin-bottom:14px;">فقط به معنیش نگاه کن!</div>
+        <div style="font-size:50px;font-weight:900;color:#FFFFFF;text-shadow:0 7px 0 #111;">
+          <span class="en" style="color:#FACC15;">'s</span> مالکیته یا مخفف <span class="en" style="color:#FACC15;">is</span>؟
+        </div>
+      </div>
+
+      <!-- Card 1: 's = is (meaning "است") -->
+      ${t >= 101.40 ? `
+      <div class="card" style="top:375px;left:56px;right:56px;padding:30px 26px;text-align:center;transform:scale(${sCard1});">
+        <div style="display:inline-block;background:#DC2626;color:#FFF;font-size:28px;font-weight:900;padding:8px 26px;border-radius:999px;border:4px solid #111;margin-bottom:22px;">
+          ۱. مخففِ <span class="en">is</span> (معنی «است» می‌ده)
+        </div>
+
+        <div style="margin-bottom:22px;">
+          ${buildWordSentence([
+            {txt:"Ali's", cls:'wb-red'},
+            {txt:'kind.', cls:'wb-soft'}
+          ], t, 102.20, 0.35, 44)}
+          <div style="margin-top:10px;font-size:30px;font-weight:900;color:#334155;opacity:${fade(t, 103.5)};">
+            علی مهربون<span style="color:#DC2626;">ه</span> ← <span class="en" style="color:#DC2626;">Ali is kind.</span>
+          </div>
+        </div>
+
+        <div style="border-top:3px dashed #CBD5E1;padding-top:20px;opacity:${fade(t, 105.0)};">
+          ${buildWordSentence([
+            {txt:"Ali's", cls:'wb-red'},
+            {txt:'a', cls:'wb-soft'},
+            {txt:'student.', cls:'wb-soft'}
+          ], t, 105.20, 0.30, 42)}
+          <div style="margin-top:10px;font-size:30px;font-weight:900;color:#334155;opacity:${fade(t, 106.8)};">
+            علی یه دانش‌آموز<span style="color:#DC2626;">ه</span> ← <span class="en" style="color:#DC2626;">Ali is a student.</span>
+          </div>
+        </div>
+      </div>` : `
+      <div class="card" style="top:470px;left:80px;right:80px;padding:48px 34px;text-align:center;transform:scale(${pop(t,94.0,0.35)});">
+        <div style="font-size:40px;font-weight:900;color:#111;line-height:1.6;">
+          لازم نیست فرمول حفظ کنی!
+          <br/><span style="color:#7C3AED;">معنیِ جمله خودش بهت می‌گه</span> 👇
+        </div>
+      </div>`}
+
+      <!-- Card 2: 's = Possessive -->
+      ${t >= 109.80 ? `
+      <div class="card" style="top:975px;left:56px;right:56px;padding:30px 26px;text-align:center;background:#F0FDF4;transform:scale(${sCard2});">
+        <div style="display:inline-block;background:#16A34A;color:#FFF;font-size:28px;font-weight:900;padding:8px 26px;border-radius:999px;border:4px solid #111;margin-bottom:22px;">
+          ۲. مالکیت (مالِ کسی بودن)
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;direction:ltr;">
+          ${buildSnapPhrase({
+            t, owner:'Ali', suffix:"'s", obj:'bag',
+            tOwner: 110.50, tSnap: 111.10, tObj: 111.70,
+            ownerCls:'wb-blue', suffixCls:'wb-gold', objCls:'wb-org',
+            fontSize: 44, gap: 16, showLabels: false
+          })}
+          <span class="wblock wb-soft" style="font-size:44px;padding:12px 22px;transform:scale(${pop(t,112.2,0.28)});">is</span>
+          <span class="wblock wb-grn" style="font-size:44px;padding:12px 22px;transform:scale(${pop(t,112.6,0.28)});">blue.</span>
+        </div>
+        <div style="margin-top:18px;font-size:31px;font-weight:900;color:#14532D;opacity:${fade(t, 113.5)};">
+          کیفِ علی آبیه ← کیف <span style="text-decoration:underline;">مالِ علی‌ئه</span>!
+        </div>
+      </div>` : ''}
+    `;
+  }
+
+  // ---------------- SCENE 5: 3 INTERACTIVE DRILLS (117.956 -> 158.430) ----------------
+  if (id === 'drills') {
+    let dNum = 1, qTitle = '', qHint = '', tQEnd = 124.611, tAns = 126.611, ansHtml = '';
+
+    if (t < 131.810) {
+      dNum = 1;
+      qTitle = 'کتابِ رضا به انگلیسی چی می‌شه؟';
+      qHint = 'صاحب + \'s + وسیله';
+      tQEnd = 124.611; tAns = 126.611;
+      ansHtml = `
+        ${buildSnapPhrase({
+          t, owner:'Reza', suffix:"'s", obj:'book',
+          tOwner: tAns + 0.05, tSnap: tAns + 0.45, tObj: tAns + 0.85,
+          ownerCls:'wb-blue', suffixCls:'wb-gold', objCls:'wb-org',
+          fontSize: 56, gap: 26, showLabels: false
+        })}
+        <div class="en" style="margin-top:20px;font-size:44px;font-weight:700;color:#14532D;opacity:${fade(t, tAns+1.1)};">
+          Reza's book
+        </div>`;
+    } else if (t < 142.876) {
+      dNum = 2;
+      qTitle = 'مدرسهٔ پسرها به انگلیسی چی می‌شه؟';
+      qHint = 'حواست باشه boys خودش آخرش s داره!';
+      tQEnd = 136.463; tAns = 138.463;
+      ansHtml = `
+        ${buildSnapPhrase({
+          t, owner:'the boys', suffix:"'", obj:'school',
+          tOwner: tAns + 0.05, tSnap: tAns + 0.45, tObj: tAns + 0.85,
+          ownerCls:'wb-purp', suffixCls:'wb-red', objCls:'wb-teal',
+          fontSize: 50, gap: 24, showLabels: false
+        })}
+        <div class="en" style="margin-top:20px;font-size:42px;font-weight:700;color:#14532D;opacity:${fade(t, tAns+1.1)};">
+          the boys' school
+        </div>`;
+    } else {
+      dNum = 3;
+      qTitle = 'تو جملهٔ <span class="en" style="color:#2563EB;">Sara\'s my friend.</span><br/>این <span class="en">\'s</span> مالکیته یا مخفف <span class="en">is</span>؟';
+      qHint = 'به معنی جمله فکر کن...';
+      tQEnd = 148.479; tAns = 150.479;
+      ansHtml = `
+        <div style="font-size:42px;font-weight:900;color:#DC2626;margin-bottom:18px;transform:scale(${pop(t,tAns+0.05,0.30)});">
+          مخففِ <span class="en">is</span> !
+        </div>
+        ${buildWordSentence([
+          {txt:'Sara', cls:'wb-purp'},
+          {txt:'is', cls:'wb-red'},
+          {txt:'my', cls:'wb-soft'},
+          {txt:'friend.', cls:'wb-soft'}
+        ], t, tAns + 0.45, 0.25, 42)}
+        <div style="margin-top:16px;font-size:30px;font-weight:900;color:#14532D;opacity:${fade(t, tAns+1.5)};">
+          سارا دوستِ من<span style="color:#DC2626;">ه</span> (معنی «است»)
+        </div>`;
+    }
+
+    const inPause = (t >= tQEnd && t < tAns);
+    const showAns = (t >= tAns);
+    const pBar = inPause ? (1 - prog(t, tQEnd, tAns)) : (t < tQEnd ? 1 : 0);
+    const secLeft = inPause ? Math.max(0.1, (tAns - t)).toFixed(1) : '2.0';
+
+    return `
+      <div style="position:absolute;top:188px;left:60px;right:60px;text-align:center;">
+        <div class="pill-tag" style="background:#FACC15;color:#111;font-size:34px;">نوبت توئه! • تمرین ${dNum} از 3</div>
+      </div>
+
+      <div class="card" style="top:310px;left:56px;right:56px;padding:42px 32px;text-align:center;">
+        <div style="font-size:42px;font-weight:900;color:#0F172A;line-height:1.55;margin-bottom:20px;">
+          ${qTitle}
+        </div>
+        <div style="font-size:28px;font-weight:700;color:#64748B;">${qHint}</div>
+
+        <!-- Exact 2.00s thinking countdown bar -->
+        <div style="margin-top:34px;">
+          <div style="height:26px;background:#E2E8F0;border-radius:999px;border:4px solid #111;overflow:hidden;">
+            <div style="height:100%;width:${(pBar*100).toFixed(1)}%;background:${inPause ? '#FF2E63' : '#00A8FF'};border-radius:999px;"></div>
+          </div>
+          <div style="margin-top:10px;font-size:26px;font-weight:900;color:${inPause ? '#DC2626' : '#64748B'};">
+            ${inPause ? `وقت فکر کردن: ${secLeft} ثانیه` : (showAns ? 'جواب درست:' : 'گوش کن و آماده شو...')}
+          </div>
+        </div>
+      </div>
+
+      ${showAns ? `
+      <div class="card" style="top:840px;left:56px;right:56px;padding:38px 28px;text-align:center;background:#F0FDF4;transform:scale(${pop(t,tAns,0.34)});">
+        <div style="display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:22px;">
+          ${svgCheck(62, pop(t, tAns + 0.1, 0.30))}
+          <span style="font-size:34px;font-weight:900;color:#16A34A;">آفرین! جواب درست</span>
+        </div>
+        ${ansHtml}
+      </div>` : ''}
+    `;
+  }
+
+  // ---------------- SCENE 6: OUTRO + FIXED LTR FORMULA + COMMENT CTA (158.430 -> 176.051) ----------------
+  const sHead = pop(t, 158.50, 0.35);
+  const sForm = pop(t, 159.10, 0.35);
+  const sCta  = pop(t, 166.50, 0.35);
+  const sNext = pop(t, 170.70, 0.35);
+
+  return `
+    <div style="position:absolute;top:175px;left:60px;right:60px;text-align:center;transform:scale(${sHead});">
+      <div class="pill-tag" style="background:#FACC15;color:#111;font-size:34px;">مرور سریع و جمع‌بندی</div>
+    </div>
+
+    <!-- FIXED LTR FORMULA CARD -->
+    <div class="card" style="top:290px;left:52px;right:52px;padding:34px 26px;text-align:center;transform:scale(${sForm});">
+      <div style="font-size:27px;font-weight:900;color:#6C3CE9;margin-bottom:22px;">
+        فرمول انگلیسی (چپ به راست →):
+      </div>
+
+      <!-- Row 1: Singular / Irregular Plural (EXPLICIT direction:ltr) -->
+      <div style="display:flex;align-items:center;justify-content:center;direction:ltr;gap:18px;margin-bottom:26px;">
+        <div class="snap-unit">
+          <div class="wblock wb-blue wb-fa" style="font-size:40px;padding:12px 24px;border-top-right-radius:6px;border-bottom-right-radius:6px;transform:scale(${pop(t,159.8,0.30)});">صاحب</div>
+          <div class="wblock wb-gold snap-suffix" style="font-size:44px;padding:10px 18px;transform:translateX(${lerp(48,0,easeOutBack(clamp((t-160.8)/0.34))).toFixed(1)}px);opacity:${fade(t,160.8,0.12)};">'s</div>
+        </div>
+        <span style="font-size:44px;font-weight:900;color:#111;opacity:${fade(t,161.4)};">→</span>
+        <div class="wblock wb-org wb-fa" style="font-size:40px;padding:12px 24px;transform:scale(${pop(t,161.6,0.30)});">وسیله</div>
+      </div>
+
+      <!-- Row 2: Regular Plural ending in -s (EXPLICIT direction:ltr) -->
+      <div style="border-top:3px dashed #CBD5E1;padding-top:24px;opacity:${fade(t,163.2)};">
+        <div style="font-size:25px;font-weight:900;color:#64748B;margin-bottom:16px;">جمعِ دارای s (فقط آپاستروف):</div>
+        <div style="display:flex;align-items:center;justify-content:center;direction:ltr;gap:18px;">
+          <div class="snap-unit">
+            <div class="wblock wb-purp wb-fa" style="font-size:36px;padding:10px 22px;border-top-right-radius:6px;border-bottom-right-radius:6px;transform:scale(${pop(t,163.4,0.30)});">جمع + s</div>
+            <div class="wblock wb-red snap-suffix" style="font-size:44px;padding:8px 18px;transform:translateX(${lerp(44,0,easeOutBack(clamp((t-164.1)/0.34))).toFixed(1)}px);opacity:${fade(t,164.1,0.12)};">'</div>
+          </div>
+          <span style="font-size:42px;font-weight:900;color:#111;opacity:${fade(t,164.5)};">→</span>
+          <div class="wblock wb-teal wb-fa" style="font-size:36px;padding:10px 22px;transform:scale(${pop(t,164.7,0.30)});">وسیله</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comment Challenge CTA -->
+    ${t >= 166.30 ? `
+    <div class="card" style="top:845px;left:56px;right:56px;padding:34px 28px;text-align:center;background:#FEF9C3;transform:scale(${sCta});">
+      <div style="font-size:31px;font-weight:900;color:#111;margin-bottom:14px;">نوبت کامنت توئه! 👇</div>
+      <div style="font-size:46px;font-weight:900;color:#DC2626;">ماشینِ برادرم = ؟</div>
+    </div>` : ''}
+
+    <!-- Part 11 Teaser -->
+    ${t >= 170.50 ? `
+    <div style="position:absolute;top:1145px;left:56px;right:56px;text-align:center;transform:scale(${sNext});">
+      <div class="pill-tag" style="background:#111111;color:#FFFFFF;font-size:32px;padding:18px 34px;">
+        قسمت بعدی: مالکیتِ اشیاء با <span class="en" style="color:#FACC15;margin:0 10px;">of</span> (آو)
+      </div>
+    </div>` : ''}
+  `;
+}
+
+function renderFrame(t) {
+  t = clamp(t, 0, DURATION);
+  document.getElementById('top-progress').style.width = `${(t / DURATION * 100).toFixed(2)}%`;
+  document.getElementById('bg-rays').style.transform = `translate(-50%,-50%) rotate(${(t * 2.2).toFixed(2)}deg)`;
+
+  let sc = SCENES[SCENES.length - 1];
+  for (let i = 0; i < SCENES.length; i++) {
+    if (t >= SCENES[i].s && t < SCENES[i].e) { sc = SCENES[i]; break; }
+  }
+  document.getElementById('bg-grad').style.background = `linear-gradient(155deg, ${sc.c1} 0%, ${sc.c2} 100%)`;
+
+  const camScale = 1 + 0.010 * Math.sin(t * 0.65);
+  document.getElementById('scene-layer').style.transform = `scale(${camScale.toFixed(4)})`;
+
+  const subEl = document.getElementById('sub-text');
+  let subTxt = '';
+  for (let i = 0; i < SUBS.length; i++) {
+    if (t >= SUBS[i][0] && t < SUBS[i][1]) { subTxt = SUBS[i][2]; break; }
+  }
+  subEl.innerHTML = subTxt ? fmtSub(subTxt) : '';
+  subEl.style.opacity = subTxt ? '1' : '0';
+
+  document.getElementById('scene-layer').innerHTML = renderScene(sc.id, t, t - sc.s);
+}
+
+const tl = gsap.timeline({ paused: true });
+const proxy = { time: 0 };
+tl.to(proxy, {
+  time: DURATION,
+  duration: DURATION,
+  ease: 'none',
+  onUpdate: () => renderFrame(proxy.time)
+});
+window.__timelines = { main: tl };
+renderFrame(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>@Prospect.pro — Cover Wh-Questions</title>
+<style>
+@font-face { font-family:'Lalezar'; src:url('assets/fonts/Lalezar-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight:900; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Bold.ttf') format('truetype'); font-weight:700; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  width:1080px; height:1920px; overflow:hidden;
+  font-family:'Vazirmatn',sans-serif;
+  background:#064E3B;
+  -webkit-font-smoothing:antialiased;
+}
+#stage {
+  position:relative; width:1080px; height:1920px; overflow:hidden;
+  background:radial-gradient(circle at 50% 44%, #10B981 0%, #059669 44%, #065F46 78%, #022C22 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+/* Subtle Comic Ben-Day + Action Burst on Brand Emerald */
+.burst {
+  position:absolute; left:50%; top:48%; width:2300px; height:2300px; transform:translate(-50%,-50%);
+  opacity:0.14; pointer-events:none;
+  background:repeating-conic-gradient(from 0deg, #FFFFFF 0deg 8deg, transparent 8deg 20deg);
+}
+.benday {
+  position:absolute; inset:0; pointer-events:none; opacity:0.20;
+  background-image:radial-gradient(circle, rgba(2,44,34,0.55) 4px, transparent 4.6px);
+  background-size:30px 30px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 48%, transparent 32%, #000 88%);
+  mask-image:radial-gradient(ellipse at 50% 48%, transparent 32%, #000 88%);
+}
+.panel-frame {
+  position:absolute; inset:32px; border:5px solid rgba(255,255,255,0.22);
+  border-radius:42px; pointer-events:none;
+}
+/* 1080x1080 Square Profile-Grid Safe Zone Centered */
+.safe-square {
+  position:relative; z-index:10;
+  width:980px; height:1040px;
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  padding:24px 16px;
+}
+.top-pill {
+  display:inline-flex; align-items:center; gap:14px;
+  background:#FACC15; color:#111111;
+  border:5px solid #111111; border-radius:999px;
+  padding:12px 38px; font-size:34px; font-weight:900;
+  box-shadow:6px 8px 0 #111111;
+}
+.hero-title {
+  font-family:'Lalezar',sans-serif; font-size:112px; line-height:1.06;
+  color:#FFFFFF; text-align:center;
+  text-shadow:6px 9px 0 #111111, 0 18px 34px rgba(0,0,0,0.45);
+}
+.hero-title .gold { color:#FDE047; }
+.hero-en {
+  font-family:'Andika',sans-serif; font-weight:700; direction:ltr; unicode-bidi:isolate;
+  display:inline-block; color:#FDE047;
+}
+.cover-card {
+  width:100%; background:#FFFFFF; border:6px solid #111111; border-radius:36px;
+  box-shadow:10px 14px 0 #111111;
+  padding:28px 30px; display:flex; align-items:center; justify-content:space-between; gap:24px;
+}
+.card-right {
+  flex:1; display:flex; flex-direction:column; gap:16px; align-items:flex-end;
+}
+.badge-row {
+  display:flex; flex-wrap:nowrap; gap:10px; justify-content:flex-end; direction:ltr;
+}
+.wh-chip {
+  font-family:'Andika',sans-serif; font-weight:700; font-size:30px;
+  padding:6px 15px; border-radius:18px; border:4px solid #111111;
+  box-shadow:0 5px 0 #111111; color:#FFFFFF;
+}
+.trap-strip {
+  width:100%; background:#FEE2E2; border:4.5px solid #111111; border-radius:20px;
+  padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.trap-en {
+  font-family:'Andika',sans-serif; font-weight:700; font-size:34px; color:#991B1B;
+  direction:ltr; unicode-bidi:isolate; text-decoration:line-through; text-decoration-thickness:5px;
+  text-decoration-color:#DC2626;
+}
+.trap-fa { font-size:30px; font-weight:900; color:#991B1B; }
+.cover-sticker {
+  width:310px; height:310px; object-fit:contain; flex-shrink:0;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,0.32));
+}
+.brand-foot {
+  display:inline-flex; align-items:center; gap:14px;
+  background:#0F172A; color:#FFFFFF;
+  border:5px solid #111111; border-radius:999px;
+  padding:12px 38px; font-size:32px; font-weight:800;
+  box-shadow:6px 8px 0 #111111;
+}
+.brand-foot .handle { font-family:'Andika',sans-serif; font-weight:700; color:#FACC15; direction:ltr; unicode-bidi:isolate; }
+.doodle { position:absolute; pointer-events:none; z-index:6; filter:drop-shadow(5px 6px 0 #111111); }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="p17-cover" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+  <div class="burst"></div>
+  <div class="benday"></div>
+  <div class="panel-frame"></div>
+
+  <svg class="doodle" style="top:360px; left:48px; transform:rotate(-14deg);" width="76" height="90" viewBox="0 0 60 76"><path d="M36 4 L8 42 H28 L20 72 L52 32 H32 Z" fill="#FACC15" stroke="#111111" stroke-width="5" stroke-linejoin="round"/></svg>
+  <svg class="doodle" style="top:380px; right:52px; transform:rotate(14deg);" width="72" height="72" viewBox="0 0 64 64"><path d="M32 4 L39 22 L58 24 L43 37 L48 56 L32 46 L16 56 L21 37 L6 24 L25 22 Z" fill="#38BDF8" stroke="#111111" stroke-width="4.5" stroke-linejoin="round"/></svg>
+
+  <div class="safe-square">
+    <div class="top-pill">گرامر پایه نهم • درس دوم</div>
+
+    <div class="hero-title">
+      سوالات <span class="hero-en">Wh</span><br>
+      در <span class="gold">حال استمراری</span>
+    </div>
+
+    <div class="cover-card">
+      <div class="card-right">
+        <div class="badge-row">
+          <span class="wh-chip" style="background:#7C3AED;">What</span>
+          <span class="wh-chip" style="background:#0284C7;">Where</span>
+          <span class="wh-chip" style="background:#EA580C;">How</span>
+          <span class="wh-chip" style="background:#E11D48;">Who</span>
+        </div>
+        <div style="font-size:34px; font-weight:900; color:#0F172A; text-align:right;">
+          فرمول کامل + تله امتحانی <span style="font-family:'Andika',sans-serif; color:#E11D48; direction:ltr; unicode-bidi:isolate;">Who</span>
+        </div>
+        <div class="trap-strip">
+          <span class="trap-fa">غلط رایج:</span>
+          <span class="trap-en">Who are speaking?</span>
+        </div>
+      </div>
+      <img class="cover-sticker" src="assets/stickers/wh_hook_girl.png" alt="دانش‌آموز">
+    </div>
+
+    <div class="brand-foot">
+      <span class="handle">@Prospect.pro</span>
+      <span>•</span>
+      <span>توضیح کامل کلاسی</span>
+    </div>
+  </div>
+</div>
+<script>
+window.__hf = { duration: 1, fps: 30, width: 1080, height: 1920, seek() {} };
+</script>
+</body>
+</html>

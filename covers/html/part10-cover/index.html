@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Part 10 Reels Cover — Possessive 's</title>
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('assets/fonts/Vazirmatn-Black.woff2') format('woff2');
+      font-weight: 900;
+    }
+    @font-face {
+      font-family: 'Andika';
+      src: url('assets/fonts/Andika-Regular.ttf') format('truetype');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Andika';
+      src: url('assets/fonts/Andika-Bold.ttf') format('truetype');
+      font-weight: 700;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #023B26;
+      font-family: 'Vazirmatn', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(ellipse 85% 65% at 50% 62%, #0E8A4E 0%, #055131 48%, #022B1A 84%, #011B10 100%);
+    }
+
+    .rays-svg {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      width: 2400px;
+      height: 2400px;
+      transform: translate(-50%, -50%);
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .dots-tr {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 520px;
+      height: 520px;
+      background-image: radial-gradient(rgba(0, 230, 118, 0.28) 4px, transparent 4px);
+      background-size: 26px 26px;
+      -webkit-mask-image: radial-gradient(circle at 88% 12%, black 15%, transparent 72%);
+      mask-image: radial-gradient(circle at 88% 12%, black 15%, transparent 72%);
+      pointer-events: none;
+    }
+    .dots-bl {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 520px;
+      height: 560px;
+      background-image: radial-gradient(rgba(255, 230, 0, 0.22) 4px, transparent 4px);
+      background-size: 26px 26px;
+      -webkit-mask-image: radial-gradient(circle at 14% 86%, black 18%, transparent 72%);
+      mask-image: radial-gradient(circle at 14% 86%, black 18%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      left: 50%;
+      bottom: 180px;
+      width: 860px;
+      height: 860px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 230, 118, 0.34) 0%, rgba(255, 230, 0, 0.14) 38%, rgba(2, 59, 38, 0) 72%);
+      pointer-events: none;
+    }
+
+    .top-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 980px;
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 42%, rgba(0, 230, 118, 0.20) 0%, rgba(2, 59, 38, 0) 72%),
+        linear-gradient(180deg, rgba(1, 24, 15, 0.56) 0%, rgba(1, 24, 15, 0.12) 55%, rgba(1, 24, 15, 0) 100%);
+      pointer-events: none;
+    }
+
+    .bottom-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 220px;
+      background: linear-gradient(0deg, rgba(1, 26, 16, 0.78) 0%, rgba(1, 26, 16, 0.24) 55%, rgba(1, 26, 16, 0) 100%);
+      pointer-events: none;
+    }
+
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: linear-gradient(90deg, #00E676 0%, #FFE600 50%, #00E676 100%);
+    }
+
+    .eyebrow-row {
+      position: absolute;
+      top: 244px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 32px;
+      border-radius: 999px;
+      background: rgba(3, 35, 22, 0.78);
+      border: 3px solid rgba(255, 230, 0, 0.88);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      color: #FFFFFF;
+      font-size: 36px;
+      font-weight: 700;
+    }
+
+    .ep-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFE600;
+      box-shadow: 0 0 14px #FFE600;
+    }
+
+    .ep-tag {
+      color: #FFE600;
+      font-weight: 900;
+    }
+
+    .headline-wrap {
+      position: absolute;
+      top: 338px;
+      left: 44px;
+      right: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .line-1 {
+      font-size: 130px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #FFFFFF;
+      -webkit-text-stroke: 8px #05261A;
+      paint-order: stroke fill;
+      text-shadow:
+        0 8px 0 #05261A,
+        0 18px 36px rgba(0, 0, 0, 0.55),
+        0 0 40px rgba(0, 230, 118, 0.25);
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 22px;
+      direction: rtl;
+    }
+
+    .line-1 .en-badge {
+      font-family: 'Andika', sans-serif;
+      font-weight: 700;
+      font-size: 136px;
+      color: #FFE600;
+      direction: ltr;
+      display: inline-block;
+      transform: translateY(4px) rotate(4deg);
+    }
+
+    .line-2 {
+      margin-top: 8px;
+      font-size: 114px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #FFE600;
+      -webkit-text-stroke: 9px #05261A;
+      paint-order: stroke fill;
+      text-shadow:
+        0 10px 0 #05261A,
+        0 22px 42px rgba(0, 0, 0, 0.62),
+        0 0 48px rgba(255, 230, 0, 0.35);
+      transform: rotate(-2deg);
+    }
+
+    .formula-zone {
+      position: absolute;
+      top: 716px;
+      left: 36px;
+      right: 36px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      direction: ltr;
+      z-index: 12;
+    }
+
+    .snap-group {
+      display: inline-flex;
+      align-items: center;
+      direction: ltr;
+      transform: rotate(-2.5deg);
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.48));
+    }
+
+    .blk {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Andika', sans-serif;
+      font-weight: 700;
+      font-size: 74px;
+      line-height: 1;
+      padding: 18px 34px 22px 34px;
+      border: 6px solid #05261A;
+      box-shadow: 0 11px 0 #05261A;
+    }
+
+    .blk-owner {
+      background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%);
+      color: #FFFFFF;
+      border-radius: 26px 0 0 26px;
+      border-right-width: 3px;
+    }
+
+    .blk-s {
+      background: linear-gradient(180deg, #FFE600 0%, #FACC15 100%);
+      color: #05261A;
+      border-radius: 0 26px 26px 0;
+      border-left-width: 3px;
+      padding: 18px 24px 22px 22px;
+    }
+
+    .blk-thing {
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      border-radius: 26px;
+      margin-left: 20px;
+      padding: 18px 36px 22px 36px;
+    }
+
+    .fa-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 34px;
+      border-radius: 24px;
+      background: #FFFFFF;
+      color: #05261A;
+      font-size: 50px;
+      font-weight: 900;
+      border: 6px solid #05261A;
+      box-shadow:
+        0 11px 0 #05261A,
+        0 20px 36px rgba(0, 0, 0, 0.45);
+      transform: rotate(3deg);
+      direction: rtl;
+    }
+
+    .arrows-svg {
+      position: absolute;
+      top: 830px;
+      left: 0;
+      width: 1080px;
+      height: 310px;
+      z-index: 11;
+      pointer-events: none;
+    }
+
+    .hero-art {
+      position: absolute;
+      bottom: 92px;
+      left: 50%;
+      width: 890px;
+      height: 890px;
+      transform: translateX(-50%) scaleX(-1);
+      object-fit: contain;
+      filter: drop-shadow(0 26px 38px rgba(0, 0, 0, 0.52));
+      z-index: 8;
+    }
+
+    .sparkle-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 9;
+      pointer-events: none;
+    }
+
+    .brand-footer {
+      position: absolute;
+      bottom: 52px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      direction: ltr;
+      z-index: 15;
+    }
+
+    .brand-text {
+      font-family: 'Andika', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.6px;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.78);
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFE600;
+      box-shadow: 0 0 12px #FFE600;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="part10-cover" data-width="1080" data-height="1920" data-duration="1.0">
+    <svg class="rays-svg" id="rays" viewBox="-500 -500 1000 1000"></svg>
+    <div class="dots-tr"></div>
+    <div class="dots-bl"></div>
+    <div class="hero-glow"></div>
+    <div class="top-glow"></div>
+
+    <img class="hero-art" src="assets/img/ali-bag.png" alt="Ali and his blue bag" />
+
+    <svg class="sparkle-svg" viewBox="0 0 1080 1920">
+      <g fill="#FFE600" opacity="0.92">
+        <path d="M135 1120 L146 1148 L174 1159 L146 1170 L135 1198 L124 1170 L96 1159 L124 1148 Z"/>
+        <path d="M950 1160 L959 1182 L981 1191 L959 1200 L950 1222 L941 1200 L919 1191 L941 1182 Z"/>
+        <path d="M185 1560 L192 1577 L209 1584 L192 1591 L185 1608 L178 1591 L161 1584 L178 1577 Z" opacity="0.75"/>
+        <path d="M925 1530 L934 1552 L956 1561 L934 1570 L925 1592 L916 1570 L894 1561 L916 1552 Z" opacity="0.82"/>
+      </g>
+    </svg>
+
+    <div class="bottom-fade"></div>
+    <div class="top-bar"></div>
+
+    <div class="eyebrow-row">
+      <div class="eyebrow-pill">
+        <span>پراسپکت نهم • درس ۲</span>
+        <span class="ep-dot"></span>
+        <span class="ep-tag">قسمت ۱۰</span>
+      </div>
+    </div>
+
+    <div class="headline-wrap">
+      <div class="line-1">
+        <span>مالکیت با</span>
+        <span class="en-badge">'s</span>
+      </div>
+      <div class="line-2">برعکسِ فارسیه!</div>
+    </div>
+
+    <div class="formula-zone">
+      <div class="snap-group">
+        <div class="blk blk-owner">Ali</div>
+        <div class="blk blk-s">'s</div>
+        <div class="blk blk-thing">bag</div>
+      </div>
+      <div class="fa-tag">کیفِ علی</div>
+    </div>
+
+    <!-- Curved golden arrows pointing cleanly to Ali (left) and blue backpack (right) -->
+    <svg class="arrows-svg" viewBox="0 0 1080 310">
+      <defs>
+        <marker id="ah-gold" markerWidth="12" markerHeight="12" refX="7" refY="6" orient="auto">
+          <path d="M1,1 L11,6 L1,11 L3.5,6 Z" fill="#FFE600" stroke="#05261A" stroke-width="1.2"/>
+        </marker>
+      </defs>
+      <!-- Left arrow: from Ali's block down to just above Ali's head -->
+      <path d="M 272 22 Q 252 96 300 156" fill="none" stroke="#05261A" stroke-width="16" stroke-linecap="round"/>
+      <path d="M 272 22 Q 252 96 300 156" fill="none" stroke="#FFE600" stroke-width="9" stroke-linecap="round" marker-end="url(#ah-gold)"/>
+      <!-- Right arrow: from bag block curving down directly to the blue backpack -->
+      <path d="M 558 22 Q 675 96 718 242" fill="none" stroke="#05261A" stroke-width="16" stroke-linecap="round"/>
+      <path d="M 558 22 Q 675 96 718 242" fill="none" stroke="#FFE600" stroke-width="9" stroke-linecap="round" marker-end="url(#ah-gold)"/>
+    </svg>
+
+    <div class="brand-footer">
+      <span class="brand-dot"></span>
+      <span class="brand-text">@Prospect.pro</span>
+    </div>
+  </div>
+
+  <script>
+    (function buildRays() {
+      const svg = document.getElementById('rays');
+      const n = 22;
+      let html = '';
+      for (let i = 0; i < n; i++) {
+        const a1 = (i * 360 / n) * Math.PI / 180;
+        const a2 = ((i * 360 / n) + (180 / n) * 0.85) * Math.PI / 180;
+        const r = 720;
+        const x1 = (Math.cos(a1) * r).toFixed(1), y1 = (Math.sin(a1) * r).toFixed(1);
+        const x2 = (Math.cos(a2) * r).toFixed(1), y2 = (Math.sin(a2) * r).toFixed(1);
+        html += `<polygon points="0,0 ${x1},${y1} ${x2},${y2}" fill="#00E676"/>`;
+      }
+      svg.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>

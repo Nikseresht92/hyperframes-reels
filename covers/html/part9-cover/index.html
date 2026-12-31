@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Part 9 Reels Cover</title>
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('assets/fonts/Vazirmatn-Black.woff2') format('woff2');
+      font-weight: 900;
+    }
+    @font-face {
+      font-family: 'Andika';
+      src: url('assets/fonts/Andika-Regular.ttf') format('truetype');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Andika';
+      src: url('assets/fonts/Andika-Bold.ttf') format('truetype');
+      font-weight: 700;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #023B26;
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    /* Full-bleed illustrated emerald hero artwork + mascot */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+    }
+
+    /* Subtle top atmospheric vignette so text pops like a movie poster */
+    .top-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 980px;
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 42%, rgba(0, 230, 118, 0.22) 0%, rgba(2, 59, 38, 0) 72%),
+        linear-gradient(180deg, rgba(1, 24, 15, 0.58) 0%, rgba(1, 24, 15, 0.14) 55%, rgba(1, 24, 15, 0) 100%);
+      pointer-events: none;
+    }
+
+    /* Subtle bottom fade strictly for @Prospect.pro legibility */
+    .bottom-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 220px;
+      background: linear-gradient(0deg, rgba(1, 26, 16, 0.72) 0%, rgba(1, 26, 16, 0.22) 55%, rgba(1, 26, 16, 0) 100%);
+      pointer-events: none;
+    }
+
+    /* Sleek thin emerald-gold top accent frame line */
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: linear-gradient(90deg, #00E676 0%, #FFE600 50%, #00E676 100%);
+    }
+
+    /* Minimal eyebrow kicker (inside 3:4 center grid crop) */
+    .eyebrow-row {
+      position: absolute;
+      top: 252px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: rgba(3, 35, 22, 0.76);
+      border: 3px solid rgba(255, 230, 0, 0.85);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      color: #FFFFFF;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .ep-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFE600;
+      box-shadow: 0 0 14px #FFE600;
+    }
+
+    .ep-tag {
+      color: #FFE600;
+      font-weight: 900;
+    }
+
+    /* Hero headline block — pure poster typography, zero box clutter */
+    .headline-wrap {
+      position: absolute;
+      top: 348px;
+      left: 44px;
+      right: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .line-1 {
+      font-size: 132px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #FFFFFF;
+      -webkit-text-stroke: 8px #05261A;
+      paint-order: stroke fill;
+      text-shadow:
+        0 8px 0 #05261A,
+        0 18px 36px rgba(0, 0, 0, 0.55),
+        0 0 40px rgba(0, 230, 118, 0.25);
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 20px;
+      direction: rtl;
+    }
+
+    .line-1 .en-word {
+      font-family: 'Andika', sans-serif;
+      font-weight: 700;
+      font-size: 142px;
+      color: #FFFFFF;
+      direction: ltr;
+      display: inline-block;
+      transform: translateY(4px);
+    }
+
+    .line-2 {
+      margin-top: 10px;
+      font-size: 118px;
+      font-weight: 900;
+      line-height: 1.08;
+      color: #FFE600;
+      -webkit-text-stroke: 9px #05261A;
+      paint-order: stroke fill;
+      text-shadow:
+        0 10px 0 #05261A,
+        0 22px 42px rgba(0, 0, 0, 0.62),
+        0 0 48px rgba(255, 230, 0, 0.35);
+      transform: rotate(-2deg);
+    }
+
+    /* Single curiosity-gap stamp right between title & pointing mascot */
+    .trap-zone {
+      position: absolute;
+      top: 726px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      direction: ltr;
+    }
+
+    .trap-stamp {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 46px 20px 46px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #FF1744 0%, #B71C1C 100%);
+      border: 6px solid #FFFFFF;
+      box-shadow:
+        0 12px 0 rgba(5, 38, 26, 0.92),
+        0 24px 44px rgba(0, 0, 0, 0.55),
+        0 0 42px rgba(255, 23, 68, 0.55);
+      transform: rotate(-4.5deg);
+    }
+
+    .trap-text {
+      font-family: 'Andika', sans-serif;
+      font-size: 76px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.5px;
+      line-height: 1;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Crisp white-bordered glowing slash right across "I amn't" */
+    .trap-slash {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 54%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 230, 0, 0.94);
+      border: 2px solid rgba(5, 38, 26, 0.85);
+      transform: translateY(-50%) rotate(-12deg);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    .trap-x {
+      position: absolute;
+      top: -22px;
+      left: -20px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #FFE600;
+      color: #B71C1C;
+      border: 4px solid #05261A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Andika', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+    }
+
+    .trap-callout {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      color: #B71C1C;
+      font-size: 46px;
+      font-weight: 900;
+      border: 5px solid #05261A;
+      box-shadow:
+        0 10px 0 #05261A,
+        0 20px 36px rgba(0, 0, 0, 0.45);
+      transform: rotate(3.5deg);
+      direction: rtl;
+    }
+
+    /* Clean subtle curved arrow pointing down from "I amn't" toward the boy's excitement */
+    .brand-footer {
+      position: absolute;
+      bottom: 52px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      direction: ltr;
+    }
+
+    .brand-text {
+      font-family: 'Andika', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.6px;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.72);
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFE600;
+      box-shadow: 0 0 12px #FFE600;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="part9-cover" data-width="1080" data-height="1920" data-duration="1.0">
+    <img class="hero-bg" src="assets/hero-bg.jpg" alt="" />
+    <div class="top-glow"></div>
+    <div class="bottom-fade"></div>
+    <div class="top-bar"></div>
+
+    <div class="eyebrow-row">
+      <div class="eyebrow-pill">
+        <span>پراسپکت نهم • درس ۱</span>
+        <span class="ep-dot"></span>
+        <span class="ep-tag">قسمت ۹</span>
+      </div>
+    </div>
+
+    <div class="headline-wrap">
+      <div class="line-1">
+        <span class="en-word">you</span>
+        <span>و اسم‌ها</span>
+      </div>
+      <div class="line-2">تلهٔ جواب کوتاه!</div>
+    </div>
+
+    <div class="trap-zone">
+      <div class="trap-stamp">
+        <span class="trap-text">I amn't</span>
+        <div class="trap-slash"></div>
+        <div class="trap-x">×</div>
+      </div>
+      <div class="trap-callout">اینجوری نگو!</div>
+    </div>
+
+    <div class="brand-footer">
+      <span class="brand-dot"></span>
+      <span class="brand-text">@Prospect.pro</span>
+    </div>
+  </div>
+</body>
+</html>

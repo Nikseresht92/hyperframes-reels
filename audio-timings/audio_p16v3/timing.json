@@ -1,0 +1,45 @@
+{
+  "01_hook": {
+    "file": "/working_dir/c_1ef4152708632837/artifacts/file_generation/ttl=63d/intermediate/audio_p16v3/01_hook_proc.wav",
+    "start": 0.0,
+    "dur": 11.88,
+    "end": 11.88
+  },
+  "02_recall": {
+    "file": "/working_dir/c_1ef4152708632837/artifacts/file_generation/ttl=63d/intermediate/audio_p16v3/02_recall_proc.wav",
+    "start": 12.06,
+    "dur": 24.5,
+    "end": 36.55
+  },
+  "03_machine": {
+    "file": "/working_dir/c_1ef4152708632837/artifacts/file_generation/ttl=63d/intermediate/audio_p16v3/03_machine_proc.wav",
+    "start": 36.73,
+    "dur": 31.18,
+    "end": 67.91
+  },
+  "04_you_trap": {
+    "file": "/working_dir/c_1ef4152708632837/artifacts/file_generation/ttl=63d/intermediate/audio_p16v3/04_you_trap_proc.wav",
+    "start": 68.09,
+    "dur": 36.99,
+    "end": 105.09
+  },
+  "05_names": {
+    "file": "/working_dir/c_1ef4152708632837/artifacts/file_generation/ttl=63d/intermediate/audio_p16v3/05_names_proc.wav",
+    "start": 105.27,
+    "dur": 35.41,
+    "end": 140.68
+  },
+  "06_quiz_q": {
+    "file": "/working_dir/c_1ef4152708632837/artifacts/file_generation/ttl=63d/intermediate/audio_p16v3/06_quiz_q_proc.wav",
+    "start": 140.86,
+    "dur": 12.89,
+    "end": 153.74
+  },
+  "07_quiz_a_outro": {
+    "file": "/working_dir/c_1ef4152708632837/artifacts/file_generation/ttl=63d/intermediate/audio_p16v3/07_quiz_a_outro_proc.wav",
+    "start": 155.74,
+    "dur": 23.95,
+    "end": 179.69
+  },
+  "total_dur": 180.54
+}
