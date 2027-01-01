@@ -223,6 +223,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#09090B;font-fam
     <div id="s3-shake">
       <div id="s3-cam">
         <svg class="s3-svg" id="s3-svg" viewBox="0 0 1080 2400" width="1080" height="2400">
+          <g stroke="#FFFFFF" stroke-opacity=".10" stroke-width="2">
+            <line x1="0" y1="1030" x2="1080" y2="1030"/>
+            <line x1="0" y1="1270" x2="1080" y2="1270"/>
+            <line x1="0" y1="1510" x2="1080" y2="1510"/>
+            <line x1="0" y1="1750" x2="1080" y2="1750"/>
+          </g>
+          <line x1="266" y1="940" x2="266" y2="1790" stroke="#4CF2FF" stroke-opacity=".5" stroke-width="4" stroke-dasharray="4 20" stroke-linecap="round"/>
           <path id="s3-glowpath" class="s3-glowpath" d="M 1100 800 C 930 806 720 840 520 886 C 440 904 380 910 344 926 C 300 946 288 1030 280 1170 C 268 1330 262 1450 244 1570 C 226 1670 190 1730 140 1764 C 115 1780 95 1786 80 1790"/>
           <path id="s3-path" class="s3-path" d="M 1100 800 C 930 806 720 840 520 886 C 440 904 380 910 344 926 C 300 946 288 1030 280 1170 C 268 1330 262 1450 244 1570 C 226 1670 190 1730 140 1764 C 115 1780 95 1786 80 1790"/>
           <circle id="s3-rider-halo" cx="1100" cy="800" r="72" fill="rgba(76,242,255,.20)"/>
@@ -447,15 +454,21 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#09090B;font-fam
   tl.to('#s3-cam', { y: -410, duration: 1.5, ease: 'sine.inOut' }, 18.4);
 
   // rider glide
-  tl.to(R3, { p: pEnter, duration: 0.48, ease: 'power2.out', onUpdate: applyRider }, 13.32);
-  tl.to(R3, { p: pEdge, duration: 2.42, ease: 'power1.inOut', onUpdate: applyRider }, 13.84);
+  let p20 = pEdge;
+  for (let i = 0; i <= 1500; i++) {
+    const q = i / 1500;
+    if (path3.getPointAtLength(L3 * q).x <= 438) { p20 = q; break; }
+  }
+  tl.to(R3, { p: pEnter, duration: 0.40, ease: 'power2.out', onUpdate: applyRider }, 13.28);
+  tl.to(R3, { p: p20, duration: 1.12, ease: 'power1.inOut', onUpdate: applyRider }, 13.64);
+  tl.to(R3, { p: pEdge, duration: 1.52, ease: 'power1.out', onUpdate: applyRider }, 14.74);
   tl.to(R3, { p: Math.min(0.995, pEdge + 0.012), duration: 0.42, ease: 'power1.in', onUpdate: applyRider }, 16.30);
   tl.to(R3, { p: 1, duration: 1.15, ease: 'power2.in', onUpdate: applyRider }, 16.78);
 
   // curve labels
-  tl.fromTo('#s3-l80', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2)', immediateRender: false }, 13.9);
-  tl.fromTo('#s3-l20', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2)', immediateRender: false }, 15.35);
-  tl.fromTo('#s3-l15', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, 16.2);
+  tl.fromTo('#s3-l80', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2)', immediateRender: false }, 13.85);
+  tl.fromTo('#s3-l20', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2)', immediateRender: false }, 14.68);
+  tl.fromTo('#s3-l15', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, 16.18);
   tl.fromTo('#s3-l0', { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.34, ease: 'power4.out', immediateRender: false }, 17.95);
 
   // stamps
