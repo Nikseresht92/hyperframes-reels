@@ -1,0 +1,70 @@
+name: Reel Contact Sheet
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition folder under compositions/ (e.g. part18-l2-ing-spelling-explore)"
+        required: true
+        default: "part18-l2-ing-spelling-explore"
+        type: string
+      timestamps:
+        description: "Optional comma-separated timestamps in seconds (blank = 9 evenly spaced across duration)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reel-contact-sheet-${{ inputs.composition }}
+  cancel-in-progress: true
+
+jobs:
+  contact-sheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout target composition
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            compositions/${{ inputs.composition }}
+            scripts
+          sparse-checkout-cone-mode: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python -m pip install --disable-pip-version-check playwright pillow
+
+      - name: Install Chromium and system dependencies
+        run: python -m playwright install --with-deps chromium
+
+      - name: Render 3x3 contact sheet
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          TIMESTAMPS: ${{ inputs.timestamps }}
+        run: |
+          python scripts/capture_contact_sheet.py \
+            --composition "$COMPOSITION" \
+            --timestamps "$TIMESTAMPS" \
+            --frames-dir out/frames \
+            --out out/contact-sheet.jpg
+
+      - name: Upload contact sheet artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: contact-sheet-${{ inputs.composition }}
+          path: |
+            out/contact-sheet.jpg
+            out/frames/*.png
+          retention-days: 14
+          if-no-files-found: error
