@@ -224,7 +224,7 @@ html, body {
 .duo-row { width:100%; display:flex; align-items:center; justify-content:center; gap:20px; }
 .sticker-img { object-fit:contain; filter:drop-shadow(0 16px 22px rgba(0,0,0,0.38)); pointer-events:none; }
 .trap-row {
-  background:#FFFFFF; border:5px solid #111111; border-radius:24px;
+  position:relative; background:#FFFFFF; border:5px solid #111111; border-radius:24px;
   box-shadow:0 8px 0 #111111; padding:18px 20px; width:100%;
   display:flex; flex-direction:column; gap:12px; opacity:0;
 }
@@ -557,6 +557,7 @@ html, body {
           <div style="display:flex; justify-content:center;">
             <span class="wblock wb-ok" id="tr1-good" style="opacity:0; font-size:35px; padding:6px 15px;">My friend like<span class="s-glow">s</span> football</span>
           </div>
+          <div id="tr1-hint" style="position:absolute; left:30px; right:30px; bottom:26px; opacity:0; text-align:center; font-size:26px; font-weight:900; color:#94A3B8; border:3px dashed #CBD5E1; border-radius:14px; padding:5px 14px;">اینجا خیلی‌ها <span class="ltr" style="font-size:27px;">s</span> رو جا می‌ذارن</div>
         </div>
 
         <!-- Trap 2: Two people -->
@@ -583,6 +584,7 @@ html, body {
             <span class="tag-ok"><span class="ltr" style="font-size:26px;">Ali</span> تنها ← <span class="ltr" style="font-size:26px;">s</span> می‌گیره</span>
             <span class="tag-ok" style="background:#FEE2E2; color:#B91C1C; border-color:#DC2626;"><span class="ltr" style="font-size:26px;">Ali and Reza</span> ← بدون <span class="ltr" style="font-size:26px;">s</span></span>
           </div>
+          <div id="tr2-hint" style="position:absolute; left:30px; right:30px; bottom:26px; opacity:0; text-align:center; font-size:26px; font-weight:900; color:#94A3B8; border:3px dashed #CBD5E1; border-radius:14px; padding:5px 14px;">دو نفره رو با <span class="ltr" style="font-size:27px;">Ali</span> تنها قاطی نکن</div>
         </div>
       </div>
     </div>
@@ -804,6 +806,8 @@ tl.fromTo("#s5-duo", { opacity:0, scale:0.9, y:20 }, { opacity:1, scale:1, y:0, 
 // Trap 1
 tl.fromTo("#tr-1", { opacity:0, y:26 }, { opacity:1, y:0, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 59.20);
 tl.to("#tr1-map", { scale:1.05, duration:0.22, yoyo:true, repeat:1, ease:"power2.out" }, 62.09);
+tl.fromTo("#tr1-hint", { opacity:0 }, { opacity:1, duration:0.20, immediateRender:false }, 59.45);
+tl.to("#tr1-hint", { opacity:0, duration:0.14 }, 62.45);
 tl.fromTo("#tr1-bad", { opacity:0, scale:0.86 }, { opacity:1, scale:1, duration:0.22, immediateRender:false }, 62.60);
 tl.to("#tr1-strike", { strokeDashoffset:0, duration:0.24, ease:"power2.out" }, 65.95);
 tl.to("#camera-rig", { x:-6, duration:0.05, yoyo:true, repeat:4, ease:"none" }, 65.95);
@@ -814,6 +818,8 @@ tl.fromTo("#tr1-good", { opacity:0, scale:0.86, x:-20 }, { opacity:1, scale:1, x
 tl.to("#tr-1", { opacity:0.34, duration:0.22 }, 68.30);
 tl.fromTo("#tr-2", { opacity:0, y:26 }, { opacity:1, y:0, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 68.30);
 tl.to("#tr2-map", { scale:1.05, duration:0.22, yoyo:true, repeat:1, ease:"power2.out" }, 70.13);
+tl.fromTo("#tr2-hint", { opacity:0 }, { opacity:1, duration:0.20, immediateRender:false }, 68.50);
+tl.to("#tr2-hint", { opacity:0, duration:0.14 }, 72.20);
 tl.fromTo("#tr2-bad", { opacity:0, scale:0.86 }, { opacity:1, scale:1, duration:0.22, immediateRender:false }, 70.50);
 tl.to("#tr2-strike", { strokeDashoffset:0, duration:0.24, ease:"power2.out" }, 71.90);
 tl.to("#tr2-bad", { opacity:0.42, duration:0.20 }, 72.34);
