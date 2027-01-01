@@ -976,6 +976,55 @@ tl.fromTo("#s7-cta", { opacity:0, y:16 }, { opacity:1, y:0, duration:0.24, ease:
 tl.to(["#op-a","#op-b","#op-c"], { scale:1.06, y:-6, duration:0.20, stagger:0.24, yoyo:true, repeat:1, ease:"sine.inOut" }, 155.10);
 tl.to("#s7-cta", { scale:1.03, duration:0.40, yoyo:true, repeat:2, ease:"sine.inOut" }, 161.10);
 
+/* ===== GENTLE BEAT PULSES (no dead air > ~3s, calm classroom emphasis) ===== */
+function bp(sel, t, sc=1.04) { tl.to(sel, { scale:sc, duration:0.20, yoyo:true, repeat:1, ease:"power2.out" }, t); }
+/* S1 */
+bp("#hk-s", 2.95, 1.35);
+bp("#hk-likeA", 4.10, 1.05);
+bp("#hk-duo", 8.75, 1.03);
+/* S2 */
+bp("#s2-c2", 20.25, 1.04); bp("#s2-ex1", 21.10, 1.05);
+bp("#s2-c3", 24.90, 1.04); bp("#s2-ex2", 25.90, 1.05); bp("#s2-c1", 26.85, 1.03);
+bp("#s2-contrast", 28.55, 1.025); bp("#s2-contrast .tag-bad", 29.60, 1.08); bp("#s2-duo", 30.65, 1.03);
+/* S3 */
+bp("#s3-duo", 33.65, 1.03); bp("#s3-team1", 34.75, 1.02);
+bp("#s3-t1-chips", 39.80, 1.03);
+bp("#s3-t1-rule", 42.20, 1.05);
+bp("#s3-done", 59.35, 1.05);
+/* S4 */
+bp("#s4-solve .ltr-row .wblock:nth-child(2)", 62.55, 1.08);
+bp("#s4-solve .ltr-row", 63.85, 1.03);
+bp("#s4-hint", 65.00, 1.03);
+bp("#s4-likes .s-glow", 70.05, 1.35);
+bp("#s4-note1", 71.30, 1.05);
+bp("#s4-row2", 74.25, 1.03);
+bp("#s4-note2", 75.35, 1.05);
+tl.to("#s4-row2 .wblock", { y:-6, duration:0.12, stagger:0.06, yoyo:true, repeat:1, ease:"sine.inOut" }, 76.60);
+bp("#s4-row2", 77.55, 1.03);
+bp("#s4-book-hint", 79.80, 1.04);
+tl.to("#s4-l1 .wblock", { y:-6, duration:0.12, stagger:0.07, yoyo:true, repeat:1, ease:"sine.inOut" }, 82.80);
+bp("#s4-l1", 83.70, 1.02);
+/* S5 */
+bp("#s5-ex1-row", 90.25, 1.03);
+bp("#s5-ex1-row .wblock:nth-child(1)", 91.00, 1.08);
+bp("#s5-ex1-row .wblock:nth-child(3)", 92.05, 1.08);
+bp("#s5-ex1", 92.85, 1.02);
+bp("#s5-reads .s-glow", 97.50, 1.35);
+bp("#s5-tag2", 98.55, 1.05);
+tl.to("#s5-ex2-row .wblock", { y:-6, duration:0.12, stagger:0.08, yoyo:true, repeat:1, ease:"sine.inOut" }, 99.40);
+bp("#s5-ex2", 100.10, 1.02);
+bp("#s5-next-hint", 101.80, 1.04); bp("#s5-next", 102.80, 1.02); bp("#s5-next-hint", 103.60, 1.03);
+/* S6 */
+bp("#tr1-map", 113.80, 1.04); bp("#tr1-m1", 115.20, 1.10); bp("#tr1-m4", 116.30, 1.08); bp("#tr-1", 117.20, 1.012);
+bp("#tr1-map", 122.60, 1.04);
+bp("#tr2-map", 129.00, 1.04); bp("#tr2-map .tag-ok", 130.20, 1.08); bp("#tr-2", 131.00, 1.012);
+/* S7 */
+bp("#s7-cheat-hint", 139.95, 1.04);
+bp("#ch-2", 145.45, 1.03);
+bp("#ch-3", 148.20, 1.03);
+bp("#s7-chal .duo-row", 150.95, 1.02);
+bp("#s7-ghost", 153.45, 1.03);
+
 /* ===== PLACEHOLDER HINTS (hide as the real content lands) ===== */
 tl.to("#s3-hint1", { opacity:0, duration:0.14, ease:"power2.in" }, 40.94);
 tl.to("#s3-hint2", { opacity:0, duration:0.14, ease:"power2.in" }, 52.44);
