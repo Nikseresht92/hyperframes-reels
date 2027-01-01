@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>چرا ۱۰٪ آخر باتری یهویی غیب می‌شه؟ — تجربهٔ موشن خالص</title>
+<script src="assets/js/gsap.min.js"></script>
+<style>
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; font-display:block; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; font-display:block; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight:900; font-display:block; }
+@font-face { font-family:'Lalezar'; src:url('assets/fonts/Lalezar-Regular.ttf') format('truetype'); font-weight:400; font-display:block; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Regular.ttf') format('truetype'); font-weight:400; font-display:block; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Bold.ttf') format('truetype'); font-weight:700; font-display:block; }
+
+:root{
+  --bg:#07090F; --panel:rgba(13,20,34,.78); --panel2:rgba(17,26,44,.86);
+  --line:rgba(148,163,184,.20); --line-soft:rgba(148,163,184,.11);
+  --em:#10F5A0; --cy:#38BDF8; --am:#FBBF24; --co:#FF4D6D;
+  --txt:#EAF2FF; --dim:#8A9AB5; --ink:#04121A;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070C;font-family:'Vazirmatn',sans-serif;-webkit-font-smoothing:antialiased;}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#07090F;color:var(--txt);}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;}
+.en{font-family:'Andika','Vazirmatn',sans-serif;font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block;letter-spacing:.3px;}
+
+/* ---------------- Background layers ---------------- */
+#bg{position:absolute;inset:0;overflow:hidden;background:
+  radial-gradient(ellipse 90% 55% at 50% 0%, #0B1424 0%, #07090F 55%, #05070C 100%);}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;will-change:transform;}
+.glow-em{width:760px;height:760px;left:-220px;top:110px;background:radial-gradient(circle,rgba(16,245,160,.20) 0%,rgba(16,245,160,.05) 45%,transparent 70%);}
+.glow-cy{width:820px;height:820px;right:-260px;top:520px;background:radial-gradient(circle,rgba(56,189,248,.18) 0%,rgba(56,189,248,.04) 48%,transparent 72%);}
+.glow-co{width:700px;height:700px;left:-160px;bottom:-120px;background:radial-gradient(circle,rgba(255,77,109,.14) 0%,rgba(255,77,109,.03) 45%,transparent 70%);}
+#dots{position:absolute;left:-48px;top:-48px;width:1180px;height:2020px;
+  background-image:radial-gradient(rgba(148,170,205,.26) 1.9px, transparent 2.4px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(ellipse 78% 68% at 50% 46%, #000 20%, rgba(0,0,0,.55) 62%, transparent 100%);
+  mask-image:radial-gradient(ellipse 78% 68% at 50% 46%, #000 20%, rgba(0,0,0,.55) 62%, transparent 100%);}
+#rings{position:absolute;left:50%;top:46%;width:1500px;height:1500px;transform:translate(-50%,-50%);opacity:.5;pointer-events:none;}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%, transparent 52%, rgba(2,4,9,.62) 100%);}
+#scan{position:absolute;inset:0;pointer-events:none;opacity:.055;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.55) 0px, rgba(255,255,255,.55) 1px, transparent 1px, transparent 4px);}
+.pt{position:absolute;border-radius:50%;opacity:.5;box-shadow:0 0 8px currentColor;}
+
+/* ---------------- Camera rig & scenes ---------------- */
+#camera-rig{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:540px 900px;z-index:10;}
+.scene{position:absolute;inset:0;width:1080px;height:1920px;opacity:0;overflow:hidden;}
+#s1{opacity:1;}
+.s-inner{position:absolute;inset:0;}
+
+/* ---------------- Chrome ---------------- */
+.chrome{position:absolute;inset:0;z-index:40;pointer-events:none;}
+.progress-track{position:absolute;top:0;left:0;right:0;height:10px;background:rgba(255,255,255,.06);}
+#progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#10F5A0,#38BDF8);box-shadow:0 0 16px rgba(56,189,248,.6);}
+.top-water{position:absolute;top:56px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;
+  color:rgba(226,236,255,.66);font-size:27px;font-weight:700;letter-spacing:.2px;}
+.pulse-dot{width:12px;height:12px;border-radius:50%;background:var(--em);box-shadow:0 0 14px rgba(16,245,160,.9);}
+.steps{position:absolute;top:70px;left:44px;display:flex;gap:7px;align-items:center;}
+.step{width:20px;height:6px;border-radius:4px;background:#223046;opacity:.65;}
+.bottom-fade{position:absolute;left:0;right:0;bottom:0;height:470px;z-index:20;pointer-events:none;
+  background:linear-gradient(180deg, rgba(5,7,12,0) 0%, rgba(5,7,12,.72) 42%, rgba(5,7,12,.94) 78%, #05070C 100%);}
+
+/* ---------------- Subtitles ---------------- */
+#sub-wrap{position:absolute;left:0;right:0;bottom:232px;height:210px;z-index:50;pointer-events:none;}
+.sub-item{position:absolute;bottom:0;left:50%;max-width:972px;text-align:center;
+  background:rgba(10,15,27,.88);border:2px solid rgba(148,178,220,.24);border-radius:26px;
+  padding:16px 34px 18px;font-size:40px;font-weight:700;line-height:1.5;color:#F2F7FF;white-space:normal;
+  box-shadow:0 14px 44px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+  text-wrap:balance;opacity:0;}
+.hl-coral{color:#FF7189;font-weight:900;}
+.hl-emerald{color:#2BF7AE;font-weight:900;}
+.hl-cyan{color:#5BCBF8;font-weight:900;}
+.hl-amber{color:#FCD34D;font-weight:900;}
+
+/* ---------------- Shared type ---------------- */
+.kicker{position:absolute;top:108px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;
+  padding:10px 30px;border-radius:999px;font-size:30px;font-weight:800;white-space:nowrap;letter-spacing:.2px;}
+.k-coral{background:rgba(255,77,109,.13);border:2px solid rgba(255,77,109,.55);color:#FF8CA0;box-shadow:0 0 32px rgba(255,77,109,.16);}
+.k-cyan{background:rgba(56,189,248,.12);border:2px solid rgba(56,189,248,.5);color:#7DD3FC;box-shadow:0 0 32px rgba(56,189,248,.14);}
+.k-em{background:rgba(16,245,160,.11);border:2px solid rgba(16,245,160,.5);color:#4DF7BD;box-shadow:0 0 32px rgba(16,245,160,.14);}
+.k-amber{background:rgba(251,191,36,.11);border:2px solid rgba(251,191,36,.5);color:#FCD34D;box-shadow:0 0 32px rgba(251,191,36,.13);}
+.kicker .k-dot{width:12px;height:12px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;}
+.kicker .step-no{direction:ltr;font-size:24px;font-weight:900;padding:2px 10px;border-radius:8px;background:rgba(255,255,255,.12);color:#E6F1FF;}
+.headline{position:absolute;top:170px;left:44px;right:44px;text-align:center;font-weight:900;font-size:84px;line-height:1.28;color:#F4F8FF;
+  text-shadow:0 4px 34px rgba(0,0,0,.55);letter-spacing:-.5px;}
+.headline.sm{font-size:72px;line-height:1.3;}
+.headline .hl-coral{text-shadow:0 0 38px rgba(255,77,109,.45);}
+.headline .hl-emerald{text-shadow:0 0 38px rgba(16,245,160,.4);}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;}
+
+/* =====================================================================
+   SCENE 1 — HOOK
+   ===================================================================== */
+#s1 .headline{top:168px;font-size:80px;}
+.batt-wrap{position:absolute;left:0;right:0;top:408px;height:640px;display:flex;flex-direction:column;align-items:center;}
+.batt-halo{position:absolute;top:20px;left:50%;width:620px;height:620px;margin-left:-310px;border-radius:50%;pointer-events:none;}
+#s1-halo-em{background:radial-gradient(circle,rgba(16,245,160,.28) 0%,rgba(16,245,160,.07) 42%,transparent 68%);}
+#s1-halo-co{background:radial-gradient(circle,rgba(255,77,109,.34) 0%,rgba(255,77,109,.08) 42%,transparent 68%);opacity:0;}
+.batt-cap{width:112px;height:22px;border-radius:14px 14px 5px 5px;background:linear-gradient(180deg,rgba(196,212,236,.62),rgba(148,163,184,.38));z-index:2;box-shadow:0 0 22px rgba(56,189,248,.2);}
+.batt-shell{position:relative;width:304px;height:540px;border-radius:64px;padding:14px;z-index:3;
+  background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.025) 55%,rgba(255,255,255,.06));
+  border:5px solid rgba(170,192,224,.42);
+  box-shadow:0 0 0 1px rgba(255,255,255,.05) inset, 0 34px 90px rgba(0,0,0,.6), 0 0 80px rgba(16,245,160,.18);}
+.batt-inner{position:relative;width:100%;height:100%;border-radius:48px;overflow:hidden;background:#0A111D;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05), inset 0 14px 28px rgba(0,0,0,.55);}
+.batt-liquid{position:absolute;left:0;right:0;bottom:0;height:100%;}
+#s1-liquid-em{background:linear-gradient(180deg,#7CFFD2 0%,#10F5A0 16%,#0BC485 55%,#09895F 100%);
+  box-shadow:inset 0 4px 14px rgba(255,255,255,.35), 0 0 40px rgba(16,245,160,.4);}
+#s1-liquid-co{background:linear-gradient(180deg,#FF96A8 0%,#FF4D6D 18%,#D92748 60%,#8F1129 100%);opacity:0;
+  box-shadow:inset 0 4px 14px rgba(255,255,255,.35), 0 0 40px rgba(255,77,109,.5);}
+.batt-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.03) 24%,transparent 42%,transparent 68%,rgba(255,255,255,.05) 100%);}
+.batt-lines{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg, transparent 0px, transparent 52px, rgba(4,10,18,.28) 52px, rgba(4,10,18,.28) 55px);opacity:.5;}
+.bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 8px rgba(255,255,255,.55);opacity:0;}
+.batt-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;direction:ltr;
+  font-weight:900;font-size:116px;color:#FFFFFF;text-shadow:0 4px 26px rgba(0,0,0,.55);letter-spacing:-2px;}
+.batt-pct .pct-sign{font-size:60px;margin-left:2px;opacity:.9;font-weight:800;}
+.batt-badge{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;
+  padding:8px 22px;border-radius:999px;background:rgba(9,14,24,.8);border:1.5px solid var(--line);font-size:24px;color:var(--dim);z-index:6;}
+.batt-badge b{color:#B9E9FF;font-weight:800;direction:ltr;}
+.batt-rail{position:absolute;right:calc(50% + 186px);top:34px;height:540px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;direction:ltr;}
+.batt-rail span{font-size:21px;color:rgba(148,163,184,.62);font-weight:700;display:flex;align-items:center;gap:10px;}
+.batt-rail span::after{content:"";width:18px;height:2px;background:rgba(148,163,184,.45);border-radius:2px;}
+.speed-row{position:absolute;left:56px;right:56px;top:1128px;display:flex;gap:24px;}
+.speed-card{flex:1;height:186px;border-radius:28px;padding:20px 26px;background:linear-gradient(165deg,rgba(17,27,45,.92),rgba(10,16,28,.9));
+  border:2px solid var(--line);position:relative;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.42);opacity:0;}
+.speed-card::before{content:"";position:absolute;top:0;bottom:0;right:0;width:8px;border-radius:8px;}
+.sc-em{border-color:rgba(16,245,160,.38);}
+.sc-em::before{background:var(--em);box-shadow:0 0 18px rgba(16,245,160,.8);}
+.sc-co{border-color:rgba(255,77,109,.48);}
+.sc-co::before{background:var(--co);box-shadow:0 0 18px rgba(255,77,109,.85);}
+.sc-top{display:flex;justify-content:space-between;align-items:center;}
+.sc-tag{font-size:27px;font-weight:800;padding:3px 18px;border-radius:999px;}
+.sc-em .sc-tag{color:#2BF7AE;background:rgba(16,245,160,.12);}
+.sc-co .sc-tag{color:#FF8CA0;background:rgba(255,77,109,.14);}
+.sc-ico{width:34px;height:34px;display:flex;align-items:center;justify-content:center;}
+.sc-em .sc-ico{color:#2BF7AE;} .sc-co .sc-ico{color:#FF7189;}
+.sc-main{font-size:51px;font-weight:900;margin-top:10px;letter-spacing:-.5px;line-height:1.25;}
+.sc-em .sc-main{color:#DFF9EF;} .sc-co .sc-main{color:#FFE2E7;}
+.sc-main .arr{font-size:40px;opacity:.75;margin:0 4px;}
+.sc-sub{font-size:26px;color:var(--dim);margin-top:4px;font-weight:600;}
+
+/* =====================================================================
+   SCENE 2 — MYTH / VOLTMETER
+   ===================================================================== */
+#s2 .headline{top:166px;font-size:74px;}
+.strike{position:relative;display:inline-block;color:#C8D4E8;}
+.strike-line{position:absolute;left:0;top:54%;height:7px;width:0;background:var(--co);border-radius:6px;box-shadow:0 0 16px rgba(255,77,109,.8);}
+.gauge-card{position:absolute;left:60px;right:60px;top:384px;height:660px;border-radius:40px;overflow:hidden;
+  background:linear-gradient(168deg,rgba(16,26,44,.92),rgba(8,13,24,.94));border:2px solid rgba(56,189,248,.28);
+  box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07);}
+.gauge-card .card-glow{position:absolute;left:50%;top:58%;width:720px;height:520px;margin-left:-360px;margin-top:-260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(56,189,248,.16),transparent 66%);pointer-events:none;}
+.gc-head{position:absolute;top:26px;left:34px;right:34px;display:flex;justify-content:space-between;align-items:center;z-index:3;}
+.gc-title{font-size:30px;font-weight:800;color:#D8E7FF;}
+.gc-live{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:800;color:#7DD3FC;direction:ltr;letter-spacing:2px;}
+.gc-live i{width:10px;height:10px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy);}
+.gauge-svg{position:absolute;top:70px;left:30px;z-index:2;}
+.gc-readout{position:absolute;left:0;right:0;bottom:44px;display:flex;align-items:baseline;justify-content:center;gap:8px;direction:ltr;z-index:3;}
+#s2-volt{font-size:112px;font-weight:900;letter-spacing:-2px;color:#F2FAFF;text-shadow:0 0 38px rgba(56,189,248,.4);line-height:1;}
+.volt-unit{font-size:46px;font-weight:900;color:var(--cy);}
+.gc-caption{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:25px;color:var(--dim);font-weight:600;z-index:3;}
+.metric-row{position:absolute;left:60px;right:60px;top:1072px;display:flex;gap:24px;}
+.metric{flex:1;height:142px;border-radius:28px;padding:0 24px;display:flex;align-items:center;gap:18px;
+  background:linear-gradient(165deg,rgba(17,27,45,.92),rgba(10,16,28,.9));border:2px solid var(--line);opacity:0;box-shadow:0 14px 36px rgba(0,0,0,.4);}
+.m-em{border-color:rgba(16,245,160,.4);} .m-co{border-color:rgba(255,77,109,.42);}
+.m-ic{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.m-em .m-ic{background:rgba(16,245,160,.13);color:#2BF7AE;box-shadow:0 0 24px rgba(16,245,160,.15);}
+.m-co .m-ic{background:rgba(255,77,109,.13);color:#FF7189;box-shadow:0 0 24px rgba(255,77,109,.15);}
+.m-ic svg{width:38px;height:38px;}
+.m-lab{font-size:26px;color:var(--dim);font-weight:600;}
+.m-val{font-size:48px;font-weight:900;line-height:1.15;}
+.m-em .m-val{color:#2BF7AE;} .m-co .m-val{color:#FF8CA0;}
+.myth-strip{position:absolute;left:120px;right:120px;top:1242px;height:86px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:14px;
+  background:rgba(9,14,25,.78);border:1.5px solid rgba(255,77,109,.28);font-size:30px;font-weight:700;color:#D7E3F8;opacity:0;}
+.myth-strip .ic{width:34px;height:34px;color:#FF7189;flex:0 0 auto;}
+
+/* =====================================================================
+   SCENE 3 — HIDDEN CURVE (hero)
+   ===================================================================== */
+#s3 .headline{top:162px;font-size:78px;}
+.chart-card{position:absolute;left:56px;top:372px;width:968px;height:756px;border-radius:38px;
+  background:linear-gradient(168deg,rgba(15,25,43,.93),rgba(7,12,22,.95));border:2px solid rgba(56,189,248,.26);
+  box-shadow:0 30px 84px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;}
+.chart-card .cc-glow{position:absolute;right:-140px;top:-160px;width:620px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(56,189,248,.16),transparent 68%);pointer-events:none;}
+.chart-svg{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;z-index:2;}
+.ch-head{position:absolute;top:16px;left:34px;right:34px;display:flex;justify-content:space-between;align-items:flex-start;z-index:4;}
+.ch-r,.ch-l{display:flex;flex-direction:column;gap:0;}
+.ch-l{align-items:flex-end;}
+.ch-lab{font-size:24px;color:var(--dim);font-weight:600;}
+.ch-val{font-size:52px;font-weight:900;line-height:1.15;letter-spacing:-1px;color:#F2F7FF;}
+.ch-val.cyan{color:#7DD3FC;}
+#s3-pct{color:#2BF7AE;}
+.tag{position:absolute;display:flex;align-items:center;gap:10px;padding:8px 22px;border-radius:999px;font-weight:800;z-index:5;white-space:nowrap;opacity:0;}
+.tag-flat{left:372px;top:544px;width:350px;justify-content:center;background:rgba(5,20,16,.86);border:2px solid rgba(16,245,160,.55);color:#4DF7BD;font-size:27px;box-shadow:0 0 30px rgba(16,245,160,.16);}
+.tag-flat small{font-family:'Vazirmatn';font-weight:700;font-size:23px;color:#9FE9E2;opacity:.95;}
+.tag-cliff{left:332px;top:842px;width:244px;justify-content:center;background:rgba(28,6,12,.9);border:2px solid rgba(255,77,109,.6);color:#FF8CA0;font-size:29px;box-shadow:0 0 34px rgba(255,77,109,.22);}
+.tag-cliff .ic{width:28px;height:28px;color:#FF7189;}
+.tag-cutoff{left:710px;top:872px;width:274px;justify-content:center;background:rgba(26,8,13,.86);border:1.5px solid rgba(255,77,109,.42);color:#FF9DB0;font-size:24px;padding:6px 16px;opacity:1;}
+.stamp{position:absolute;left:300px;top:912px;padding:12px 34px;border-radius:18px;background:linear-gradient(135deg,#FF4D6D,#E11D48);
+  color:#190309;font-size:50px;font-weight:900;letter-spacing:-.5px;transform:rotate(-4deg);box-shadow:0 16px 46px rgba(255,77,109,.45), 0 0 60px rgba(255,77,109,.35);
+  opacity:0;z-index:6;}
+.cal-grid{position:absolute;left:56px;top:1152px;width:968px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.cal-chip{height:96px;border-radius:24px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(165deg,rgba(17,27,45,.92),rgba(10,16,28,.9));border:1.5px solid var(--line);position:relative;overflow:hidden;opacity:0;}
+.cal-chip::before{content:"";position:absolute;top:0;bottom:0;right:0;width:7px;background:var(--acc);box-shadow:0 0 14px var(--acc);}
+.cc-pct{font-size:44px;font-weight:900;color:#F2F7FF;letter-spacing:-1px;}
+.cc-lab{font-size:24px;color:var(--dim);font-weight:600;margin-right:12px;}
+.cc-val{font-size:40px;font-weight:900;color:var(--acc);letter-spacing:-.5px;}
+
+/* =====================================================================
+   SCENE 4 — WHY GUESSING BREAKS
+   ===================================================================== */
+#s4 .headline{top:162px;font-size:68px;line-height:1.32;}
+.chart-card-sm{position:absolute;left:60px;top:396px;width:960px;height:510px;border-radius:34px;
+  background:linear-gradient(168deg,rgba(15,25,43,.93),rgba(7,12,22,.95));border:2px solid rgba(251,191,36,.25);
+  box-shadow:0 26px 70px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;}
+.legend{position:absolute;top:16px;left:30px;right:30px;display:flex;justify-content:space-between;align-items:center;z-index:4;}
+.lg{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;color:var(--dim);}
+.lg i{width:26px;height:6px;border-radius:4px;display:inline-block;}
+.lg-normal i{background:#38BDF8;opacity:.55;} .lg-normal{opacity:.75;}
+.lg-cold i{background:linear-gradient(90deg,#FF4D6D,#FBBF24);box-shadow:0 0 12px rgba(255,77,109,.6);} .lg-cold{color:#FFB3C0;}
+.tag-s4{left:206px;top:492px;width:216px;justify-content:center;background:rgba(28,6,12,.9);border:1.5px solid rgba(255,77,109,.55);color:#FF8CA0;font-size:24px;padding:6px 16px;}
+.tag-s4cut{left:268px;top:770px;width:208px;justify-content:center;background:rgba(28,8,13,.9);border:1.5px solid rgba(255,77,109,.5);color:#FF9DB0;font-size:23px;padding:6px 14px;}
+.phone-card{position:absolute;left:60px;top:942px;width:960px;height:380px;border-radius:34px;overflow:hidden;
+  background:linear-gradient(168deg,rgba(15,25,43,.93),rgba(7,12,22,.95));border:2px solid rgba(56,189,248,.24);
+  box-shadow:0 24px 64px rgba(0,0,0,.5);display:flex;flex-direction:row;align-items:center;}
+.pc-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:2;}
+.pc-phone{width:492px;gap:6px;}
+.pc-chip{flex:1;gap:12px;}
+.pc-div{width:2px;height:280px;background:linear-gradient(180deg,transparent,rgba(148,163,184,.28),transparent);}
+.pc-label{font-size:24px;color:var(--dim);font-weight:600;}
+.pc-batt{display:flex;align-items:center;direction:ltr;}
+.pc-batt-shell{width:198px;height:78px;border-radius:22px;border:4px solid rgba(148,163,184,.42);padding:7px;background:#0A111D;}
+.pc-batt-fill{height:100%;width:12%;border-radius:12px;background:linear-gradient(90deg,#FBBF24,#F59E0B);box-shadow:0 0 20px rgba(251,191,36,.5);}
+.pc-batt-nub{width:14px;height:34px;border-radius:5px;background:rgba(148,163,184,.42);margin-left:5px;}
+.pc-pct{direction:ltr;display:flex;align-items:baseline;gap:2px;font-weight:900;font-size:104px;line-height:1;color:#FBBF24;letter-spacing:-2px;text-shadow:0 0 36px rgba(251,191,36,.35);}
+.pc-pct .pc-sign{font-size:52px;font-weight:800;}
+.pc-status{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;}
+.pc-st-title{font-size:27px;font-weight:800;color:#D8E7FF;}
+.pc-st-sub{font-size:25px;color:#7DD3FC;font-weight:600;display:flex;align-items:center;gap:2px;}
+.tdot{font-style:normal;animation:none;display:inline-block;color:#7DD3FC;font-weight:900;}
+.radar{position:relative;width:146px;height:146px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.14),rgba(5,10,18,.7));
+  border:2px solid rgba(56,189,248,.45);box-shadow:0 0 34px rgba(56,189,248,.2), inset 0 0 24px rgba(56,189,248,.12);}
+.radar-sweep{position:absolute;inset:2px;border-radius:50%;background:conic-gradient(from 0deg, rgba(56,189,248,.68) 0deg, rgba(56,189,248,.22) 44deg, rgba(56,189,248,0) 96deg);}
+.radar-ring{position:absolute;inset:18px;border-radius:50%;border:1.5px dashed rgba(56,189,248,.4);}
+.radar-chip{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:16px;background:rgba(7,16,30,.92);
+  border:2px solid rgba(56,189,248,.65);display:flex;align-items:center;justify-content:center;color:#7DD3FC;box-shadow:0 0 22px rgba(56,189,248,.35);}
+.radar-chip svg{width:34px;height:34px;}
+.blackout{position:absolute;inset:0;z-index:9;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:radial-gradient(circle at 50% 42%, #2A0910 0%, #12040A 62%, #070306 100%);border:2px solid rgba(255,77,109,.7);border-radius:32px;}
+.bo-flash{position:absolute;inset:0;background:#FF4D6D;opacity:0;pointer-events:none;}
+.bo-ic{width:74px;height:74px;color:#FF7189;filter:drop-shadow(0 0 18px rgba(255,77,109,.7));}
+.bo-title{font-size:92px;font-weight:900;color:#FF7189;letter-spacing:-1px;line-height:1.1;text-shadow:0 0 44px rgba(255,77,109,.55);}
+.bo-sub{font-size:31px;font-weight:700;color:#FFD3DA;opacity:0;}
+.bo-sub .en{color:#FFB3C0;}
+
+/* =====================================================================
+   SCENE 5 — TAKEAWAY
+   ===================================================================== */
+#s5 .headline{top:162px;font-size:76px;}
+.batt-card{position:absolute;left:60px;top:410px;width:960px;height:340px;border-radius:34px;
+  background:linear-gradient(168deg,rgba(14,28,36,.93),rgba(7,13,20,.95));border:2px solid rgba(16,245,160,.28);
+  box-shadow:0 26px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);}
+.bc-top{position:absolute;top:20px;left:30px;right:30px;display:flex;justify-content:space-between;align-items:center;}
+.bc-title{font-size:28px;font-weight:800;color:#2BF7AE;display:flex;align-items:center;gap:10px;}
+.bc-title .ic{width:30px;height:30px;}
+.bc-sub{font-size:25px;color:var(--dim);font-weight:600;}
+.bar-shell{position:absolute;left:70px;top:112px;width:800px;height:164px;border-radius:42px;border:5px solid rgba(170,192,224,.4);
+  background:#081019;overflow:hidden;box-shadow:inset 0 10px 24px rgba(0,0,0,.6), 0 0 44px rgba(16,245,160,.08);}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;width:20%;background:linear-gradient(180deg,#8CFFD8 0%,#10F5A0 20%,#0DC98A 62%,#0A8F63 100%);
+  box-shadow:inset 0 3px 12px rgba(255,255,255,.3), inset 0 -10px 22px rgba(0,40,28,.28), 0 0 30px rgba(16,245,160,.4);}
+.bar-zone{position:absolute;top:0;bottom:0;pointer-events:none;}
+.z-safe{left:20%;width:60%;background:rgba(16,245,160,.07);border-left:2px dashed rgba(16,245,160,.75);border-right:2px dashed rgba(16,245,160,.75);box-shadow:0 0 26px rgba(16,245,160,.14) inset;}
+.z-danger-low{left:0;width:20%;background:repeating-linear-gradient(-45deg, rgba(255,77,109,.34) 0px, rgba(255,77,109,.34) 9px, transparent 9px, transparent 20px);}
+.z-danger-high{right:0;width:20%;background:repeating-linear-gradient(-45deg, rgba(251,191,36,.26) 0px, rgba(251,191,36,.26) 9px, transparent 9px, transparent 20px);}
+.bar-nub{position:absolute;left:874px;top:162px;width:20px;height:64px;border-radius:6px;background:rgba(170,192,224,.4);}
+.bar-label{position:absolute;left:50%;top:164px;transform:translateX(-50%);padding:6px 24px;border-radius:999px;background:rgba(5,14,12,.85);
+  border:2px solid rgba(16,245,160,.55);color:#4DF7BD;font-size:28px;font-weight:800;white-space:nowrap;box-shadow:0 0 24px rgba(16,245,160,.18);}
+.bar-scale{position:absolute;left:70px;right:90px;top:290px;height:40px;}
+.sc-mark{position:absolute;top:0;transform:translateX(-50%);font-size:26px;font-weight:800;color:var(--dim);direction:ltr;white-space:nowrap;}
+.sc-mark.hi{color:#2BF7AE;background:rgba(16,245,160,.12);border:1.5px solid rgba(16,245,160,.45);border-radius:999px;padding:2px 16px;top:-8px;box-shadow:0 0 18px rgba(16,245,160,.18);opacity:0;}
+.warn-row{position:absolute;left:60px;right:60px;top:780px;display:flex;gap:24px;}
+.warn-card{flex:1;height:190px;border-radius:28px;padding:20px 24px;position:relative;overflow:hidden;opacity:0;
+  background:linear-gradient(165deg,rgba(17,27,45,.92),rgba(10,16,28,.9));border:2px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.42);}
+.w-co{border-color:rgba(255,77,109,.45);} .w-am{border-color:rgba(251,191,36,.45);}
+.warn-card .w-top{display:flex;justify-content:space-between;align-items:center;}
+.w-big{font-size:46px;font-weight:900;letter-spacing:-.5px;line-height:1.15;}
+.w-co .w-big{color:#FF8CA0;} .w-am .w-big{color:#FCD34D;}
+.w-sub{font-size:27px;color:#C8D4E8;font-weight:600;margin-top:10px;}
+.w-ic{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;}
+.w-co .w-ic{background:rgba(255,77,109,.13);color:#FF7189;} .w-am .w-ic{background:rgba(251,191,36,.12);color:#FCD34D;}
+.w-ic svg{width:34px;height:34px;}
+.w-cross{position:absolute;left:22px;bottom:14px;font-size:23px;font-weight:800;color:#FF9DB0;direction:ltr;background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.4);border-radius:10px;padding:2px 12px;}
+.w-am .w-cross{color:#FCD34D;background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.4);}
+.w-cross::after{content:"";position:absolute;left:6px;right:6px;top:50%;height:2.5px;background:currentColor;transform:rotate(-12deg);}
+.benefit-card{position:absolute;left:60px;right:60px;top:1000px;height:232px;border-radius:30px;padding:10px 34px;display:flex;flex-direction:column;justify-content:center;gap:8px;
+  background:linear-gradient(165deg,rgba(14,28,36,.9),rgba(7,13,20,.92));border:2px solid rgba(16,245,160,.28);opacity:0;box-shadow:0 18px 46px rgba(0,0,0,.44);}
+.ben-row{display:flex;align-items:center;gap:18px;height:88px;}
+.ben-check{width:52px;height:52px;border-radius:50%;background:rgba(16,245,160,.14);border:2px solid rgba(16,245,160,.65);display:flex;align-items:center;justify-content:center;color:#2BF7AE;flex:0 0 auto;box-shadow:0 0 22px rgba(16,245,160,.22);}
+.ben-check svg{width:28px;height:28px;}
+.ben-txt{font-size:38px;font-weight:800;color:#E8F6F1;}
+.save-pill{position:absolute;left:50%;transform:translateX(-50%);top:1272px;height:78px;padding:0 34px;border-radius:999px;display:flex;align-items:center;gap:12px;
+  background:rgba(8,14,24,.82);border:1.5px solid rgba(148,178,220,.34);font-size:32px;font-weight:700;color:#C8D8F0;opacity:0;white-space:nowrap;}
+.save-pill svg{width:30px;height:30px;color:#7DD3FC;}
+
+/* =====================================================================
+   SCENE 6 — CTA / LOOP
+   ===================================================================== */
+#s6 .headline{top:164px;font-size:78px;}
+.poll-grid{position:absolute;left:60px;right:60px;top:436px;display:grid;grid-template-columns:1fr 1fr;gap:26px 36px;}
+.poll-card{height:160px;border-radius:28px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;overflow:hidden;opacity:0;
+  background:linear-gradient(165deg,rgba(17,27,45,.92),rgba(10,16,28,.9));border:2px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.42);}
+.p-radio{width:38px;height:38px;border-radius:50%;border:3px solid rgba(148,163,184,.55);flex:0 0 auto;position:relative;}
+.p-radio i{position:absolute;inset:6px;border-radius:50%;background:#FF4D6D;box-shadow:0 0 14px #FF4D6D;opacity:0;}
+.p-batt{width:62px;height:34px;border-radius:8px;border:2.5px solid rgba(148,163,184,.55);padding:3px;direction:ltr;flex:0 0 auto;position:relative;}
+.p-batt::after{content:"";position:absolute;right:-7px;top:9px;width:5px;height:12px;border-radius:2px;background:rgba(148,163,184,.55);}
+.p-batt i{display:block;height:100%;border-radius:4px;}
+.p-txt{font-size:39px;font-weight:800;color:#EAF2FF;white-space:nowrap;}
+.poll-card.sel{border-color:rgba(255,77,109,.75);background:linear-gradient(165deg,rgba(46,12,20,.95),rgba(20,7,12,.94));box-shadow:0 0 44px rgba(255,77,109,.25);}
+.poll-card.sel .p-radio{border-color:#FF7189;}
+.poll-card.sel .p-txt{color:#FFC2CC;}
+.ripple{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid #FF7189;opacity:0;pointer-events:none;}
+.cta-btn{position:absolute;left:110px;right:110px;top:836px;height:154px;border-radius:46px;display:flex;align-items:center;justify-content:center;gap:20px;
+  background:linear-gradient(135deg,#10F5A0 0%,#3CE7C8 45%,#38BDF8 100%);color:#03141C;font-size:54px;font-weight:900;letter-spacing:-.5px;
+  box-shadow:0 22px 60px rgba(16,245,160,.32), 0 0 70px rgba(56,189,248,.22), inset 0 2px 0 rgba(255,255,255,.55);opacity:0;z-index:5;}
+.cta-btn svg{width:52px;height:52px;stroke-width:2.4;}
+.cta-bubble{position:absolute;right:124px;top:800px;padding:8px 16px;border-radius:18px 18px 4px 18px;background:#EAF2FF;color:#0B1424;
+  display:flex;gap:5px;align-items:center;z-index:6;opacity:0;box-shadow:0 10px 26px rgba(0,0,0,.4);}
+.cta-bubble i{width:9px;height:9px;border-radius:50%;background:#0B1424;display:block;}
+.share-card{position:absolute;left:60px;right:60px;top:1024px;height:152px;border-radius:30px;padding:0 30px;display:flex;align-items:center;gap:20px;
+  background:linear-gradient(165deg,rgba(17,27,45,.92),rgba(10,16,28,.9));border:2px solid rgba(56,189,248,.34);opacity:0;box-shadow:0 16px 44px rgba(0,0,0,.42);}
+.share-ic{width:74px;height:74px;border-radius:22px;background:rgba(56,189,248,.13);display:flex;align-items:center;justify-content:center;color:#7DD3FC;flex:0 0 auto;box-shadow:0 0 28px rgba(56,189,248,.2);}
+.share-ic svg{width:40px;height:40px;}
+.share-txt{font-size:35px;font-weight:700;color:#E6F0FF;line-height:1.45;text-wrap:balance;}
+.share-txt b{color:#FCD34D;font-weight:900;}
+.loop-hint{position:absolute;left:50%;transform:translateX(-50%);top:1228px;display:flex;align-items:center;gap:12px;font-size:28px;font-weight:600;color:rgba(148,163,184,.85);opacity:0;white-space:nowrap;}
+.loop-hint svg{width:30px;height:30px;}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 2 L4.5 13.5 H10.5 L9.5 22 L19.5 10 H13.2 Z"/></symbol>
+    <symbol id="ic-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 10.5 V13.5"/><path d="M5.5 10.5 V13.5"/></symbol>
+    <symbol id="ic-snow" viewBox="0 0 24 24"><path d="M12 2 V22 M3.3 7 L20.7 17 M20.7 7 L3.3 17"/><path d="M9.5 3.5 L12 6 L14.5 3.5 M9.5 20.5 L12 18 L14.5 20.5"/><path d="M3.8 10.2 L7.2 9.7 L6.7 6.3 M17.3 17.7 L16.8 14.3 L20.2 13.8 M20.2 10.2 L16.8 9.7 L17.3 6.3 M6.7 17.7 L7.2 14.3 L3.8 13.8"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M4.5 12.5 L10 18 L19.5 6.5"/></symbol>
+    <symbol id="ic-comment" viewBox="0 0 24 24"><path d="M3.5 5.5 a2.5 2.5 0 0 1 2.5 -2.5 h12 a2.5 2.5 0 0 1 2.5 2.5 v8 a2.5 2.5 0 0 1 -2.5 2.5 h-7 l-5 4 v-4 h-.5 a2.5 2.5 0 0 1 -2.5 -2.5 z"/><path d="M8 9 h8 M8 12.5 h5"/></symbol>
+    <symbol id="ic-send" viewBox="0 0 24 24"><path d="M21.5 2.5 L10.8 13.2 M21.5 2.5 L15 21.5 L10.8 13.2 L2.5 9 Z"/></symbol>
+    <symbol id="ic-bookmark" viewBox="0 0 24 24"><path d="M6.5 3 H17.5 V21 L12 16.8 L6.5 21 Z"/></symbol>
+    <symbol id="ic-power" viewBox="0 0 24 24"><path d="M12 2.5 V11"/><path d="M6.6 6.3 a8 8 0 1 0 10.8 0"/></symbol>
+    <symbol id="ic-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3 V6.5 M14.5 3 V6.5 M9.5 17.5 V21 M14.5 17.5 V21 M3 9.5 H6.5 M3 14.5 H6.5 M17.5 9.5 H21 M17.5 14.5 H21"/></symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24"><path d="M5 5 L19 19 M19 5 L5 19"/></symbol>
+    <symbol id="ic-down" viewBox="0 0 24 24"><path d="M12 4 V20 M5.5 13.5 L12 20 L18.5 13.5"/></symbol>
+    <symbol id="ic-up" viewBox="0 0 24 24"><path d="M12 20 V4 M5.5 10.5 L12 4 L18.5 10.5"/></symbol>
+    <symbol id="ic-loop" viewBox="0 0 24 24"><path d="M20 12 a8 8 0 1 1 -2.4 -5.7"/><path d="M20 4 V9 H15"/></symbol>
+  </defs>
+</svg>
+
+<div id="stage" data-composition-id="exp-tech-battery-myth-01" data-start="0" data-width="1080" data-height="1920" data-duration="49.86">
+  <div id="bg">
+    <div class="glow glow-em"></div>
+    <div class="glow glow-cy"></div>
+    <div class="glow glow-co"></div>
+    <div id="dots"></div>
+    <svg id="rings" viewBox="0 0 1500 1500">
+      <circle cx="750" cy="750" r="600" fill="none" stroke="rgba(56,189,248,.22)" stroke-width="2" stroke-dasharray="14 26"/>
+      <circle cx="750" cy="750" r="470" fill="none" stroke="rgba(16,245,160,.18)" stroke-width="2" stroke-dasharray="4 22"/>
+      <circle cx="750" cy="750" r="700" fill="none" stroke="rgba(148,163,184,.15)" stroke-width="1.5"/>
+    </svg>
+    <i class="pt" style="left:1000px;top:428px;width:5px;height:5px;background:#FF4D6D;"></i>
+<i class="pt" style="left:104px;top:1217px;width:3px;height:3px;background:#10F5A0;"></i>
+<i class="pt" style="left:626px;top:238px;width:5px;height:5px;background:#8FA3C4;"></i>
+<i class="pt" style="left:68px;top:296px;width:4px;height:4px;background:#FF4D6D;"></i>
+<i class="pt" style="left:101px;top:612px;width:6px;height:6px;background:#10F5A0;"></i>
+<i class="pt" style="left:90px;top:1278px;width:6px;height:6px;background:#10F5A0;"></i>
+<i class="pt" style="left:675px;top:1404px;width:4px;height:4px;background:#8FA3C4;"></i>
+<i class="pt" style="left:620px;top:1319px;width:3px;height:3px;background:#FF4D6D;"></i>
+<i class="pt" style="left:1029px;top:572px;width:3px;height:3px;background:#10F5A0;"></i>
+<i class="pt" style="left:326px;top:978px;width:4px;height:4px;background:#38BDF8;"></i>
+<i class="pt" style="left:614px;top:751px;width:3px;height:3px;background:#8FA3C4;"></i>
+<i class="pt" style="left:135px;top:1311px;width:4px;height:4px;background:#8FA3C4;"></i>
+<i class="pt" style="left:411px;top:319px;width:4px;height:4px;background:#8FA3C4;"></i>
+<i class="pt" style="left:607px;top:242px;width:3px;height:3px;background:#8FA3C4;"></i>
+<i class="pt" style="left:538px;top:1513px;width:4px;height:4px;background:#8FA3C4;"></i>
+<i class="pt" style="left:825px;top:763px;width:6px;height:6px;background:#FF4D6D;"></i>
+    <div id="vignette"></div>
+    <div id="scan"></div>
+  </div>
+
+  <div id="camera-rig">
+
+    <!-- ============================== SCENE 1 ============================== -->
+    <section class="scene" id="s1">
+      <div class="s-inner">
+        <div class="kicker k-coral"><span class="k-dot"></span> راز پنهان باتری گوشی</div>
+        <h1 class="headline">چرا <span class="hl-coral">۱۰٪</span> آخر باتری<br>سریع‌تر تموم می‌شه؟</h1>
+
+        <div class="batt-wrap">
+          <div class="batt-halo" id="s1-halo-em"></div>
+          <div class="batt-halo" id="s1-halo-co"></div>
+          <div class="batt-rail">
+            <span>100%</span><span>80%</span><span>60%</span><span>40%</span><span>20%</span><span>0%</span>
+          </div>
+          <div class="batt-cap"></div>
+          <div class="batt-shell" id="s1-shell">
+            <div class="batt-inner">
+              <div class="batt-liquid" id="s1-liquid-em"></div>
+              <div class="batt-liquid" id="s1-liquid-co"></div>
+              <div class="batt-lines"></div>
+              <div class="batt-sheen"></div>
+              <i class="bub" style="left:56px;bottom:30px;width:14px;height:14px;"></i>
+              <i class="bub" style="left:110px;bottom:90px;width:9px;height:9px;"></i>
+              <i class="bub" style="left:190px;bottom:44px;width:16px;height:16px;"></i>
+              <i class="bub" style="left:228px;bottom:120px;width:10px;height:10px;"></i>
+              <i class="bub" style="left:150px;bottom:160px;width:7px;height:7px;"></i>
+              <i class="bub" style="left:80px;bottom:200px;width:11px;height:11px;"></i>
+            </div>
+            <div class="batt-pct"><span id="s1-pct">۱۰۰</span><span class="pct-sign">٪</span></div>
+          </div>
+          <div class="batt-badge"><span>سلول</span><span class="ltr">Li-ion · 3.7V · 5000mAh</span></div>
+        </div>
+
+        <div class="speed-row">
+          <div class="speed-card sc-em" id="s1-card-slow">
+            <div class="sc-top"><span class="sc-tag">آروم</span><span class="sc-ico"><svg class="ic" style="width:30px;height:30px;"><use href="#ic-down"/></svg></span></div>
+            <div class="sc-main ltr">100% → 20%</div>
+            <div class="sc-sub">افت قابل پیش‌بینی</div>
+          </div>
+          <div class="speed-card sc-co" id="s1-card-fast">
+            <div class="sc-top"><span class="sc-tag">یهویی!</span><span class="sc-ico"><svg class="ic" style="width:32px;height:32px;"><use href="#ic-bolt"/></svg></span></div>
+            <div class="sc-main ltr">10% → 1%</div>
+            <div class="sc-sub">غیب می‌شه!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SCENE 2 ============================== -->
+    <section class="scene" id="s2">
+      <div class="s-inner">
+        <div class="kicker k-cyan"><span class="step-no">01</span> واحد واقعی</div>
+        <h2 class="headline sm">گوشی <span class="strike">درصد<i class="strike-line"></i></span> واقعی رو<br>اندازه نمی‌گیره!</h2>
+
+        <div class="gauge-card" id="s2-gaugecard">
+          <div class="card-glow"></div>
+          <div class="gc-head"><span class="gc-title">ولت‌متر سلول</span><span class="gc-live"><i></i> LIVE</span></div>
+          <svg class="gauge-svg" width="900" height="520" viewBox="0 0 900 520">
+            <defs>
+              <linearGradient id="g2grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#10F5A0"/><stop offset="1" stop-color="#38BDF8"/>
+              </linearGradient>
+              <filter id="g2glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- base arc -->
+            <path d="M 185 390 A 265 265 0 0 1 715 390" fill="none" stroke="#16243A" stroke-width="40" stroke-linecap="round"/>
+            <!-- colored zones: 3.2-3.5 coral, 3.5-3.7 amber, 3.7-4.2 em-cyan -->
+            <path d="M 185 390 A 265 265 0 0 1 294.2 175.6" fill="none" stroke="#FF4D6D" stroke-width="18" stroke-linecap="round" opacity="0.85"/>
+            <path d="M 294.2 175.6 A 265 265 0 0 1 450 125" fill="none" stroke="#FBBF24" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+            <path d="M 450 125 A 265 265 0 0 1 715 390" fill="none" stroke="url(#g2grad)" stroke-width="18" stroke-linecap="round" filter="url(#g2glow)"/>
+            <!-- ticks every 0.1V -->
+            <g id="s2-ticks"></g>
+            <text x="114" y="434" text-anchor="middle" font-size="30" font-weight="700" fill="#FF8CA0" direction="ltr">3.2V</text>
+            <text x="786" y="434" text-anchor="middle" font-size="30" font-weight="700" fill="#4DF7BD" direction="ltr">4.2V</text>
+            <!-- needle group: drawn pointing right (4.2V); rotated to -(v-3.2)*180 -->
+            <g id="s2-needle" transform="rotate(0 450 390)">
+              <line x1="450" y1="390" x2="672" y2="390" stroke="#F2FAFF" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="672" cy="390" r="11" fill="#38BDF8"/>
+            </g>
+            <circle cx="450" cy="390" r="28" fill="#0B1626" stroke="#38BDF8" stroke-width="5"/>
+            <circle cx="450" cy="390" r="10" fill="#7DD3FC"/>
+          </svg>
+          <div class="gc-readout"><span id="s2-volt">4.20</span><span class="volt-unit">V</span></div>
+          <div class="gc-caption">این تنها عددیه که تراشه می‌بینه</div>
+        </div>
+
+        <div class="metric-row">
+          <div class="metric m-em" id="s2-m-full">
+            <span class="m-ic"><svg class="ic"><use href="#ic-battery"/></svg></span>
+            <div><div class="m-lab">باتری پر</div><div class="m-val ltr">4.20V</div></div>
+          </div>
+          <div class="metric m-co" id="s2-m-empty">
+            <span class="m-ic"><svg class="ic"><use href="#ic-battery"/></svg></span>
+            <div><div class="m-lab">باتری خالی</div><div class="m-val ltr">3.20V</div></div>
+          </div>
+        </div>
+
+        <div class="myth-strip" id="s2-myth">
+          <svg class="ic"><use href="#ic-x"/></svg>
+          <span>«درصد» فقط یک ترجمه‌ی حدسی از ولتاژه</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SCENE 3 ============================== -->
+    <section class="scene" id="s3">
+      <div class="s-inner">
+        <div class="kicker k-cyan"><span class="step-no">02</span> منحنی تخلیه</div>
+        <h2 class="headline">راز، توی این <span class="hl-cyan">منحنیه!</span></h2>
+
+        <div class="chart-card" id="s3-card">
+          <div class="cc-glow"></div>
+          <div class="ch-head">
+            <div class="ch-r"><span class="ch-lab">شارژ باتری</span><span class="ch-val" id="s3-pct">۱۰۰٪</span></div>
+            <div class="ch-l"><span class="ch-lab">ولتاژ سلول</span><span class="ch-val cyan ltr" id="s3-volt">4.20V</span></div>
+          </div>
+        </div>
+
+        <svg class="chart-svg" viewBox="0 0 1080 1920">
+          <defs>
+            <linearGradient id="s3grad" x1="944" y1="0" x2="150" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#10F5A0"/>
+              <stop offset="0.24" stop-color="#10F5A0"/>
+              <stop offset="0.54" stop-color="#38BDF8"/>
+              <stop offset="0.77" stop-color="#38BDF8"/>
+              <stop offset="0.88" stop-color="#FBBF24"/>
+              <stop offset="1" stop-color="#FF4D6D"/>
+            </linearGradient>
+            <linearGradient id="s3area" x1="0" y1="505" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#38BDF8" stop-opacity="0.28"/>
+              <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="s3hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <rect width="14" height="14" fill="rgba(255,77,109,0.06)"/>
+              <line x1="0" y1="0" x2="0" y2="14" stroke="rgba(255,77,109,0.32)" stroke-width="3"/>
+            </pattern>
+            <filter id="s3glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="6" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <clipPath id="s3areaclip"><rect id="s3-cliprect" x="944" y="505" width="0" height="495"/></clipPath>
+          </defs>
+          <g id="s3-grid"><line x1="150" y1="841.6" x2="944" y2="841.6" stroke="rgba(148,163,184,0.13)" stroke-width="1.5"/>
+<text x="136" y="849.6" text-anchor="end" font-size="22" fill="#7F90AA" direction="ltr">3.4V</text>
+<line x1="150" y1="762.4" x2="944" y2="762.4" stroke="rgba(148,163,184,0.13)" stroke-width="1.5"/>
+<text x="136" y="770.4" text-anchor="end" font-size="22" fill="#7F90AA" direction="ltr">3.6V</text>
+<line x1="150" y1="683.2" x2="944" y2="683.2" stroke="rgba(148,163,184,0.13)" stroke-width="1.5"/>
+<text x="136" y="691.2" text-anchor="end" font-size="22" fill="#7F90AA" direction="ltr">3.8V</text>
+<line x1="150" y1="604.0" x2="944" y2="604.0" stroke="rgba(148,163,184,0.13)" stroke-width="1.5"/>
+<text x="136" y="612.0" text-anchor="end" font-size="22" fill="#7F90AA" direction="ltr">4.0V</text>
+<line x1="150" y1="524.8" x2="944" y2="524.8" stroke="rgba(148,163,184,0.13)" stroke-width="1.5"/>
+<text x="136" y="532.8" text-anchor="end" font-size="22" fill="#7F90AA" direction="ltr">4.2V</text>
+<line x1="150.0" y1="505" x2="150.0" y2="1000" stroke="rgba(148,163,184,0.09)" stroke-width="1.5"/>
+<text x="150.0" y="1042" text-anchor="middle" font-size="24" fill="#7F90AA" direction="ltr">0%</text>
+<line x1="308.8" y1="505" x2="308.8" y2="1000" stroke="rgba(148,163,184,0.09)" stroke-width="1.5"/>
+<text x="308.8" y="1042" text-anchor="middle" font-size="24" fill="#7F90AA" direction="ltr">20%</text>
+<line x1="467.6" y1="505" x2="467.6" y2="1000" stroke="rgba(148,163,184,0.09)" stroke-width="1.5"/>
+<text x="467.6" y="1042" text-anchor="middle" font-size="24" fill="#7F90AA" direction="ltr">40%</text>
+<line x1="626.4" y1="505" x2="626.4" y2="1000" stroke="rgba(148,163,184,0.09)" stroke-width="1.5"/>
+<text x="626.4" y="1042" text-anchor="middle" font-size="24" fill="#7F90AA" direction="ltr">60%</text>
+<line x1="785.2" y1="505" x2="785.2" y2="1000" stroke="rgba(148,163,184,0.09)" stroke-width="1.5"/>
+<text x="785.2" y="1042" text-anchor="middle" font-size="24" fill="#7F90AA" direction="ltr">80%</text>
+<line x1="944.0" y1="505" x2="944.0" y2="1000" stroke="rgba(148,163,184,0.09)" stroke-width="1.5"/>
+<text x="944.0" y="1042" text-anchor="middle" font-size="24" fill="#7F90AA" direction="ltr">100%</text>
+<line x1="150" y1="920.8" x2="944" y2="920.8" stroke="#FF4D6D" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="10 10"/>
+<text x="547.0" y="1082" text-anchor="middle" font-size="26" fill="#7F90AA">درصد باتری</text></g>
+          <rect id="s3-band-flat" x="308.8" y="505" width="476.4" height="495" rx="12"
+                fill="rgba(16,245,160,0.065)" stroke="rgba(16,245,160,0.42)" stroke-width="2" stroke-dasharray="9 9" opacity="0"/>
+          <rect id="s3-band-cliff" x="150" y="505" width="119.1" height="495" rx="10"
+                fill="url(#s3hatch)" stroke="rgba(255,77,109,0.55)" stroke-width="2" opacity="0"/>
+          <path id="s3-area" d="M 944.00 524.80 L 940.03 535.24 L 936.06 546.04 L 932.09 556.11 L 928.12 564.40 L 924.15 570.89 L 920.18 576.52 L 916.21 581.55 L 912.24 586.30 L 908.27 591.04 L 904.30 596.08 L 900.33 601.56 L 896.36 607.27 L 892.39 612.99 L 888.42 618.47 L 884.45 623.47 L 880.48 627.76 L 876.51 631.47 L 872.54 634.92 L 868.57 638.12 L 864.60 641.12 L 860.63 643.93 L 856.66 646.58 L 852.69 649.10 L 848.72 651.52 L 844.75 653.83 L 840.78 656.03 L 836.81 658.12 L 832.84 660.12 L 828.87 662.03 L 824.90 663.87 L 820.93 665.64 L 816.96 667.36 L 812.99 669.13 L 809.02 670.98 L 805.05 672.83 L 801.08 674.60 L 797.11 676.21 L 793.14 677.58 L 789.17 678.61 L 785.20 679.24 L 781.23 679.61 L 777.26 679.95 L 773.29 680.26 L 769.32 680.53 L 765.35 680.78 L 761.38 681.00 L 757.41 681.20 L 753.44 681.38 L 749.47 681.55 L 745.50 681.71 L 741.53 681.85 L 737.56 681.99 L 733.59 682.12 L 729.62 682.26 L 725.65 682.39 L 721.68 682.53 L 717.71 682.68 L 713.74 682.84 L 709.77 683.01 L 705.80 683.20 L 701.83 683.41 L 697.86 683.63 L 693.89 683.87 L 689.92 684.12 L 685.95 684.38 L 681.98 684.64 L 678.01 684.90 L 674.04 685.16 L 670.07 685.42 L 666.10 685.68 L 662.13 685.92 L 658.16 686.15 L 654.19 686.36 L 650.22 686.55 L 646.25 686.73 L 642.28 686.87 L 638.31 687.00 L 634.34 687.08 L 630.37 687.14 L 626.40 687.16 L 622.43 687.16 L 618.46 687.16 L 614.49 687.16 L 610.52 687.16 L 606.55 687.16 L 602.58 687.16 L 598.61 687.16 L 594.64 687.16 L 590.67 687.16 L 586.70 687.16 L 582.73 687.16 L 578.76 687.16 L 574.79 687.16 L 570.82 687.16 L 566.85 687.16 L 562.88 687.16 L 558.91 687.16 L 554.94 687.16 L 550.97 687.16 L 547.00 687.16 L 543.03 687.20 L 539.06 687.31 L 535.09 687.49 L 531.12 687.73 L 527.15 688.03 L 523.18 688.37 L 519.21 688.76 L 515.24 689.19 L 511.27 689.65 L 507.30 690.13 L 503.33 690.63 L 499.36 691.15 L 495.39 691.68 L 491.42 692.21 L 487.45 692.73 L 483.48 693.24 L 479.51 693.74 L 475.54 694.22 L 471.57 694.67 L 467.60 695.08 L 463.63 695.48 L 459.66 695.87 L 455.69 696.27 L 451.72 696.66 L 447.75 697.06 L 443.78 697.46 L 439.81 697.85 L 435.84 698.25 L 431.87 698.64 L 427.90 699.04 L 423.93 699.44 L 419.96 699.83 L 415.99 700.23 L 412.02 700.62 L 408.05 701.02 L 404.08 701.42 L 400.11 701.81 L 396.14 702.21 L 392.17 702.60 L 388.20 703.00 L 384.23 703.38 L 380.26 703.73 L 376.29 704.06 L 372.32 704.39 L 368.35 704.73 L 364.38 705.09 L 360.41 705.48 L 356.44 705.91 L 352.47 706.40 L 348.50 706.96 L 344.53 707.62 L 340.56 708.41 L 336.59 709.33 L 332.62 710.37 L 328.65 711.53 L 324.68 712.79 L 320.71 714.16 L 316.74 715.63 L 312.77 717.19 L 308.80 718.84 L 304.83 720.70 L 300.86 722.89 L 296.89 725.39 L 292.92 728.20 L 288.95 731.30 L 284.98 734.68 L 281.01 738.85 L 277.04 743.94 L 273.07 749.35 L 269.10 754.48 L 265.13 759.19 L 261.16 763.80 L 257.19 768.34 L 253.22 772.88 L 249.25 777.49 L 245.28 782.20 L 241.31 786.98 L 237.34 791.81 L 233.37 796.79 L 229.40 802.00 L 225.43 807.50 L 221.46 813.23 L 217.49 819.16 L 213.52 825.23 L 209.55 831.40 L 205.58 837.64 L 201.61 843.97 L 197.64 850.45 L 193.67 857.05 L 189.70 863.73 L 185.73 870.47 L 181.76 877.24 L 177.79 883.98 L 173.82 890.76 L 169.85 897.71 L 165.88 904.96 L 161.91 911.91 L 157.94 920.80 L 153.97 938.48 L 150.00 960.40 L 150.00 1000 L 944.00 1000 Z" fill="url(#s3area)" clip-path="url(#s3areaclip)" opacity="0"/>
+          <path id="s3-curve" d="M 944.00 524.80 L 940.03 535.24 L 936.06 546.04 L 932.09 556.11 L 928.12 564.40 L 924.15 570.89 L 920.18 576.52 L 916.21 581.55 L 912.24 586.30 L 908.27 591.04 L 904.30 596.08 L 900.33 601.56 L 896.36 607.27 L 892.39 612.99 L 888.42 618.47 L 884.45 623.47 L 880.48 627.76 L 876.51 631.47 L 872.54 634.92 L 868.57 638.12 L 864.60 641.12 L 860.63 643.93 L 856.66 646.58 L 852.69 649.10 L 848.72 651.52 L 844.75 653.83 L 840.78 656.03 L 836.81 658.12 L 832.84 660.12 L 828.87 662.03 L 824.90 663.87 L 820.93 665.64 L 816.96 667.36 L 812.99 669.13 L 809.02 670.98 L 805.05 672.83 L 801.08 674.60 L 797.11 676.21 L 793.14 677.58 L 789.17 678.61 L 785.20 679.24 L 781.23 679.61 L 777.26 679.95 L 773.29 680.26 L 769.32 680.53 L 765.35 680.78 L 761.38 681.00 L 757.41 681.20 L 753.44 681.38 L 749.47 681.55 L 745.50 681.71 L 741.53 681.85 L 737.56 681.99 L 733.59 682.12 L 729.62 682.26 L 725.65 682.39 L 721.68 682.53 L 717.71 682.68 L 713.74 682.84 L 709.77 683.01 L 705.80 683.20 L 701.83 683.41 L 697.86 683.63 L 693.89 683.87 L 689.92 684.12 L 685.95 684.38 L 681.98 684.64 L 678.01 684.90 L 674.04 685.16 L 670.07 685.42 L 666.10 685.68 L 662.13 685.92 L 658.16 686.15 L 654.19 686.36 L 650.22 686.55 L 646.25 686.73 L 642.28 686.87 L 638.31 687.00 L 634.34 687.08 L 630.37 687.14 L 626.40 687.16 L 622.43 687.16 L 618.46 687.16 L 614.49 687.16 L 610.52 687.16 L 606.55 687.16 L 602.58 687.16 L 598.61 687.16 L 594.64 687.16 L 590.67 687.16 L 586.70 687.16 L 582.73 687.16 L 578.76 687.16 L 574.79 687.16 L 570.82 687.16 L 566.85 687.16 L 562.88 687.16 L 558.91 687.16 L 554.94 687.16 L 550.97 687.16 L 547.00 687.16 L 543.03 687.20 L 539.06 687.31 L 535.09 687.49 L 531.12 687.73 L 527.15 688.03 L 523.18 688.37 L 519.21 688.76 L 515.24 689.19 L 511.27 689.65 L 507.30 690.13 L 503.33 690.63 L 499.36 691.15 L 495.39 691.68 L 491.42 692.21 L 487.45 692.73 L 483.48 693.24 L 479.51 693.74 L 475.54 694.22 L 471.57 694.67 L 467.60 695.08 L 463.63 695.48 L 459.66 695.87 L 455.69 696.27 L 451.72 696.66 L 447.75 697.06 L 443.78 697.46 L 439.81 697.85 L 435.84 698.25 L 431.87 698.64 L 427.90 699.04 L 423.93 699.44 L 419.96 699.83 L 415.99 700.23 L 412.02 700.62 L 408.05 701.02 L 404.08 701.42 L 400.11 701.81 L 396.14 702.21 L 392.17 702.60 L 388.20 703.00 L 384.23 703.38 L 380.26 703.73 L 376.29 704.06 L 372.32 704.39 L 368.35 704.73 L 364.38 705.09 L 360.41 705.48 L 356.44 705.91 L 352.47 706.40 L 348.50 706.96 L 344.53 707.62 L 340.56 708.41 L 336.59 709.33 L 332.62 710.37 L 328.65 711.53 L 324.68 712.79 L 320.71 714.16 L 316.74 715.63 L 312.77 717.19 L 308.80 718.84 L 304.83 720.70 L 300.86 722.89 L 296.89 725.39 L 292.92 728.20 L 288.95 731.30 L 284.98 734.68 L 281.01 738.85 L 277.04 743.94 L 273.07 749.35 L 269.10 754.48 L 265.13 759.19 L 261.16 763.80 L 257.19 768.34 L 253.22 772.88 L 249.25 777.49 L 245.28 782.20 L 241.31 786.98 L 237.34 791.81 L 233.37 796.79 L 229.40 802.00 L 225.43 807.50 L 221.46 813.23 L 217.49 819.16 L 213.52 825.23 L 209.55 831.40 L 205.58 837.64 L 201.61 843.97 L 197.64 850.45 L 193.67 857.05 L 189.70 863.73 L 185.73 870.47 L 181.76 877.24 L 177.79 883.98 L 173.82 890.76 L 169.85 897.71 L 165.88 904.96 L 161.91 911.91 L 157.94 920.80 L 153.97 938.48 L 150.00 960.40" fill="none" stroke="url(#s3grad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" filter="url(#s3glow)"/>
+          <line id="s3-beam" x1="944" y1="525" x2="944" y2="1000" stroke="#7DD3FC" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="5 7"/>
+          <circle id="s3-dot-pulse" cx="944" cy="525" r="24" fill="none" stroke="#38BDF8" stroke-width="2.5" opacity="0.7"/>
+          <circle id="s3-dot" cx="944" cy="525" r="12" fill="#FFFFFF" stroke="#38BDF8" stroke-width="4" filter="url(#s3glow)"/>
+        </svg>
+
+        <div class="tag tag-flat" id="s3-tag-flat">فلات پایدار <small class="ltr">3.8V → 3.7V</small></div>
+        <div class="tag tag-cliff" id="s3-tag-cliff"><svg class="ic"><use href="#ic-bolt"/></svg> سقوط ناگهانی!</div>
+        <div class="tag tag-cutoff"><span>قطع خودکار سلول</span><span class="ltr">3.2V</span></div>
+        <div class="stamp" id="s3-stamp">۱٪ غیب شد!</div>
+
+        <div class="cal-grid">
+          <div class="cal-chip" id="s3-chip1" style="--acc:#10F5A0"><div><span class="cc-pct ltr">100%</span><span class="cc-lab">پر</span></div><span class="cc-val ltr">4.2V</span></div>
+          <div class="cal-chip" id="s3-chip2" style="--acc:#38BDF8"><div><span class="cc-pct ltr">50%</span><span class="cc-lab">میانه</span></div><span class="cc-val ltr">3.8V</span></div>
+          <div class="cal-chip" id="s3-chip3" style="--acc:#FBBF24"><div><span class="cc-pct ltr">10%</span><span class="cc-lab">کم</span></div><span class="cc-val ltr">3.5V</span></div>
+          <div class="cal-chip" id="s3-chip4" style="--acc:#FF4D6D"><div><span class="cc-pct ltr">0%</span><span class="cc-lab">خالی</span></div><span class="cc-val ltr">3.2V</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SCENE 4 ============================== -->
+    <section class="scene" id="s4">
+      <div class="s-inner">
+        <div class="kicker k-amber"><span class="step-no">03</span> راز خاموشی ناگهانی</div>
+        <h2 class="headline">سرما و باتری قدیمی،<br>منحنی رو <span class="hl-amber">تندتر</span> می‌کنن</h2>
+
+        <div class="chart-card-sm" id="s4-chartcard">
+          <div class="legend">
+            <div class="lg lg-normal"><i></i><span>منحنی عادی</span></div>
+            <div class="lg lg-cold"><i></i><span>سرمای زیر صفر / باتری فرسوده</span></div>
+          </div>
+        </div>
+
+        <svg class="chart-svg" viewBox="0 0 1080 1920">
+          <defs>
+            <linearGradient id="s4grad" x1="944" y1="0" x2="146" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#FBBF24"/>
+              <stop offset="0.55" stop-color="#FB923C"/>
+              <stop offset="1" stop-color="#FF4D6D"/>
+            </linearGradient>
+            <pattern id="s4hatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <rect width="13" height="13" fill="rgba(255,77,109,0.07)"/>
+              <line x1="0" y1="0" x2="0" y2="13" stroke="rgba(255,77,109,0.34)" stroke-width="3"/>
+            </pattern>
+            <filter id="s4glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g id="s4-grid"><line x1="146" y1="754.2" x2="944" y2="754.2" stroke="rgba(148,163,184,0.13)" stroke-width="1.5"/>
+<text x="134" y="761.2" text-anchor="end" font-size="20" fill="#7F90AA" direction="ltr">3.2V</text>
+<line x1="146" y1="702.3" x2="944" y2="702.3" stroke="rgba(148,163,184,0.13)" stroke-width="1.5"/>
+<text x="134" y="709.3" text-anchor="end" font-size="20" fill="#7F90AA" direction="ltr">3.4V</text>
+<line x1="146" y1="650.5" x2="944" y2="650.5" stroke="rgba(148,163,184,0.13)" stroke-width="1.5"/>
+<text x="134" y="657.5" text-anchor="end" font-size="20" fill="#7F90AA" direction="ltr">3.6V</text>
+<line x1="146" y1="598.6" x2="944" y2="598.6" stroke="rgba(148,163,184,0.13)" stroke-width="1.5"/>
+<text x="134" y="605.6" text-anchor="end" font-size="20" fill="#7F90AA" direction="ltr">3.8V</text>
+<line x1="146" y1="546.8" x2="944" y2="546.8" stroke="rgba(148,163,184,0.13)" stroke-width="1.5"/>
+<text x="134" y="553.8" text-anchor="end" font-size="20" fill="#7F90AA" direction="ltr">4.0V</text>
+<line x1="146" y1="495.0" x2="944" y2="495.0" stroke="rgba(148,163,184,0.13)" stroke-width="1.5"/>
+<text x="134" y="502.0" text-anchor="end" font-size="20" fill="#7F90AA" direction="ltr">4.2V</text>
+<line x1="146.0" y1="482" x2="146.0" y2="806" stroke="rgba(148,163,184,0.08)" stroke-width="1.5"/>
+<text x="146.0" y="840" text-anchor="middle" font-size="20" fill="#7F90AA" direction="ltr">0%</text>
+<line x1="305.6" y1="482" x2="305.6" y2="806" stroke="rgba(148,163,184,0.08)" stroke-width="1.5"/>
+<text x="305.6" y="840" text-anchor="middle" font-size="20" fill="#7F90AA" direction="ltr">20%</text>
+<line x1="465.2" y1="482" x2="465.2" y2="806" stroke="rgba(148,163,184,0.08)" stroke-width="1.5"/>
+<text x="465.2" y="840" text-anchor="middle" font-size="20" fill="#7F90AA" direction="ltr">40%</text>
+<line x1="624.8" y1="482" x2="624.8" y2="806" stroke="rgba(148,163,184,0.08)" stroke-width="1.5"/>
+<text x="624.8" y="840" text-anchor="middle" font-size="20" fill="#7F90AA" direction="ltr">60%</text>
+<line x1="784.4" y1="482" x2="784.4" y2="806" stroke="rgba(148,163,184,0.08)" stroke-width="1.5"/>
+<text x="784.4" y="840" text-anchor="middle" font-size="20" fill="#7F90AA" direction="ltr">80%</text>
+<line x1="944.0" y1="482" x2="944.0" y2="806" stroke="rgba(148,163,184,0.08)" stroke-width="1.5"/>
+<text x="944.0" y="840" text-anchor="middle" font-size="20" fill="#7F90AA" direction="ltr">100%</text></g>
+          <rect id="s4-band" x="241.8" y="482" width="143.6" height="324" rx="10" fill="url(#s4hatch)" stroke="rgba(255,77,109,0.42)" stroke-width="2" opacity="0"/>
+          <path d="M 944.00 494.96 L 940.01 501.79 L 936.02 508.86 L 932.03 515.46 L 928.04 520.88 L 924.05 525.13 L 920.06 528.81 L 916.07 532.11 L 912.08 535.21 L 908.09 538.32 L 904.10 541.62 L 900.11 545.20 L 896.12 548.94 L 892.13 552.68 L 888.14 556.27 L 884.15 559.54 L 880.16 562.35 L 876.17 564.78 L 872.18 567.04 L 868.19 569.13 L 864.20 571.09 L 860.21 572.93 L 856.22 574.67 L 852.23 576.32 L 848.24 577.90 L 844.25 579.42 L 840.26 580.86 L 836.27 582.23 L 832.28 583.53 L 828.29 584.78 L 824.30 585.99 L 820.31 587.15 L 816.32 588.27 L 812.33 589.43 L 808.34 590.64 L 804.35 591.85 L 800.36 593.01 L 796.37 594.07 L 792.38 594.96 L 788.39 595.64 L 784.40 596.05 L 780.41 596.29 L 776.42 596.51 L 772.43 596.71 L 768.44 596.89 L 764.45 597.05 L 760.46 597.20 L 756.47 597.33 L 752.48 597.45 L 748.49 597.56 L 744.50 597.66 L 740.51 597.76 L 736.52 597.85 L 732.53 597.94 L 728.54 598.02 L 724.55 598.11 L 720.56 598.20 L 716.57 598.30 L 712.58 598.40 L 708.59 598.52 L 704.60 598.64 L 700.61 598.78 L 696.62 598.92 L 692.63 599.08 L 688.64 599.24 L 684.65 599.41 L 680.66 599.58 L 676.67 599.75 L 672.68 599.93 L 668.69 600.10 L 664.70 600.26 L 660.71 600.42 L 656.72 600.57 L 652.73 600.71 L 648.74 600.84 L 644.75 600.95 L 640.76 601.05 L 636.77 601.12 L 632.78 601.18 L 628.79 601.22 L 624.80 601.23 L 620.81 601.23 L 616.82 601.23 L 612.83 601.23 L 608.84 601.23 L 604.85 601.23 L 600.86 601.23 L 596.87 601.23 L 592.88 601.23 L 588.89 601.23 L 584.90 601.23 L 580.91 601.23 L 576.92 601.23 L 572.93 601.23 L 568.94 601.23 L 564.95 601.23 L 560.96 601.23 L 556.97 601.23 L 552.98 601.23 L 548.99 601.23 L 545.00 601.23 L 541.01 601.26 L 537.02 601.33 L 533.03 601.45 L 529.04 601.61 L 525.05 601.80 L 521.06 602.03 L 517.07 602.28 L 513.08 602.56 L 509.09 602.86 L 505.10 603.18 L 501.11 603.51 L 497.12 603.84 L 493.13 604.19 L 489.14 604.53 L 485.15 604.88 L 481.16 605.21 L 477.17 605.54 L 473.18 605.85 L 469.19 606.14 L 465.20 606.42 L 461.21 606.68 L 457.22 606.93 L 453.23 607.19 L 449.24 607.45 L 445.25 607.71 L 441.26 607.97 L 437.27 608.23 L 433.28 608.49 L 429.29 608.75 L 425.30 609.01 L 421.31 609.27 L 417.32 609.53 L 413.33 609.79 L 409.34 610.04 L 405.35 610.30 L 401.36 610.56 L 397.37 610.82 L 393.38 611.08 L 389.39 611.34 L 385.40 611.60 L 381.41 611.85 L 377.42 612.08 L 373.43 612.30 L 369.44 612.51 L 365.45 612.73 L 361.46 612.97 L 357.47 613.22 L 353.48 613.51 L 349.49 613.83 L 345.50 614.19 L 341.51 614.62 L 337.52 615.14 L 333.53 615.75 L 329.54 616.43 L 325.55 617.18 L 321.56 618.01 L 317.57 618.91 L 313.58 619.87 L 309.59 620.89 L 305.60 621.97 L 301.61 623.19 L 297.62 624.62 L 293.63 626.26 L 289.64 628.10 L 285.65 630.12 L 281.66 632.34 L 277.67 635.07 L 273.68 638.40 L 269.69 641.94 L 265.70 645.30 L 261.71 648.38 L 257.72 651.39 L 253.73 654.37 L 249.74 657.34 L 245.75 660.35 L 241.76 663.44 L 237.77 666.57 L 233.78 669.73 L 229.79 672.99 L 225.80 676.40 L 221.81 680.00 L 217.82 683.75 L 213.83 687.63 L 209.84 691.60 L 205.85 695.65 L 201.86 699.73 L 197.87 703.87 L 193.88 708.12 L 189.89 712.43 L 185.90 716.81 L 181.91 721.22 L 177.92 725.65 L 173.93 730.06 L 169.94 734.50 L 165.95 739.05 L 161.96 743.79 L 157.97 748.34 L 153.98 754.16 L 149.99 765.73 L 146.00 780.08" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" opacity="0.22"/>
+          <path id="s4-cold" d="M 944.00 494.96 L 940.01 503.13 L 936.02 511.57 L 932.03 519.48 L 928.04 526.06 L 924.05 531.50 L 920.06 536.53 L 916.07 541.17 L 912.08 545.47 L 908.09 549.44 L 904.10 553.13 L 900.11 556.56 L 896.12 559.76 L 892.13 562.83 L 888.14 565.83 L 884.15 568.74 L 880.16 571.56 L 876.17 574.25 L 872.18 576.80 L 868.19 579.20 L 864.20 581.43 L 860.21 583.47 L 856.22 585.30 L 852.23 586.91 L 848.24 588.27 L 844.25 589.48 L 840.26 590.64 L 836.27 591.74 L 832.28 592.78 L 828.29 593.77 L 824.30 594.71 L 820.31 595.59 L 816.32 596.43 L 812.33 597.21 L 808.34 597.93 L 804.35 598.61 L 800.36 599.23 L 796.37 599.81 L 792.38 600.33 L 788.39 600.81 L 784.40 601.23 L 780.41 601.62 L 776.42 601.97 L 772.43 602.30 L 768.44 602.60 L 764.45 602.88 L 760.46 603.14 L 756.47 603.38 L 752.48 603.61 L 748.49 603.83 L 744.50 604.05 L 740.51 604.26 L 736.52 604.46 L 732.53 604.67 L 728.54 604.89 L 724.55 605.11 L 720.56 605.34 L 716.57 605.58 L 712.58 605.84 L 708.59 606.12 L 704.60 606.42 L 700.61 606.74 L 696.62 607.08 L 692.63 607.44 L 688.64 607.82 L 684.65 608.21 L 680.66 608.62 L 676.67 609.03 L 672.68 609.45 L 668.69 609.88 L 664.70 610.30 L 660.71 610.73 L 656.72 611.16 L 652.73 611.58 L 648.74 611.99 L 644.75 612.39 L 640.76 612.79 L 636.77 613.16 L 632.78 613.53 L 628.79 613.87 L 624.80 614.19 L 620.81 614.49 L 616.82 614.78 L 612.83 615.04 L 608.84 615.30 L 604.85 615.54 L 600.86 615.77 L 596.87 616.00 L 592.88 616.22 L 588.89 616.44 L 584.90 616.66 L 580.91 616.89 L 576.92 617.11 L 572.93 617.35 L 568.94 617.59 L 564.95 617.85 L 560.96 618.12 L 556.97 618.40 L 552.98 618.71 L 548.99 619.03 L 545.00 619.38 L 541.01 619.76 L 537.02 620.18 L 533.03 620.63 L 529.04 621.12 L 525.05 621.64 L 521.06 622.18 L 517.07 622.75 L 513.08 623.34 L 509.09 623.94 L 505.10 624.56 L 501.11 625.20 L 497.12 625.89 L 493.13 626.61 L 489.14 627.36 L 485.15 628.14 L 481.16 628.95 L 477.17 629.77 L 473.18 630.62 L 469.19 631.47 L 465.20 632.34 L 461.21 633.21 L 457.22 634.11 L 453.23 635.03 L 449.24 635.98 L 445.25 636.96 L 441.26 637.97 L 437.27 639.02 L 433.28 640.11 L 429.29 641.24 L 425.30 642.40 L 421.31 643.60 L 417.32 644.85 L 413.33 646.16 L 409.34 647.53 L 405.35 648.97 L 401.36 650.48 L 397.37 652.09 L 393.38 653.82 L 389.39 655.65 L 385.40 657.57 L 381.41 659.58 L 377.42 661.67 L 373.43 663.82 L 369.44 666.03 L 365.45 668.41 L 361.46 671.01 L 357.47 673.72 L 353.48 676.45 L 349.49 679.11 L 345.50 681.58 L 341.51 683.90 L 337.52 686.13 L 333.53 688.30 L 329.54 690.42 L 325.55 692.50 L 321.56 694.54 L 317.57 696.54 L 313.58 698.48 L 309.59 700.39 L 305.60 702.32 L 301.61 704.17 L 297.62 705.97 L 293.63 707.88 L 289.64 710.10 L 285.65 712.88 L 281.66 716.17 L 277.67 719.66 L 273.68 723.06 L 269.69 726.19 L 265.70 729.27 L 261.71 732.47 L 257.72 736.02 L 253.73 740.13 L 249.74 744.71 L 245.75 749.48 L 241.76 754.16" fill="none" stroke="url(#s4grad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#s4glow)"/>
+          <g id="s4-x" opacity="0">
+            <circle cx="241.8" cy="754.2" r="26" fill="none" stroke="#FF4D6D" stroke-width="2.5" opacity="0.75"/>
+            <path d="M 226.8 739.2 L 256.8 769.2" stroke="#FF4D6D" stroke-width="8" stroke-linecap="round"/><path d="M 256.8 739.2 L 226.8 769.2" stroke="#FF4D6D" stroke-width="8" stroke-linecap="round"/>
+          </g>
+        </svg>
+
+        <div class="tag tag-s4" id="s4-tag-cliff">سقوط زودتر!</div>
+        <div class="tag tag-s4cut" id="s4-tag-cut">قطع در ۱۲٪</div>
+
+        <div class="phone-card" id="s4-phonecard">
+          <div class="pc-col pc-phone">
+            <div class="pc-label">نمایش گوشی</div>
+            <div class="pc-batt">
+              <div class="pc-batt-shell"><div class="pc-batt-fill" id="s4-battfill"></div></div>
+              <div class="pc-batt-nub"></div>
+            </div>
+            <div class="pc-pct"><span id="s4-pct">۱۲</span><span class="pc-sign">٪</span></div>
+          </div>
+          <div class="pc-div"></div>
+          <div class="pc-col pc-chip">
+            <div class="radar">
+              <div class="radar-sweep" id="s4-radar-sweep"></div>
+              <div class="radar-ring"></div>
+              <div class="radar-chip"><svg class="ic"><use href="#ic-chip"/></svg></div>
+            </div>
+            <div class="pc-status">
+              <span class="pc-st-title">تراشه باتری</span>
+              <span class="pc-st-sub">در حال حدس زدن ولتاژ<i class="tdot">.</i><i class="tdot">.</i><i class="tdot">.</i></span>
+            </div>
+          </div>
+          <div class="blackout" id="s4-blackout">
+            <div class="bo-flash" id="s4-bo-flash"></div>
+            <svg class="ic bo-ic"><use href="#ic-power"/></svg>
+            <div class="bo-title">خاموش شد!</div>
+            <div class="bo-sub bo-sub1">هنوز <span class="ltr">۱۲٪</span> نشون می‌داد…</div>
+            <div class="bo-sub bo-sub2">ولتاژ به <span class="ltr">3.2V</span> رسید؛ تراشه قطع کرد</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SCENE 5 ============================== -->
+    <section class="scene" id="s5">
+      <div class="s-inner">
+        <div class="kicker k-em"><span class="step-no">04</span> راه‌حل عملی</div>
+        <h2 class="headline">بازه‌ی امن باتری:<br><span class="hl-emerald">۲۰٪ تا ۸۰٪</span></h2>
+
+        <div class="batt-card" id="s5-battcard">
+          <div class="bc-top">
+            <span class="bc-title"><svg class="ic"><use href="#ic-battery"/></svg> ناحیه‌ی سبز شارژ</span>
+            <span class="bc-sub">شارژ آرام، بدون فشار</span>
+          </div>
+          <div class="bar-shell">
+            <div class="bar-fill" id="s5-fill"></div>
+            <div class="bar-zone z-safe" id="s5-safe"></div>
+            <div class="bar-zone z-danger-low" id="s5-low"></div>
+            <div class="bar-zone z-danger-high" id="s5-high"></div>
+          </div>
+          <div class="bar-nub"></div>
+          <div class="bar-label" id="s5-label">بازه‌ی امن</div>
+          <div class="bar-scale">
+            <span class="sc-mark" style="left:0%;">0%</span>
+            <span class="sc-mark hi" id="s5-mark20" style="left:20%;">20%</span>
+            <span class="sc-mark hi" id="s5-mark80" style="left:80%;">80%</span>
+            <span class="sc-mark" style="left:100%;">100%</span>
+          </div>
+        </div>
+
+        <div class="warn-row">
+          <div class="warn-card w-am" id="s5-warn-high">
+            <div class="w-top">
+              <span class="w-big">بالای ۸۰٪</span>
+              <span class="w-ic"><svg class="ic"><use href="#ic-up"/></svg></span>
+            </div>
+            <div class="w-sub">فشار روی سلول باتری</div>
+            <span class="w-cross">100%</span>
+          </div>
+          <div class="warn-card w-co" id="s5-warn-low">
+            <div class="w-top">
+              <span class="w-big">زیر ۲۰٪</span>
+              <span class="w-ic"><svg class="ic"><use href="#ic-down"/></svg></span>
+            </div>
+            <div class="w-sub">افت ناگهانی ولتاژ</div>
+            <span class="w-cross">0%</span>
+          </div>
+        </div>
+
+        <div class="benefit-card" id="s5-benefits">
+          <div class="ben-row" id="s5-ben1">
+            <span class="ben-check"><svg class="ic"><use href="#ic-check"/></svg></span>
+            <span class="ben-txt">عمر باتری بیشتر می‌شه</span>
+          </div>
+          <div class="ben-row" id="s5-ben2">
+            <span class="ben-check"><svg class="ic"><use href="#ic-check"/></svg></span>
+            <span class="ben-txt">حدس تراشه دقیق‌تر می‌شه</span>
+          </div>
+        </div>
+
+        <div class="save-pill" id="s5-save">
+          <svg class="ic"><use href="#ic-bookmark"/></svg>
+          <span>این بازه رو ذخیره کن</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SCENE 6 ============================== -->
+    <section class="scene" id="s6">
+      <div class="s-inner">
+        <div class="kicker k-cyan"><span class="k-dot"></span> نظر تو؟</div>
+        <h2 class="headline">گوشیت روی چند درصد<br>یهو <span class="hl-coral">خاموش</span> می‌شه؟</h2>
+
+        <div class="poll-grid">
+          <div class="poll-card" id="s6-p1"><span class="p-radio"><i></i></span><span class="p-txt">بالای ۲۰٪</span><span class="p-batt"><i style="width:85%;background:#10F5A0;"></i></span></div>
+          <div class="poll-card" id="s6-p2"><span class="p-radio"><i></i></span><span class="p-txt">۱۰ تا ۲۰٪</span><span class="p-batt"><i style="width:55%;background:#38BDF8;"></i></span></div>
+          <div class="poll-card" id="s6-p3"><span class="p-radio"><i></i></span><span class="p-txt">۵ تا ۱۰٪</span><span class="p-batt"><i style="width:28%;background:#FBBF24;"></i></span></div>
+          <div class="poll-card" id="s6-p4"><span class="p-radio"><i></i></span><span class="p-txt">زیر ۵٪</span><span class="p-batt"><i style="width:10%;background:#FF4D6D;"></i></span><span class="ripple" id="s6-ripple"></span></div>
+        </div>
+
+        <div class="cta-btn" id="s6-cta">
+          <svg class="ic"><use href="#ic-comment"/></svg>
+          <span>عددت رو کامنت کن</span>
+        </div>
+        <div class="cta-bubble" id="s6-bubble"><i></i><i></i><i></i></div>
+
+        <div class="share-card" id="s6-share">
+          <span class="share-ic"><svg class="ic"><use href="#ic-send"/></svg></span>
+          <span class="share-txt">بفرست برای اونی که همیشه با <b>۳٪</b> راه می‌ره!</span>
+        </div>
+
+        <div class="loop-hint" id="s6-loop">
+          <svg class="ic"><use href="#ic-loop"/></svg>
+          <span>از اول ببین</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="chrome">
+    <div class="progress-track"><div id="progress-fill"></div></div>
+    <div class="top-water"><span class="pulse-dot"></span><span>فناوری به زبان ساده</span></div>
+    <div class="steps"><span class="step" data-s="1"></span>
+<span class="step" data-s="2"></span>
+<span class="step" data-s="3"></span>
+<span class="step" data-s="4"></span>
+<span class="step" data-s="5"></span>
+<span class="step" data-s="6"></span></div>
+  </div>
+  <div class="bottom-fade"></div>
+  <div id="sub-wrap">
+<div class="sub-item" data-beat="s1_b1">چرا <span class="hl-coral">۱۰٪</span> آخر باتری انقدر سریع تموم می‌شه؟</div>
+<div class="sub-item" data-beat="s1_b2">از <span class="hl-cyan">۱۰۰٪ تا ۲۰٪</span> آروم، ولی از <span class="hl-coral">۱۰٪ تا ۱٪</span> یهویی!</div>
+<div class="sub-item" data-beat="s2_b1">گوشی هیچ‌وقت <span class="hl-coral">درصد واقعی</span> باتری رو اندازه نمی‌گیره</div>
+<div class="sub-item" data-beat="s2_b2">تنها چیزی که اندازه می‌گیره، <span class="hl-cyan">ولتاژه</span></div>
+<div class="sub-item" data-beat="s2_b3">پر: <span class="en">4.2V</span> · خالی: <span class="en">3.2V</span></div>
+<div class="sub-item" data-beat="s3_b1">این <span class="hl-cyan">منحنی واقعی</span> باتری لیتیومیه</div>
+<div class="sub-item" data-beat="s3_b2">از <span class="hl-emerald">۸۰٪ تا ۲۰٪</span>: ولتاژ تقریباً صاف، حدود <span class="en">3.8V → 3.7V</span></div>
+<div class="sub-item" data-beat="s3_b3">ولی زیر <span class="hl-amber">۱۵٪</span>، منحنی از لبه می‌افته پایین</div>
+<div class="sub-item" data-beat="s3_b4">همین‌جاست که <span class="hl-coral">۱٪</span> یهو غیب می‌شه!</div>
+<div class="sub-item" data-beat="s4_b1">چون تراشه ولتاژ رو <span class="hl-cyan">حدس می‌زنه</span>، نه درصد رو</div>
+<div class="sub-item" data-beat="s4_b2"><span class="hl-amber">سرما</span> یا <span class="hl-amber">باتری قدیمی</span>، منحنی رو تندتر می‌کنه</div>
+<div class="sub-item" data-beat="s4_b3">هنوز <span class="hl-amber">۱۲٪</span> نشون می‌ده، ولی یهو <span class="hl-coral">خاموش می‌شه!</span></div>
+<div class="sub-item" data-beat="s4_b4">ولتاژ رسیده به <span class="en">3.2V</span>؛ تراشه باید خاموش کنه</div>
+<div class="sub-item" data-beat="s5_b1">راه‌حل ساده‌ست: باتری رو بین <span class="hl-emerald">۲۰٪ تا ۸۰٪</span> نگه دار</div>
+<div class="sub-item" data-beat="s5_b2">نه هر بار تا <span class="hl-coral">۱۰۰٪</span> شارژ کن، نه تا <span class="hl-coral">۰٪</span> خالی کن</div>
+<div class="sub-item" data-beat="s5_b3">این بازه هم عمر باتری رو بیشتر می‌کنه، هم <span class="hl-cyan">حدس تراشه</span> رو دقیق‌تر</div>
+<div class="sub-item" data-beat="s6_b1">گوشی تو معمولاً روی <span class="hl-coral">چند درصد</span> یهو خاموش می‌شه؟</div>
+<div class="sub-item" data-beat="s6_b2"><span class="hl-emerald">کامنت کن</span>، و بفرست برای اونی که همیشه با <span class="hl-amber">۳٪</span> راه می‌ره!</div>
+  </div>
+  <audio id="voiceover" src="assets/audio/master-mix.mp3" preload="auto"></audio>
+</div>
+
+<script>
+(function () {
+  const TIMING = {"tempo": 1.4, "total": 49.86, "lead_in": 0.18, "beats": [{"id": "s1_b1", "scene": "s1", "spoken": "چرا ده درصد آخر باتری، انقدر سریع تموم می‌شه؟", "sub": "چرا <span class=\"hl-coral\">۱۰٪</span> آخر باتری انقدر سریع تموم می‌شه؟", "start": 0.18, "end": 2.507, "dur": 2.327}, {"id": "s1_b2", "scene": "s1", "spoken": "از صد تا بیست آروم، ولی از ده تا یک یهویی!", "sub": "از <span class=\"hl-cyan\">۱۰۰٪ تا ۲۰٪</span> آروم، ولی از <span class=\"hl-coral\">۱۰٪ تا ۱٪</span> یهویی!", "start": 2.647, "end": 5.525, "dur": 2.878}, {"id": "s2_b1", "scene": "s2", "spoken": "گوشی هیچ‌وقت درصد واقعی باتری رو اندازه نمی‌گیره.", "sub": "گوشی هیچ‌وقت <span class=\"hl-coral\">درصد واقعی</span> باتری رو اندازه نمی‌گیره", "start": 5.785, "end": 8.087, "dur": 2.301}, {"id": "s2_b2", "scene": "s2", "spoken": "تنها چیزی که اندازه می‌گیره، ولتاژه.", "sub": "تنها چیزی که اندازه می‌گیره، <span class=\"hl-cyan\">ولتاژه</span>", "start": 8.227, "end": 9.991, "dur": 1.765}, {"id": "s2_b3", "scene": "s2", "spoken": "پر، چهار و دو دهم ولت؛ خالی، سه و دو دهم ولت.", "sub": "پر: <span class=\"en\">4.2V</span> · خالی: <span class=\"en\">3.2V</span>", "start": 10.131, "end": 12.87, "dur": 2.739}, {"id": "s3_b1", "scene": "s3", "spoken": "این منحنی واقعی باتری لیتیومیه.", "sub": "این <span class=\"hl-cyan\">منحنی واقعی</span> باتری لیتیومیه", "start": 13.13, "end": 15.045, "dur": 1.915}, {"id": "s3_b2", "scene": "s3", "spoken": "از هشتاد تا بیست درصد، ولتاژ تقریباً صافه؛ سه و هشت تا سه و هفت ولت.", "sub": "از <span class=\"hl-emerald\">۸۰٪ تا ۲۰٪</span>: ولتاژ تقریباً صاف، حدود <span class=\"en\">3.8V → 3.7V</span>", "start": 15.185, "end": 19.722, "dur": 4.537}, {"id": "s3_b3", "scene": "s3", "spoken": "ولی زیر پونزده درصد، از لبه می‌افته پایین.", "sub": "ولی زیر <span class=\"hl-amber\">۱۵٪</span>، منحنی از لبه می‌افته پایین", "start": 19.862, "end": 22.431, "dur": 2.569}, {"id": "s3_b4", "scene": "s3", "spoken": "همین‌جاست که یک درصد یهو غیب می‌شه.", "sub": "همین‌جاست که <span class=\"hl-coral\">۱٪</span> یهو غیب می‌شه!", "start": 22.571, "end": 24.644, "dur": 2.073}, {"id": "s4_b1", "scene": "s4", "spoken": "چون تراشه داره ولتاژ رو حدس می‌زنه، نه درصد رو.", "sub": "چون تراشه ولتاژ رو <span class=\"hl-cyan\">حدس می‌زنه</span>، نه درصد رو", "start": 24.904, "end": 27.181, "dur": 2.277}, {"id": "s4_b2", "scene": "s4", "spoken": "سرما یا باتری قدیمی، منحنی رو تندتر می‌کنه.", "sub": "<span class=\"hl-amber\">سرما</span> یا <span class=\"hl-amber\">باتری قدیمی</span>، منحنی رو تندتر می‌کنه", "start": 27.321, "end": 29.979, "dur": 2.658}, {"id": "s4_b3", "scene": "s4", "spoken": "گوشی هنوز دوازده درصد نشون می‌ده، ولی یهو خاموش می‌شه!", "sub": "هنوز <span class=\"hl-amber\">۱۲٪</span> نشون می‌ده، ولی یهو <span class=\"hl-coral\">خاموش می‌شه!</span>", "start": 30.119, "end": 32.948, "dur": 2.829}, {"id": "s4_b4", "scene": "s4", "spoken": "ولتاژ رسیده به سه و دو دهم؛ تراشه باید خاموش کنه.", "sub": "ولتاژ رسیده به <span class=\"en\">3.2V</span>؛ تراشه باید خاموش کنه", "start": 33.088, "end": 35.56, "dur": 2.473}, {"id": "s5_b1", "scene": "s5", "spoken": "راه‌حل ساده‌ست: باتری رو بین بیست تا هشتاد نگه دار.", "sub": "راه‌حل ساده‌ست: باتری رو بین <span class=\"hl-emerald\">۲۰٪ تا ۸۰٪</span> نگه دار", "start": 35.82, "end": 38.087, "dur": 2.267}, {"id": "s5_b2", "scene": "s5", "spoken": "نه هر بار تا صد شارژ کن، نه تا صفر خالی کن.", "sub": "نه هر بار تا <span class=\"hl-coral\">۱۰۰٪</span> شارژ کن، نه تا <span class=\"hl-coral\">۰٪</span> خالی کن", "start": 38.227, "end": 40.364, "dur": 2.136}, {"id": "s5_b3", "scene": "s5", "spoken": "این بازه عمر باتری رو بیشتر می‌کنه، و حدس تراشه رو دقیق‌تر.", "sub": "این بازه هم عمر باتری رو بیشتر می‌کنه، هم <span class=\"hl-cyan\">حدس تراشه</span> رو دقیق‌تر", "start": 40.504, "end": 43.569, "dur": 3.065}, {"id": "s6_b1", "scene": "s6", "spoken": "گوشی تو معمولاً روی چند درصد یهو خاموش می‌شه؟", "sub": "گوشی تو معمولاً روی <span class=\"hl-coral\">چند درصد</span> یهو خاموش می‌شه؟", "start": 43.829, "end": 45.812, "dur": 1.983}, {"id": "s6_b2", "scene": "s6", "spoken": "کامنت کن، و بفرست برای اونی که همیشه با سه درصد راه می‌ره!", "sub": "<span class=\"hl-emerald\">کامنت کن</span>، و بفرست برای اونی که همیشه با <span class=\"hl-amber\">۳٪</span> راه می‌ره!", "start": 45.952, "end": 48.756, "dur": 2.803}], "scenes": [{"id": "s1", "start": 0.0, "end": 5.625}, {"id": "s2", "start": 5.625, "end": 12.97}, {"id": "s3", "start": 12.97, "end": 24.744}, {"id": "s4", "start": 24.744, "end": 35.66}, {"id": "s5", "start": 35.66, "end": 43.669}, {"id": "s6", "start": 43.669, "end": 49.86}]};
+  const TOTAL = TIMING.total;
+  const BEAT = {};
+  TIMING.beats.forEach(function (b) { BEAT[b.id] = b; });
+  const SCENE = {};
+  TIMING.scenes.forEach(function (s) { SCENE[s.id] = s; });
+  const B = function (id) { return BEAT[id].start; };
+  const E = function (id) { return BEAT[id].end; };
+  const S = function (id) { return SCENE[id].start; };
+
+  const FA = '۰۱۲۳۴۵۶۷۸۹';
+  function fa(n) { return String(n).replace(/[0-9]/g, function (d) { return FA[+d]; }); }
+  function el(id) { return document.getElementById(id); }
+
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  const ambient = [];
+  function loop(target, vars) {
+    const tw = gsap.to(target, Object.assign({ paused: true, repeat: -1 }, vars));
+    ambient.push(tw);
+    return tw;
+  }
+
+  /* ---------- ambient loops (deterministic, driven by seek) ---------- */
+  loop('.glow-em', { x: 90, y: -60, duration: 9, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  loop('.glow-cy', { x: -80, y: 70, duration: 11, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  loop('.glow-co', { x: 70, y: -50, duration: 8, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  loop('#dots', { x: 46, y: 46, duration: 6, repeat: -1, ease: 'none' });
+  loop('#rings', { rotation: 360, transformOrigin: '50% 50%', duration: 90, repeat: -1, ease: 'none' });
+  loop('.pulse-dot', { opacity: 0.35, duration: 1.1, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  document.querySelectorAll('.pt').forEach(function (p, i) {
+    loop(p, { y: (i % 2 ? 1 : -1) * (16 + (i % 5) * 7), x: (i % 3 - 1) * 12, opacity: 0.15 + (i % 3) * 0.15, duration: 3.2 + (i % 4) * 0.9, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  });
+  document.querySelectorAll('.bub').forEach(function (b, i) {
+    gsap.set(b, { opacity: 0 });
+    loop(b, { y: -260 - i * 24, opacity: 0.65, duration: 2.4 + i * 0.35, repeat: -1, ease: 'none', delay: i * 0.33 });
+  });
+
+  /* ---------- chrome: progress + step bars ---------- */
+  tl.to('#progress-fill', { width: '100%', duration: TOTAL, ease: 'none' }, 0);
+  TIMING.scenes.forEach(function (s, i) {
+    tl.to('.step[data-s="' + (i + 1) + '"]', { backgroundColor: '#10F5A0', opacity: 1, boxShadow: '0 0 12px rgba(16,245,160,.8)', duration: 0.25 }, s.start + 0.02);
+  });
+
+  /* ---------- scenes visibility ---------- */
+  gsap.set('.sub-item', { xPercent: -50, opacity: 0 });
+  TIMING.scenes.forEach(function (s, i) {
+    const sel = '#' + s.id;
+    if (i > 0) {
+      const cut = s.start - 0.06;
+      tl.set(sel, { opacity: 1 }, cut);
+      tl.fromTo(sel + ' .s-inner', { y: 58, scale: 1.018, opacity: 0.15 }, { y: 0, scale: 1, opacity: 1, duration: 0.36, ease: 'power3.out', immediateRender: false }, cut);
+    }
+    if (i < TIMING.scenes.length - 1) {
+      const nextStart = TIMING.scenes[i + 1].start;
+      tl.to(sel + ' .s-inner', { y: -44, opacity: 0, duration: 0.14, ease: 'power2.in' }, nextStart - 0.20);
+      tl.set(sel, { opacity: 0 }, nextStart - 0.06);
+    }
+  });
+
+  /* ---------- subtitles ---------- */
+  TIMING.beats.forEach(function (b, i) {
+    const item = document.querySelectorAll('.sub-item')[i];
+    const tIn = Math.max(0, b.start - 0.04);
+    tl.to(item, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power2.out' }, tIn);
+    tl.to(item, { opacity: 0, y: -8, duration: 0.11, ease: 'power2.in' }, b.end);
+  });
+  gsap.set('.sub-item', { y: 14, scale: 0.97 });
+
+  /* ======================================================================
+     SCENE 1
+     ====================================================================== */
+  const s1 = { pct: 100 };
+  function setS1(p) {
+    const v = Math.max(1.5, Math.min(100, p));
+    el('s1-pct').textContent = fa(Math.round(v));
+    el('s1-liquid-em').style.height = v + '%';
+    el('s1-liquid-co').style.height = v + '%';
+  }
+  setS1(100);
+  tl.fromTo('#s1 .headline', { scale: 1.07, y: -8 }, { scale: 1, y: 0, duration: 0.55, ease: 'back.out(1.5)' }, 0);
+  tl.fromTo('#s1 .batt-wrap', { scale: 0.92 }, { scale: 1, duration: 0.55, ease: 'back.out(1.4)' }, 0);
+  // slow drain 100 -> 20
+  tl.to(s1, { pct: 20, duration: 3.35, ease: 'power1.inOut', onUpdate: function () { setS1(s1.pct); } }, 0.75);
+  // slow card pops on "از صد تا بیست آروم"
+  tl.fromTo('#s1-card-slow', { y: 44, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.5)' }, B('s1_b2') + 0.12);
+  // fast drain 20 -> 1
+  const tFast = B('s1_b2') + 1.38;
+  tl.to(s1, { pct: 1, duration: 0.52, ease: 'power2.in', onUpdate: function () { setS1(s1.pct); } }, tFast);
+  tl.to('#s1-liquid-co', { opacity: 1, duration: 0.12 }, tFast - 0.04);
+  tl.to('#s1-halo-co', { opacity: 1, duration: 0.15 }, tFast + 0.02);
+  tl.to('#s1-halo-em', { opacity: 0.15, duration: 0.3 }, tFast + 0.02);
+  tl.to('#s1-shell', { borderColor: '#FF4D6D', boxShadow: '0 0 0 1px rgba(255,255,255,.05) inset, 0 34px 90px rgba(0,0,0,.6), 0 0 90px rgba(255,77,109,.55)', duration: 0.2 }, tFast + 0.3);
+  // critical flicker on liquid & halo
+  tl.to('#s1-liquid-co', { keyframes: [{ opacity: 0.25, duration: 0.09 }, { opacity: 1, duration: 0.09 }, { opacity: 0.35, duration: 0.09 }, { opacity: 1, duration: 0.1 }, { opacity: 0.55, duration: 0.12 }, { opacity: 1, duration: 0.14 }] }, tFast + 0.56);
+  tl.to('#s1-halo-co', { keyframes: [{ opacity: 0.35, duration: 0.1 }, { opacity: 1, duration: 0.12 }, { opacity: 0.45, duration: 0.12 }, { opacity: 1, duration: 0.16 }] }, tFast + 0.56);
+  tl.fromTo('#s1 .batt-pct', { scale: 1.3 }, { scale: 1, duration: 0.4, ease: 'back.out(2.2)' }, tFast + 0.52);
+  tl.to('#s1 .batt-pct', { color: '#FFE3E8', duration: 0.15 }, tFast + 0.52);
+  tl.fromTo('#s1-card-fast', { y: 44, opacity: 0, scale: 0.9, rotation: -2 }, { y: 0, opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(1.9)' }, tFast + 0.05);
+  tl.to('#s1-card-fast', { keyframes: [{ x: -6, duration: 0.06 }, { x: 6, duration: 0.06 }, { x: -4, duration: 0.06 }, { x: 0, duration: 0.08 }] }, tFast + 0.42);
+  // camera shake at critical drop
+  tl.to('#camera-rig', { keyframes: [{ x: -12, y: 8, duration: 0.07 }, { x: 10, y: -8, duration: 0.07 }, { x: -7, y: 5, duration: 0.07 }, { x: 5, y: -4, duration: 0.07 }, { x: 0, y: 0, duration: 0.1 }] }, tFast + 0.5);
+
+  /* ======================================================================
+     SCENE 2
+     ====================================================================== */
+  // generate needle-arc tick marks in JS (every 0.1V from 3.2 to 4.2)
+  (function () {
+    const g = el('s2-ticks');
+    const cx = 450, cy = 390;
+    for (let i = 0; i <= 10; i++) {
+      const v = 3.2 + i * 0.1;
+      const a = (4.2 - v) * Math.PI; // 180deg at 3.2V (left) -> 0deg at 4.2V (right)
+      const major = (i % 5 === 0) || i === 3;
+      const r1 = major ? 286 : 292, r2 = 308;
+      const x1 = cx + r1 * Math.cos(a), y1 = cy - r1 * Math.sin(a);
+      const x2 = cx + r2 * Math.cos(a), y2 = cy - r2 * Math.sin(a);
+      const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      ln.setAttribute('x1', x1.toFixed(1)); ln.setAttribute('y1', y1.toFixed(1));
+      ln.setAttribute('x2', x2.toFixed(1)); ln.setAttribute('y2', y2.toFixed(1));
+      ln.setAttribute('stroke', major ? 'rgba(230,240,255,.85)' : 'rgba(170,192,224,.5)');
+      ln.setAttribute('stroke-width', major ? '4' : '2.5');
+      ln.setAttribute('stroke-linecap', 'round');
+      g.appendChild(ln);
+    }
+    // extra numeric labels at 3.5 and 3.8
+    [{ v: 3.5, t: '3.5V' }, { v: 3.7, t: '3.7V' }].forEach(function (o) {
+      const a = (4.2 - o.v) * Math.PI;
+      const tx = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      tx.setAttribute('x', (cx + 338 * Math.cos(a)).toFixed(1));
+      tx.setAttribute('y', (cy - 338 * Math.sin(a) + 8).toFixed(1));
+      tx.setAttribute('text-anchor', 'middle');
+      tx.setAttribute('font-size', '23');
+      tx.setAttribute('fill', '#7F90AA');
+      tx.setAttribute('direction', 'ltr');
+      tx.textContent = o.t;
+      g.appendChild(tx);
+    });
+  })();
+
+  let s2v = 4.2;
+  function setS2V(v) {
+    s2v = v;
+    el('s2-needle').setAttribute('transform', 'rotate(' + ((v - 4.2) * 180).toFixed(2) + ' 450 390)');
+    el('s2-volt').textContent = v.toFixed(2);
+  }
+  setS2V(4.2);
+
+  tl.to('#s2 .strike-line', { width: '100%', duration: 0.32, ease: 'power2.out' }, B('s2_b1') + 1.05);
+  // "ولتاژه" — gauge pulse
+  tl.to('#s2-gaugecard', { keyframes: [{ scale: 1 }, { scale: 1.022, duration: 0.18 }, { scale: 1, duration: 0.22 }] }, B('s2_b2') + 0.05);
+  tl.fromTo('#s2-volt', { scale: 1 }, { scale: 1.1, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out', transformOrigin: '50% 60%' }, B('s2_b2') + 0.1);
+  tl.fromTo('#s2-myth', { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }, B('s2_b2') + 0.55);
+  // needle sweep during b3
+  const s2State = { v: 4.2 };
+  tl.to(s2State, {
+    v: 3.2, duration: 2.35, ease: 'power1.inOut',
+    onUpdate: function () { setS2V(s2State.v); }
+  }, B('s2_b3') + 0.15);
+  tl.to('#s2-volt', { color: '#FF8CA0', duration: 0.3 }, B('s2_b3') + 2.1);
+  tl.fromTo('#s2-m-full', { y: 34, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.5)' }, B('s2_b3') + 0.12);
+  tl.fromTo('#s2-m-empty', { y: 34, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.5)' }, B('s2_b3') + 1.25);
+  tl.to('#s2-m-empty', { borderColor: '#FF4D6D', boxShadow: '0 0 34px rgba(255,77,109,.28)', duration: 0.25 }, B('s2_b3') + 1.25);
+
+  /* ======================================================================
+     SCENE 3 — hero curve
+     ====================================================================== */
+  const S3 = {"len": 1006.16, "table": [[0.0, 150.0, 960.4, 1006.16], [1.0, 157.94, 920.8, 965.76], [2.0, 165.88, 904.96, 948.02], [3.0, 173.82, 890.76, 931.76], [4.0, 181.76, 877.24, 916.08], [5.0, 189.7, 863.73, 900.41], [6.0, 197.64, 850.45, 884.94], [7.0, 205.58, 837.64, 869.86], [8.0, 213.52, 825.23, 855.13], [9.0, 221.46, 813.23, 840.74], [10.0, 229.4, 802.0, 826.99], [11.0, 237.34, 791.81, 814.07], [12.0, 245.28, 782.2, 801.6], [13.0, 253.22, 772.88, 789.36], [14.0, 261.16, 763.8, 777.29], [15.0, 269.1, 754.48, 765.05], [16.0, 277.04, 743.94, 751.86], [17.0, 284.98, 734.68, 739.64], [18.0, 292.92, 728.2, 729.39], [19.0, 300.86, 722.89, 719.83], [20.0, 308.8, 718.84, 710.92], [21.0, 316.74, 715.63, 702.35], [22.0, 324.68, 712.79, 693.92], [23.0, 332.62, 710.37, 685.62], [24.0, 340.56, 708.41, 677.44], [25.0, 348.5, 706.96, 669.37], [26.0, 356.44, 705.91, 661.36], [27.0, 364.38, 705.09, 653.38], [28.0, 372.32, 704.39, 645.41], [29.0, 380.26, 703.73, 637.44], [30.0, 388.2, 703.0, 629.46], [31.0, 396.14, 702.21, 621.48], [32.0, 404.08, 701.42, 613.5], [33.0, 412.02, 700.62, 605.53], [34.0, 419.96, 699.83, 597.55], [35.0, 427.9, 699.04, 589.57], [36.0, 435.84, 698.25, 581.59], [37.0, 443.78, 697.46, 573.61], [38.0, 451.72, 696.66, 565.63], [39.0, 459.66, 695.87, 557.65], [40.0, 467.6, 695.08, 549.67], [41.0, 475.54, 694.22, 541.68], [42.0, 483.48, 693.24, 533.68], [43.0, 491.42, 692.21, 525.68], [44.0, 499.36, 691.15, 517.67], [45.0, 507.3, 690.13, 509.66], [46.0, 515.24, 689.19, 501.67], [47.0, 523.18, 688.37, 493.68], [48.0, 531.12, 687.73, 485.72], [49.0, 539.06, 687.31, 477.77], [50.0, 547.0, 687.16, 469.82], [51.0, 554.94, 687.16, 461.88], [52.0, 562.88, 687.16, 453.94], [53.0, 570.82, 687.16, 446.0], [54.0, 578.76, 687.16, 438.06], [55.0, 586.7, 687.16, 430.12], [56.0, 594.64, 687.16, 422.18], [57.0, 602.58, 687.16, 414.24], [58.0, 610.52, 687.16, 406.3], [59.0, 618.46, 687.16, 398.36], [60.0, 626.4, 687.16, 390.42], [61.0, 634.34, 687.08, 382.48], [62.0, 642.28, 686.87, 374.54], [63.0, 650.22, 686.55, 366.59], [64.0, 658.16, 686.15, 358.64], [65.0, 666.1, 685.68, 350.69], [66.0, 674.04, 685.16, 342.73], [67.0, 681.98, 684.64, 334.78], [68.0, 689.92, 684.12, 326.82], [69.0, 697.86, 683.63, 318.86], [70.0, 705.8, 683.2, 310.91], [71.0, 713.74, 682.84, 302.96], [72.0, 721.68, 682.53, 295.02], [73.0, 729.62, 682.26, 287.07], [74.0, 737.56, 681.99, 279.13], [75.0, 745.5, 681.71, 271.18], [76.0, 753.44, 681.38, 263.24], [77.0, 761.38, 681.0, 255.29], [78.0, 769.32, 680.53, 247.33], [79.0, 777.26, 679.95, 239.37], [80.0, 785.2, 679.24, 231.4], [81.0, 793.14, 677.58, 223.28], [82.0, 801.08, 674.6, 214.8], [83.0, 809.02, 670.98, 206.07], [84.0, 816.96, 667.36, 197.34], [85.0, 824.9, 663.87, 188.67], [86.0, 832.84, 660.12, 179.89], [87.0, 840.78, 656.03, 170.96], [88.0, 848.72, 651.52, 161.82], [89.0, 856.66, 646.58, 152.47], [90.0, 864.6, 641.12, 142.83], [91.0, 872.54, 634.92, 132.76], [92.0, 880.48, 627.76, 122.07], [93.0, 888.42, 618.47, 109.84], [94.0, 896.36, 607.27, 96.11], [95.0, 904.3, 596.08, 82.39], [96.0, 912.24, 586.3, 69.79], [97.0, 920.18, 576.52, 57.19], [98.0, 928.12, 564.4, 42.69], [99.0, 936.06, 546.04, 22.67], [100, 944.0, 524.8, 0.0]]};
+  const s3Path = el('s3-curve');
+  s3Path.style.strokeDasharray = S3.len + ' ' + (S3.len + 10);
+  s3Path.style.strokeDashoffset = S3.len;
+
+  function s3At(p) {
+    // p in [0,100], table sorted ascending by p
+    const tb = S3.table;
+    if (p <= tb[0][0]) return tb[0];
+    if (p >= tb[tb.length - 1][0]) return tb[tb.length - 1];
+    for (let i = 0; i < tb.length - 1; i++) {
+      if (tb[i][0] <= p && p <= tb[i + 1][0]) {
+        const t = (p - tb[i][0]) / (tb[i + 1][0] - tb[i][0]);
+        return [
+          p,
+          tb[i][1] + (tb[i + 1][1] - tb[i][1]) * t,
+          tb[i][2] + (tb[i + 1][2] - tb[i][2]) * t,
+          tb[i][3] + (tb[i + 1][3] - tb[i][3]) * t
+        ];
+      }
+    }
+    return tb[tb.length - 1];
+  }
+  const s3State = { p: 100 };
+  function curveV(p) {
+    if (p >= 80) return 3.81 + (4.2 - 3.81) * Math.pow((p - 80) / 20, 1.35);
+    if (p >= 20) return 3.71 + (3.81 - 3.71) * ((p - 20) / 60);
+    return Math.max(3.2, 3.20 + (3.71 - 3.20) * Math.pow(p / 20, 1.6));
+  }
+  function setS3(p) {
+    const at = s3At(p);
+    const x = at[1], y = at[2], dist = at[3];
+    s3Path.style.strokeDashoffset = (S3.len - dist).toFixed(2);
+    el('s3-cliprect').setAttribute('x', x.toFixed(1));
+    el('s3-cliprect').setAttribute('width', Math.max(0, 944 - x).toFixed(1));
+    el('s3-area').style.opacity = 1;
+    ['s3-dot', 's3-dot-pulse'].forEach(function (id) {
+      el(id).setAttribute('cx', x.toFixed(1));
+      el(id).setAttribute('cy', y.toFixed(1));
+    });
+    el('s3-beam').setAttribute('x1', x.toFixed(1));
+    el('s3-beam').setAttribute('x2', x.toFixed(1));
+    el('s3-beam').setAttribute('y1', y.toFixed(1));
+    const v = curveV(p);
+    el('s3-pct').textContent = fa(Math.round(p)) + '٪';
+    el('s3-volt').textContent = v.toFixed(2) + 'V';
+    const col = v >= 3.7 ? '#38BDF8' : (v >= 3.45 ? '#FBBF24' : '#FF4D6D');
+    el('s3-dot').setAttribute('stroke', col);
+    el('s3-dot-pulse').setAttribute('stroke', col);
+    el('s3-pct').style.color = v >= 3.7 ? '#2BF7AE' : (v >= 3.45 ? '#FCD34D' : '#FF7189');
+  }
+  setS3(100);
+
+  // draw segments
+  tl.to(s3State, { p: 80, duration: 1.45, ease: 'sine.inOut', onUpdate: function () { setS3(s3State.p); } }, B('s3_b1') + 0.22);
+  tl.to(s3State, { p: 20, duration: 3.85, ease: 'sine.inOut', onUpdate: function () { setS3(s3State.p); } }, B('s3_b2') + 0.12);
+  tl.to(s3State, { p: 8, duration: 1.65, ease: 'power2.in', onUpdate: function () { setS3(s3State.p); } }, B('s3_b3') + 0.45);
+  tl.to(s3State, { p: 1, duration: 0.38, ease: 'power3.out', onUpdate: function () { setS3(s3State.p); } }, B('s3_b4') + 0.12);
+  tl.to(s3State, { p: 0, duration: 0.5, ease: 'power2.out', onUpdate: function () { setS3(s3State.p); } }, B('s3_b4') + 0.88);
+
+  // bands & tags
+  tl.fromTo('#s3-band-flat', { opacity: 0 }, { opacity: 1, duration: 0.4 }, B('s3_b2') + 0.30);
+  tl.fromTo('#s3-tag-flat', { opacity: 0, y: 14, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: 'back.out(1.6)' }, B('s3_b2') + 0.45);
+  tl.fromTo('#s3-band-cliff', { opacity: 0 }, { opacity: 1, duration: 0.3 }, B('s3_b3') + 0.28);
+  tl.fromTo('#s3-tag-cliff', { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2)' }, B('s3_b3') + 0.5);
+  // camera punch at cliff
+  tl.to('#camera-rig', { scale: 1.028, duration: 0.28, ease: 'power2.out' }, B('s3_b3') + 0.62);
+  tl.to('#camera-rig', { scale: 1, duration: 0.4, ease: 'power2.inOut' }, B('s3_b3') + 1.85);
+  // dot pulse loop (linearly grow & fade alongside pulse circle) using repeating pulse is ambient; just one-shot pulses
+  tl.fromTo('#s3-dot-pulse', { attr: { r: 16 }, opacity: 0.85 }, { attr: { r: 40 }, opacity: 0, duration: 0.7, ease: 'power1.out', immediateRender: false }, B('s3_b1') + 0.5);
+  // 1% glitch / vanish
+  const tGlitch = B('s3_b4') + 0.78;
+  tl.to('#s3-dot', { keyframes: [{ opacity: 0.15, duration: 0.06 }, { opacity: 1, duration: 0.06 }, { opacity: 0.25, duration: 0.06 }, { opacity: 1, duration: 0.08 }, { opacity: 0, duration: 0.12 }] }, tGlitch);
+  tl.to('#s3-dot-pulse', { keyframes: [{ opacity: 0.7, duration: 0.08 }, { opacity: 0.1, duration: 0.08 }, { opacity: 0.7, duration: 0.09 }, { opacity: 0, duration: 0.15 }] }, tGlitch);
+  tl.to('#s3-beam', { opacity: 0, duration: 0.2 }, tGlitch + 0.26);
+  tl.fromTo('#s3-stamp', { opacity: 0, scale: 1.7, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.32, ease: 'back.out(2.4)' }, tGlitch + 0.28);
+  tl.to('#s3-card', { borderColor: '#FF4D6D', boxShadow: '0 30px 84px rgba(0,0,0,.55), 0 0 70px rgba(255,77,109,.4)', duration: 0.15 }, tGlitch + 0.25);
+  tl.to('#camera-rig', { keyframes: [{ x: -9, y: 6, duration: 0.06 }, { x: 8, y: -6, duration: 0.06 }, { x: -5, y: 3, duration: 0.06 }, { x: 0, y: 0, duration: 0.1 }] }, tGlitch + 0.26);
+  // calibration chips
+  tl.fromTo('#s3-chip1', { y: 30, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(1.6)' }, B('s3_b1') + 0.35);
+  tl.fromTo('#s3-chip2', { y: 30, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(1.6)' }, B('s3_b2') + 1.65);
+  tl.fromTo('#s3-chip3', { y: 30, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(1.6)' }, B('s3_b3') + 0.85);
+  tl.fromTo('#s3-chip4', { y: 30, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(1.6)' }, B('s3_b4') + 0.1);
+
+  /* ======================================================================
+     SCENE 4 — cold / old battery & sudden shutdown
+     ====================================================================== */
+  const S4 = {"lenN": 906.57, "lenC": 782.45}; // {lenN, lenC}
+  const coldPath = el('s4-cold');
+  coldPath.style.strokeDasharray = S4.lenC + ' ' + (S4.lenC + 10);
+  coldPath.style.strokeDashoffset = S4.lenC;
+  // draw cold curve during b1 + b2 (it bends harder & ends at 12%)
+  tl.to(coldPath, { strokeDashoffset: 0, duration: 4.5, ease: 'sine.inOut' }, B('s4_b1') + 0.25);
+  tl.fromTo('#s4-band', { opacity: 0 }, { opacity: 1, duration: 0.4 }, B('s4_b2') + 1.1);
+  tl.fromTo('#s4-tag-cliff', { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2)' }, B('s4_b2') + 1.3);
+  // cutoff X marker at end of cold curve
+  tl.to('#s4-x', { opacity: 1, duration: 0.12, ease: 'power2.out' }, B('s4_b2') + 2.05);
+  tl.fromTo('#s4-x', { scale: 1.5, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, B('s4_b2') + 2.05);
+  tl.fromTo('#s4-tag-cut', { opacity: 0, y: 10, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: 'back.out(1.8)' }, B('s4_b2') + 2.15);
+  tl.to('#s4-chartcard', { borderColor: 'rgba(255,77,109,.55)', duration: 0.25 }, B('s4_b2') + 2.1);
+
+  // radar sweep loop
+  loop('#s4-radar-sweep', { rotation: 360, transformOrigin: '50% 50%', duration: 1.9, repeat: -1, ease: 'none' });
+  // typing dots loop
+  document.querySelectorAll('.tdot').forEach(function (d, i) {
+    loop(d, { opacity: 0.15, y: -4, duration: 0.42, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: i * 0.14 });
+  });
+
+  // phone 12% pulse during b3
+  tl.to('#s4-pct', { keyframes: [{ scale: 1.1, duration: 0.16 }, { scale: 1, duration: 0.18 }, { scale: 1.1, duration: 0.16 }, { scale: 1, duration: 0.18 }] }, B('s4_b3') + 0.15);
+  tl.to('#s4-battfill', { keyframes: [{ opacity: 0.35, duration: 0.16 }, { opacity: 1, duration: 0.16 }, { opacity: 0.4, duration: 0.16 }, { opacity: 1, duration: 0.16 }] }, B('s4_b3') + 0.15);
+
+  // blackout at cutoff
+  const tCut = B('s4_b3') + 1.82;
+  tl.to('#s4-blackout', { opacity: 1, duration: 0.09, ease: 'power2.out' }, tCut);
+  tl.fromTo('#s4-bo-flash', { opacity: 0.95 }, { opacity: 0, duration: 0.34, ease: 'power2.out' }, tCut);
+  tl.fromTo('#s4-phonecard', { borderColor: 'rgba(255,77,109,.8)', boxShadow: '0 0 80px rgba(255,77,109,.45)' }, { borderColor: 'rgba(255,77,109,.55)', boxShadow: '0 24px 64px rgba(0,0,0,.5)', duration: 0.5, immediateRender: false }, tCut);
+  tl.fromTo('#s4-blackout .bo-title', { scale: 1.35 }, { scale: 1, duration: 0.36, ease: 'back.out(2)' }, tCut + 0.03);
+  tl.to('#s4-blackout .bo-ic', { keyframes: [{ opacity: 0.3, duration: 0.07 }, { opacity: 1, duration: 0.07 }, { opacity: 0.4, duration: 0.07 }, { opacity: 1, duration: 0.1 }] }, tCut + 0.12);
+  tl.to('#camera-rig', { keyframes: [{ x: -14, y: 9, duration: 0.07 }, { x: 12, y: -9, duration: 0.07 }, { x: -8, y: 6, duration: 0.07 }, { x: 6, y: -4, duration: 0.07 }, { x: 0, y: 0, duration: 0.12 }] }, tCut + 0.04);
+  tl.to('#s4-blackout .bo-sub1', { opacity: 1, y: 0, duration: 0.28 }, tCut + 0.22);
+  tl.to('#s4-blackout .bo-sub2', { opacity: 1, y: 0, duration: 0.3 }, B('s4_b4') + 0.15);
+  gsap.set('#s4-blackout .bo-sub1, #s4-blackout .bo-sub2', { y: 10 });
+
+  /* ======================================================================
+     SCENE 5 — sweet spot 20-80
+     ====================================================================== */
+  gsap.set('#s5-fill', { width: '20%' });
+  gsap.set('#s6-p4 .p-radio i', { scale: 0.3 });
+  tl.to('#s5-fill', { width: '80%', duration: 1.15, ease: 'power2.out' }, B('s5_b1') + 0.42);
+  tl.to('#s5-fill', { width: '55%', duration: 0.5, ease: 'power2.inOut' }, B('s5_b1') + 1.62);
+  tl.fromTo('#s5-safe', { opacity: 0.2 }, { opacity: 1, duration: 0.3 }, B('s5_b1') + 0.5);
+  tl.to('#s5-safe', { boxShadow: '0 0 40px rgba(16,245,160,.4) inset, 0 0 26px rgba(16,245,160,.35)', duration: 0.4, yoyo: true, repeat: 1 }, B('s5_b1') + 0.55);
+  tl.fromTo('#s5-mark20', { opacity: 0, y: 12, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'back.out(1.8)' }, B('s5_b1') + 0.55);
+  tl.fromTo('#s5-mark80', { opacity: 0, y: 12, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'back.out(1.8)' }, B('s5_b1') + 1.35);
+  tl.fromTo('#s5-label', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(1.8)' }, B('s5_b1') + 0.8);
+  // warnings during b2
+  tl.fromTo('#s5-warn-high', { y: 34, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.5)' }, B('s5_b2') + 0.22);
+  tl.fromTo('#s5-warn-low', { y: 34, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.5)' }, B('s5_b2') + 0.82);
+  tl.to('#s5-high', { keyframes: [{ opacity: 0.25, duration: 0.14 }, { opacity: 1, duration: 0.16 }, { opacity: 0.35, duration: 0.14 }, { opacity: 1, duration: 0.18 }] }, B('s5_b2') + 0.26);
+  tl.to('#s5-low', { keyframes: [{ opacity: 0.25, duration: 0.14 }, { opacity: 1, duration: 0.16 }, { opacity: 0.35, duration: 0.14 }, { opacity: 1, duration: 0.18 }] }, B('s5_b2') + 0.86);
+  // benefits during b3
+  tl.fromTo('#s5-benefits', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, B('s5_b3') + 0.08);
+  tl.fromTo('#s5-ben1 .ben-check', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: 'back.out(2.2)' }, B('s5_b3') + 0.2);
+  tl.fromTo('#s5-ben2 .ben-check', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: 'back.out(2.2)' }, B('s5_b3') + 0.58);
+  tl.fromTo('#s5-save', { y: 20, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(1.6)' }, B('s5_b3') + 1.15);
+
+  /* ======================================================================
+     SCENE 6 — CTA / loop
+     ====================================================================== */
+  const pollTimes = [0.12, 0.28, 0.44, 0.60];
+  ['#s6-p1', '#s6-p2', '#s6-p3', '#s6-p4'].forEach(function (sel, i) {
+    tl.fromTo(sel, { y: 30, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.34, ease: 'back.out(1.6)' }, B('s6_b1') + pollTimes[i]);
+  });
+  // tap on "زیر ۵٪"
+  const tTap = B('s6_b1') + 1.55;
+  tl.to('#s6-p4', { scale: 0.955, duration: 0.07, ease: 'power2.in' }, tTap);
+  tl.to('#s6-p4', { scale: 1, duration: 0.22, ease: 'back.out(2.5)' }, tTap + 0.07);
+  tl.to('#s6-p4', { borderColor: 'rgba(255,77,109,.78)', backgroundColor: '#1E0A11', boxShadow: '0 0 44px rgba(255,77,109,.26)', duration: 0.18 }, tTap + 0.02);
+  tl.to('#s6-p4 .p-radio', { borderColor: '#FF7189', duration: 0.15 }, tTap + 0.02);
+  tl.to('#s6-p4 .p-radio i', { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(2.5)' }, tTap + 0.04);
+  tl.to('#s6-p4 .p-txt', { color: '#FFC2CC', duration: 0.15 }, tTap + 0.02);
+  tl.fromTo('#s6-ripple', { scale: 0.2, opacity: 0.85 }, { scale: 2.4, opacity: 0, duration: 0.55, ease: 'power2.out' }, tTap + 0.02);
+  // CTA
+  tl.fromTo('#s6-cta', { y: 40, opacity: 0, scale: 0.82 }, { y: 0, opacity: 1, scale: 1, duration: 0.42, ease: 'back.out(1.8)' }, B('s6_b1') + 0.95);
+  tl.fromTo('#s6-bubble', { y: 16, opacity: 0, scale: 0.7 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, B('s6_b1') + 1.10);
+  document.querySelectorAll('#s6-bubble i').forEach(function (d, i) {
+    loop(d, { opacity: 0.2, y: -5, duration: 0.36, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: i * 0.12 });
+  });
+  tl.fromTo('#s6-share', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, B('s6_b2') + 1.12);
+  tl.fromTo('#s6-share .share-ic', { x: 40, rotation: -14, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, duration: 0.45, ease: 'back.out(1.8)' }, B('s6_b2') + 1.18);
+  tl.fromTo('#s6-loop', { opacity: 0 }, { opacity: 1, duration: 0.4 }, B('s6_b2') + 1.85);
+  // CTA breathing glow loop
+  loop('#s6-cta', { boxShadow: '0 22px 70px rgba(16,245,160,.5), 0 0 90px rgba(56,189,248,.38), inset 0 2px 0 rgba(255,255,255,.55)', duration: 1.1, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+
+  /* ---------- seek / contract ---------- */
+  function seek(t) {
+    t = Math.max(0, Math.min(TOTAL, t));
+    tl.time(t, false);
+    for (let i = 0; i < ambient.length; i++) ambient[i].totalTime(t);
+  }
+  window.__timelines = { 'exp-tech-battery-myth-01': tl };
+  window.__hf = { duration: TOTAL, seek: seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>
