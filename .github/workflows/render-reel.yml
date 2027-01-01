@@ -1,0 +1,122 @@
+name: Render Reel MP4 + Cover
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition folder under compositions/ (e.g. part19-l3-simple-present-positive-explore)"
+        required: true
+        default: "part19-l3-simple-present-positive-explore"
+        type: string
+      cover:
+        description: "Optional cover folder under covers/html/ (leave empty to skip the cover PNG)"
+        required: false
+        default: "part19-cover-explore"
+        type: string
+      fps:
+        description: "Frames per second"
+        required: false
+        default: "30"
+        type: string
+      test_seconds:
+        description: "Optional smoke-test length in seconds (blank = full reel; e.g. 5 renders only the first 5s)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reel-render-${{ inputs.composition }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Build sparse checkout list
+        id: sparse
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          COVER: ${{ inputs.cover }}
+        run: |
+          COMPOSITION="$(printf '%s' "$COMPOSITION" | tr -d '[:space:]')"
+          COVER="$(printf '%s' "$COVER" | tr -d '[:space:]')"
+          if [ -z "$COMPOSITION" ]; then
+            echo "::error::composition input is required"
+            exit 1
+          fi
+          {
+            echo "paths<<EOF"
+            echo "compositions/$COMPOSITION"
+            echo "scripts"
+            if [ -n "$COVER" ]; then
+              echo "covers/html/$COVER"
+            fi
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Checkout composition, scripts and cover (sparse)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: ${{ steps.sparse.outputs.paths }}
+          sparse-checkout-cone-mode: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python -m pip install --disable-pip-version-check playwright pillow
+
+      - name: Install Chromium and system dependencies
+        run: python -m playwright install --with-deps chromium
+
+      - name: Ensure ffmpeg is available
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Render reel MP4 (+ optional cover PNG)
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          COVER: ${{ inputs.cover }}
+          FPS: ${{ inputs.fps }}
+          TEST_SECONDS: ${{ inputs.test_seconds }}
+        run: |
+          COMPOSITION="$(printf '%s' "$COMPOSITION" | tr -d '[:space:]')"
+          COVER="$(printf '%s' "$COVER" | tr -d '[:space:]')"
+          FPS="$(printf '%s' "${FPS:-30}" | tr -d '[:space:]')"
+          TEST_SECONDS="$(printf '%s' "$TEST_SECONDS" | tr -d '[:space:]')"
+
+          ARGS=(--composition "$COMPOSITION" --fps "$FPS" --out out/reel.mp4 --cover-out out/cover.png)
+          if [ -n "$COVER" ]; then
+            ARGS+=(--cover "$COVER")
+          fi
+          if [ -n "$TEST_SECONDS" ]; then
+            ARGS+=(--start 0 --end "$TEST_SECONDS")
+            echo "Smoke test: rendering only the first ${TEST_SECONDS}s"
+          fi
+
+          echo "python scripts/render_reel.py ${ARGS[*]}"
+          python scripts/render_reel.py "${ARGS[@]}"
+          test -s out/reel.mp4
+
+      - name: Upload reel artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ inputs.composition }}
+          path: |
+            out/reel.mp4
+            out/cover.png
+          if-no-files-found: error
+          retention-days: 14
