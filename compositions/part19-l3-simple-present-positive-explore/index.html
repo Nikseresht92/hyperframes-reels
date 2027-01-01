@@ -356,6 +356,7 @@ html, body {
             <span class="wblock wb-subj" style="font-size:38px; padding:6px 16px;">we</span>
             <span class="wblock wb-subj" style="font-size:38px; padding:6px 16px;">they</span>
           </div>
+          <div id="s2-t1-hint" style="position:absolute; left:30px; right:30px; bottom:22px; opacity:0; text-align:center; font-size:27px; font-weight:900; color:#475569; border:3px dashed #94A3B8; border-radius:14px; padding:5px 14px;">فعل چی می‌گیره؟</div>
           <div class="ltr-row" id="s2-t1-rule" style="opacity:0; gap:12px;">
             <span style="font-size:34px; font-weight:900; color:#111827;">→</span>
             <span class="fa-token" style="background:#16A34A; color:#FFFFFF;">فعل ساده</span>
@@ -410,6 +411,7 @@ html, body {
               <span class="ltr" style="color:#0F172A; font-size:28px;">he</span> ← فعل باید <span class="ltr" style="color:#15803D; font-size:28px;">s</span> بگیره
             </div>
           </div>
+          <div id="s3-nextq" style="position:absolute; left:40px; right:40px; bottom:42px; opacity:0; text-align:center; font-size:29px; font-weight:900; color:#6D28D9;">و <span class="ltr" style="color:#0F172A; font-size:31px;">They</span> چی؟</div>
           <div id="s3-r2" style="opacity:0; display:flex; flex-direction:column; gap:8px;">
             <div class="ltr-row" style="gap:10px;">
               <span class="wblock wb-subj">They</span>
@@ -510,6 +512,7 @@ html, body {
             <span class="wblock wb-verb" style="font-size:32px; padding:5px 12px;">stud<span class="es-hi">ies</span></span>
             <span class="wblock wb-obj" style="font-size:32px; padding:5px 12px;">her lessons.</span>
           </div>
+          <div id="s4-tease-hint" style="position:absolute; left:0; right:0; bottom:74px; opacity:0; text-align:center; font-size:27px; font-weight:900; color:#92400E;">دو تا فعل دیگه از کتاب</div>
           <div id="s4-tease-next" style="opacity:0; background:#111827; color:#FACC15; font-size:28px; font-weight:900; padding:8px 20px; border-radius:16px; border:4px solid #111111; text-align:center;">
             قانون املای <span class="ltr" style="font-size:30px;">s, es, ies</span> ← ویدیوی بعدی
           </div>
@@ -536,7 +539,7 @@ html, body {
         <!-- Trap 1: Singular name without pronoun -->
         <div class="trap-row" id="tr-1">
           <div class="trap-head">۱. اسم یک نفر، بدون ضمیر</div>
-          <div class="ltr-row" id="tr1-map" style="opacity:0; gap:8px;">
+          <div class="ltr-row" id="tr1-map" style="gap:8px;">
             <span class="wblock wb-subj" style="font-size:33px; padding:5px 12px;">Yasin</span>
             <span class="wblock wb-subj" style="font-size:33px; padding:5px 12px;">My friend</span>
             <span style="font-size:30px; font-weight:900; color:#111827;">=</span>
@@ -559,7 +562,7 @@ html, body {
         <!-- Trap 2: Two people -->
         <div class="trap-row" id="tr-2">
           <div class="trap-head">۲. دو نفر با هم = <span class="ltr" style="font-size:30px;">they</span></div>
-          <div class="ltr-row" id="tr2-map" style="opacity:0; gap:10px;">
+          <div class="ltr-row" id="tr2-map" style="gap:10px;">
             <span class="wblock wb-subj" style="font-size:34px; padding:5px 14px;">Ali and Reza</span>
             <span style="font-size:30px; font-weight:900; color:#111827;">=</span>
             <span class="wblock wb-be" style="font-size:34px; padding:5px 14px;">they</span>
@@ -624,7 +627,7 @@ html, body {
                 <span class="ltr" style="font-size:34px; color:#FFFFFF;">New Year holidays.</span>
               </div>
               <div id="s6-clue" style="opacity:0; background:#FFFFFF; color:#0F766E; border:3px solid #0F766E; border-radius:999px; padding:3px 18px; font-size:25px; font-weight:900;">
-                سرنخ: فاعل یک نفره یا چند نفر؟
+                سرنخ: به فاعل دقت کن
               </div>
             </div>
           </div>
@@ -736,6 +739,8 @@ tl.to("#s2-concept", { opacity:0.32, duration:0.26 }, 14.94);
 tl.fromTo("#s2-team1", { opacity:0, x:60 }, { opacity:1, x:0, duration:0.30, ease:"back.out(1.4)", immediateRender:false }, 14.94);
 tl.fromTo("#s2-t1-chips > span", { opacity:0, scale:0.7, y:14 }, { opacity:1, scale:1, y:0, duration:0.20, stagger:0.16, ease:"back.out(2)", immediateRender:false }, 15.45);
 tl.fromTo("#s2-t1-rule", { opacity:0, x:-36, scale:0.9 }, { opacity:1, x:0, scale:1, duration:0.28, ease:"back.out(1.6)", immediateRender:false }, 18.21);
+tl.fromTo("#s2-t1-hint", { opacity:0 }, { opacity:1, duration:0.18, immediateRender:false }, 15.70);
+tl.to("#s2-t1-hint", { opacity:0, duration:0.14 }, 18.05);
 tl.to("#s2-team1", { scale:1.03, duration:0.16, yoyo:true, repeat:1, ease:"power2.out" }, 18.60);
 // Team 2 enters
 tl.fromTo("#s2-team2", { opacity:0, x:60 }, { opacity:1, x:0, duration:0.30, ease:"back.out(1.4)", immediateRender:false }, 19.95);
@@ -756,6 +761,8 @@ tl.fromTo("#s3-note1", { opacity:0, y:12 }, { opacity:1, y:0, duration:0.22, eas
 // They like tennis — no s (beat b3)
 tl.to("#s3-r1", { opacity:0.34, duration:0.22 }, 30.44);
 tl.fromTo("#s3-r2", { opacity:0, y:22 }, { opacity:1, y:0, duration:0.26, ease:"back.out(1.5)", immediateRender:false }, 30.44);
+tl.fromTo("#s3-nextq", { opacity:0 }, { opacity:1, duration:0.20, immediateRender:false }, 27.25);
+tl.to("#s3-nextq", { opacity:0, duration:0.14 }, 30.30);
 tl.to("#s3-r2 .wblock", { y:-8, duration:0.11, stagger:0.04, yoyo:true, repeat:1, ease:"sine.inOut" }, 30.70);
 // Textbook lines (beat b4)
 tl.fromTo("#s3-book", { opacity:0, y:28 }, { opacity:1, y:0, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 31.86);
@@ -785,6 +792,8 @@ tl.fromTo("#s4-ex2-tag", { opacity:0, y:12 }, { opacity:1, y:0, duration:0.24, e
 tl.to("#s4-ex2", { opacity:0.34, duration:0.22 }, 48.31);
 tl.fromTo("#s4-tease", { opacity:0, y:26, scale:0.96 }, { opacity:1, y:0, scale:1, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 48.31);
 tl.fromTo("#s4-tease-a", { opacity:0, y:14, scale:0.9 }, { opacity:1, y:0, scale:1, duration:0.24, ease:"back.out(1.7)", immediateRender:false }, 50.65);
+tl.fromTo("#s4-tease-hint", { opacity:0 }, { opacity:1, duration:0.20, immediateRender:false }, 48.80);
+tl.to("#s4-tease-hint", { opacity:0, duration:0.14 }, 50.50);
 tl.fromTo("#s4-tease-b", { opacity:0, y:14, scale:0.9 }, { opacity:1, y:0, scale:1, duration:0.24, ease:"back.out(1.7)", immediateRender:false }, 51.90);
 tl.fromTo("#s4-tease-next", { opacity:0, y:14 }, { opacity:1, y:0, duration:0.26, ease:"back.out(1.5)", immediateRender:false }, 55.00);
 tl.to("#s4-tease-next", { scale:1.04, duration:0.24, yoyo:true, repeat:2, ease:"sine.inOut" }, 55.40);
@@ -794,18 +803,18 @@ switchScene("#sc4", "#sc5", 59.196, "whip");
 tl.fromTo("#s5-duo", { opacity:0, scale:0.9, y:20 }, { opacity:1, scale:1, y:0, duration:0.28, ease:"back.out(1.5)", immediateRender:false }, 59.196);
 // Trap 1
 tl.fromTo("#tr-1", { opacity:0, y:26 }, { opacity:1, y:0, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 59.20);
-tl.fromTo("#tr1-map", { opacity:0, y:16, scale:0.94 }, { opacity:1, y:0, scale:1, duration:0.26, ease:"back.out(1.5)", immediateRender:false }, 62.09);
-tl.fromTo("#tr1-bad", { opacity:0, scale:0.86 }, { opacity:1, scale:1, duration:0.22, immediateRender:false }, 64.70);
+tl.to("#tr1-map", { scale:1.05, duration:0.22, yoyo:true, repeat:1, ease:"power2.out" }, 62.09);
+tl.fromTo("#tr1-bad", { opacity:0, scale:0.86 }, { opacity:1, scale:1, duration:0.22, immediateRender:false }, 62.60);
 tl.to("#tr1-strike", { strokeDashoffset:0, duration:0.24, ease:"power2.out" }, 65.95);
 tl.to("#camera-rig", { x:-6, duration:0.05, yoyo:true, repeat:4, ease:"none" }, 65.95);
 tl.to("#camera-rig", { x:0, duration:0.05 }, 66.25);
 tl.to("#tr1-bad", { opacity:0.42, duration:0.20 }, 67.36);
 tl.fromTo("#tr1-good", { opacity:0, scale:0.86, x:-20 }, { opacity:1, scale:1, x:0, duration:0.26, ease:"back.out(1.7)", immediateRender:false }, 67.36);
 // Trap 2
-tl.to("#tr-1", { opacity:0.30, duration:0.22 }, 68.30);
+tl.to("#tr-1", { opacity:0.34, duration:0.22 }, 68.30);
 tl.fromTo("#tr-2", { opacity:0, y:26 }, { opacity:1, y:0, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 68.30);
-tl.fromTo("#tr2-map", { opacity:0, y:16, scale:0.94 }, { opacity:1, y:0, scale:1, duration:0.26, ease:"back.out(1.5)", immediateRender:false }, 70.13);
-tl.fromTo("#tr2-bad", { opacity:0, scale:0.86 }, { opacity:1, scale:1, duration:0.22, immediateRender:false }, 71.20);
+tl.to("#tr2-map", { scale:1.05, duration:0.22, yoyo:true, repeat:1, ease:"power2.out" }, 70.13);
+tl.fromTo("#tr2-bad", { opacity:0, scale:0.86 }, { opacity:1, scale:1, duration:0.22, immediateRender:false }, 70.50);
 tl.to("#tr2-strike", { strokeDashoffset:0, duration:0.24, ease:"power2.out" }, 71.90);
 tl.to("#tr2-bad", { opacity:0.42, duration:0.20 }, 72.34);
 tl.fromTo("#tr2-good", { opacity:0, scale:0.86, x:-20 }, { opacity:1, scale:1, x:0, duration:0.26, ease:"back.out(1.7)", immediateRender:false }, 72.34);
@@ -814,12 +823,13 @@ tl.to("#tr2-sum > span", { scale:1.06, duration:0.18, stagger:0.20, yoyo:true, r
 
 // ===== SCENE 6: CHEAT SHEET + COMMENT CHALLENGE (76.981 -> 99.176) =====
 switchScene("#sc5", "#sc6", 76.981, "drop");
+tl.set("#s6-cheat", { y:230 }, 0.01);
 tl.to("#s6-cheat", { scale:1.02, duration:0.20, yoyo:true, repeat:1, ease:"power2.out" }, 76.98);
 tl.fromTo("#ch-1", { opacity:0, x:30 }, { opacity:1, x:0, duration:0.26, ease:"back.out(1.4)", immediateRender:false }, 78.64);
 tl.fromTo("#ch-2", { opacity:0, x:30 }, { opacity:1, x:0, duration:0.26, ease:"back.out(1.4)", immediateRender:false }, 81.59);
 tl.fromTo("#ch-3", { opacity:0, x:30 }, { opacity:1, x:0, duration:0.26, ease:"back.out(1.4)", immediateRender:false }, 83.40);
 // One-focal-point: dim cheat sheet as challenge arrives (beat b4)
-tl.to("#s6-cheat", { opacity:0.32, duration:0.26 }, 85.20);
+tl.to("#s6-cheat", { y:0, opacity:0.32, duration:0.30, ease:"power3.out" }, 85.20);
 tl.fromTo("#s6-chal", { opacity:0, y:34, scale:0.94 }, { opacity:1, y:0, scale:1, duration:0.32, ease:"back.out(1.5)", immediateRender:false }, 85.28);
 tl.fromTo("#s6-blank", { scaleX:0.5, opacity:0.4 }, { scaleX:1, opacity:1, duration:0.24, yoyo:true, repeat:1, ease:"power2.out", immediateRender:false }, 86.40);
 // Options (beat b5)
