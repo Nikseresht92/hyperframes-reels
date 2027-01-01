@@ -1,0 +1,808 @@
+{
+ "clips": [
+  {
+   "name": "cls19_01",
+   "scene": 1,
+   "start": 0.0,
+   "end": 12.61,
+   "duration": 12.61,
+   "beats": [
+    "s1_b1",
+    "s1_b2",
+    "s1_b3",
+    "s1_b4"
+   ],
+   "beat_times": [
+    {
+     "id": "s1_b1",
+     "start": 0.0,
+     "end": 2.345,
+     "dur": 2.345
+    },
+    {
+     "id": "s1_b2",
+     "start": 2.425,
+     "end": 7.311,
+     "dur": 4.886
+    },
+    {
+     "id": "s1_b3",
+     "start": 7.391,
+     "end": 9.238,
+     "dur": 1.847
+    },
+    {
+     "id": "s1_b4",
+     "start": 9.318,
+     "end": 12.61,
+     "dur": 3.292
+    }
+   ]
+  },
+  {
+   "name": "cls19_02",
+   "scene": 2,
+   "start": 12.81,
+   "end": 32.054,
+   "duration": 19.244,
+   "beats": [
+    "s2_b1",
+    "s2_b2",
+    "s2_b3",
+    "s2_b4",
+    "s2_b5",
+    "s2_b6"
+   ],
+   "beat_times": [
+    {
+     "id": "s2_b1",
+     "start": 12.81,
+     "end": 14.651,
+     "dur": 1.841
+    },
+    {
+     "id": "s2_b2",
+     "start": 14.731,
+     "end": 17.798,
+     "dur": 3.067
+    },
+    {
+     "id": "s2_b3",
+     "start": 17.878,
+     "end": 20.968,
+     "dur": 3.09
+    },
+    {
+     "id": "s2_b4",
+     "start": 21.048,
+     "end": 24.605,
+     "dur": 3.557
+    },
+    {
+     "id": "s2_b5",
+     "start": 24.685,
+     "end": 30.158,
+     "dur": 5.473
+    },
+    {
+     "id": "s2_b6",
+     "start": 30.238,
+     "end": 32.054,
+     "dur": 1.816
+    }
+   ]
+  },
+  {
+   "name": "cls19_03",
+   "scene": 3,
+   "start": 32.254,
+   "end": 60.666,
+   "duration": 28.412,
+   "beats": [
+    "s3_b1",
+    "s3_b2",
+    "s3_b3",
+    "s3_b4",
+    "s3_b5",
+    "s3_b6",
+    "s3_b7",
+    "s3_b8"
+   ],
+   "beat_times": [
+    {
+     "id": "s3_b1",
+     "start": 32.254,
+     "end": 35.715,
+     "dur": 3.461
+    },
+    {
+     "id": "s3_b2",
+     "start": 35.795,
+     "end": 39.368,
+     "dur": 3.573
+    },
+    {
+     "id": "s3_b3",
+     "start": 39.448,
+     "end": 43.104,
+     "dur": 3.656
+    },
+    {
+     "id": "s3_b4",
+     "start": 43.184,
+     "end": 48.9,
+     "dur": 5.716
+    },
+    {
+     "id": "s3_b5",
+     "start": 48.98,
+     "end": 51.269,
+     "dur": 2.289
+    },
+    {
+     "id": "s3_b6",
+     "start": 51.349,
+     "end": 53.826,
+     "dur": 2.477
+    },
+    {
+     "id": "s3_b7",
+     "start": 53.906,
+     "end": 57.219,
+     "dur": 3.313
+    },
+    {
+     "id": "s3_b8",
+     "start": 57.299,
+     "end": 60.666,
+     "dur": 3.367
+    }
+   ]
+  },
+  {
+   "name": "cls19_04",
+   "scene": 4,
+   "start": 60.866,
+   "end": 86.542,
+   "duration": 25.676,
+   "beats": [
+    "s4_b1",
+    "s4_b2",
+    "s4_b3",
+    "s4_b4",
+    "s4_b5",
+    "s4_b6",
+    "s4_b7"
+   ],
+   "beat_times": [
+    {
+     "id": "s4_b1",
+     "start": 60.866,
+     "end": 65.949,
+     "dur": 5.083
+    },
+    {
+     "id": "s4_b2",
+     "start": 66.029,
+     "end": 67.954,
+     "dur": 1.925
+    },
+    {
+     "id": "s4_b3",
+     "start": 68.034,
+     "end": 72.163,
+     "dur": 4.129
+    },
+    {
+     "id": "s4_b4",
+     "start": 72.243,
+     "end": 78.263,
+     "dur": 6.02
+    },
+    {
+     "id": "s4_b5",
+     "start": 78.343,
+     "end": 81.319,
+     "dur": 2.976
+    },
+    {
+     "id": "s4_b6",
+     "start": 81.399,
+     "end": 84.378,
+     "dur": 2.979
+    },
+    {
+     "id": "s4_b7",
+     "start": 84.458,
+     "end": 86.542,
+     "dur": 2.084
+    }
+   ]
+  },
+  {
+   "name": "cls19_05",
+   "scene": 5,
+   "start": 86.742,
+   "end": 112.087,
+   "duration": 25.345,
+   "beats": [
+    "s5_b1",
+    "s5_b2",
+    "s5_b3",
+    "s5_b4",
+    "s5_b5",
+    "s5_b6",
+    "s5_b7",
+    "s5_b8"
+   ],
+   "beat_times": [
+    {
+     "id": "s5_b1",
+     "start": 86.742,
+     "end": 88.384,
+     "dur": 1.642
+    },
+    {
+     "id": "s5_b2",
+     "start": 88.464,
+     "end": 91.468,
+     "dur": 3.004
+    },
+    {
+     "id": "s5_b3",
+     "start": 91.548,
+     "end": 94.106,
+     "dur": 2.558
+    },
+    {
+     "id": "s5_b4",
+     "start": 94.186,
+     "end": 96.102,
+     "dur": 1.916
+    },
+    {
+     "id": "s5_b5",
+     "start": 96.182,
+     "end": 100.408,
+     "dur": 4.226
+    },
+    {
+     "id": "s5_b6",
+     "start": 100.488,
+     "end": 103.864,
+     "dur": 3.376
+    },
+    {
+     "id": "s5_b7",
+     "start": 103.944,
+     "end": 108.414,
+     "dur": 4.47
+    },
+    {
+     "id": "s5_b8",
+     "start": 108.494,
+     "end": 112.087,
+     "dur": 3.593
+    }
+   ]
+  },
+  {
+   "name": "cls19_06",
+   "scene": 6,
+   "start": 112.287,
+   "end": 138.173,
+   "duration": 25.886,
+   "beats": [
+    "s6_b1",
+    "s6_b2",
+    "s6_b3",
+    "s6_b4",
+    "s6_b5",
+    "s6_b6",
+    "s6_b7"
+   ],
+   "beat_times": [
+    {
+     "id": "s6_b1",
+     "start": 112.287,
+     "end": 114.582,
+     "dur": 2.295
+    },
+    {
+     "id": "s6_b2",
+     "start": 114.662,
+     "end": 117.636,
+     "dur": 2.974
+    },
+    {
+     "id": "s6_b3",
+     "start": 117.716,
+     "end": 123.681,
+     "dur": 5.965
+    },
+    {
+     "id": "s6_b4",
+     "start": 123.761,
+     "end": 127.567,
+     "dur": 3.806
+    },
+    {
+     "id": "s6_b5",
+     "start": 127.647,
+     "end": 131.148,
+     "dur": 3.501
+    },
+    {
+     "id": "s6_b6",
+     "start": 131.228,
+     "end": 134.861,
+     "dur": 3.633
+    },
+    {
+     "id": "s6_b7",
+     "start": 134.941,
+     "end": 138.173,
+     "dur": 3.232
+    }
+   ]
+  },
+  {
+   "name": "cls19_07",
+   "scene": 7,
+   "start": 138.373,
+   "end": 162.652,
+   "duration": 24.279,
+   "beats": [
+    "s7_b1",
+    "s7_b2",
+    "s7_b3",
+    "s7_b4",
+    "s7_b5"
+   ],
+   "beat_times": [
+    {
+     "id": "s7_b1",
+     "start": 138.373,
+     "end": 141.855,
+     "dur": 3.482
+    },
+    {
+     "id": "s7_b2",
+     "start": 141.935,
+     "end": 149.508,
+     "dur": 7.573
+    },
+    {
+     "id": "s7_b3",
+     "start": 149.588,
+     "end": 154.019,
+     "dur": 4.431
+    },
+    {
+     "id": "s7_b4",
+     "start": 154.099,
+     "end": 157.633,
+     "dur": 3.534
+    },
+    {
+     "id": "s7_b5",
+     "start": 157.713,
+     "end": 162.652,
+     "dur": 4.939
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "s1_b1",
+   "scene": 1,
+   "start": 0.0,
+   "end": 2.345,
+   "dur": 2.345,
+   "spoken": "سلام بچه‌ها. بیاین با یک سؤال ساده شروع کنیم.",
+   "sub": "سلام بچه‌ها. بیاین با یک سؤال ساده شروع کنیم."
+  },
+  {
+   "id": "s1_b2",
+   "scene": 1,
+   "start": 2.425,
+   "end": 7.311,
+   "dur": 4.886,
+   "spoken": "فرق این دو جمله فقط یک حرف اِسه: هی لایک تِنیس، یا هی لایکس تِنیس.",
+   "sub": "فرق این دو جمله فقط یک حرف <span class=\"en-inline\">s</span> ه:<br/><span class=\"en-inline\">He like tennis</span> یا <span class=\"en-inline\">He likes tennis</span>"
+  },
+  {
+   "id": "s1_b3",
+   "scene": 1,
+   "start": 7.391,
+   "end": 9.238,
+   "dur": 1.847,
+   "spoken": "ولی کدوم درسته؟ و چرا؟",
+   "sub": "ولی کدوم درسته؟ و چرا؟"
+  },
+  {
+   "id": "s1_b4",
+   "scene": 1,
+   "start": 9.318,
+   "end": 12.61,
+   "dur": 3.292,
+   "spoken": "نگران نباش. توی دو دقیقه و نیم، قدم به قدم یاد می‌گیریم.",
+   "sub": "نگران نباش. توی <span class=\"fa-hi\">دو دقیقه و نیم</span>، قدم به قدم یاد می‌گیریم."
+  },
+  {
+   "id": "s2_b1",
+   "scene": 2,
+   "start": 12.81,
+   "end": 14.651,
+   "dur": 1.841,
+   "spoken": "اول از همه ببینیم حال ساده یعنی چی.",
+   "sub": "اول از همه ببینیم <span class=\"fa-hi\">حال ساده</span> یعنی چی."
+  },
+  {
+   "id": "s2_b2",
+   "scene": 2,
+   "start": 14.731,
+   "end": 17.798,
+   "dur": 3.067,
+   "spoken": "حال ساده برای کارهای تکراری و عادت‌های هر روزه‌ست.",
+   "sub": "حال ساده برای <span class=\"fa-hi\">کارهای تکراری</span> و عادت‌های هر روزه‌ست."
+  },
+  {
+   "id": "s2_b3",
+   "scene": 2,
+   "start": 17.878,
+   "end": 20.968,
+   "dur": 3.09,
+   "spoken": "مثلاً هر روز درس می‌خونیم، یا هر روز به مدرسه می‌ریم.",
+   "sub": "مثلاً هر روز درس می‌خونیم، یا هر روز به مدرسه می‌ریم."
+  },
+  {
+   "id": "s2_b4",
+   "scene": 2,
+   "start": 21.048,
+   "end": 24.605,
+   "dur": 3.557,
+   "spoken": "یا مثلاً من فوتبال دوست دارم؛ این یک حقیقت همیشگیه.",
+   "sub": "یا مثلاً من فوتبال دوست دارم؛ این یک <span class=\"fa-hi\">حقیقت همیشگیه</span>."
+  },
+  {
+   "id": "s2_b5",
+   "scene": 2,
+   "start": 24.685,
+   "end": 30.158,
+   "dur": 5.473,
+   "spoken": "پس حال ساده برای عادت‌ها و حقیقت‌های همیشگیه، نه کاری که الان همین لحظه داره انجام میشه.",
+   "sub": "پس حال ساده برای عادت‌ها و حقیقت‌های همیشگیه، نه کاری که <span class=\"fa-hi\">الان همین لحظه</span> داره انجام میشه."
+  },
+  {
+   "id": "s2_b6",
+   "scene": 2,
+   "start": 30.238,
+   "end": 32.054,
+   "dur": 1.816,
+   "spoken": "مراقب باش این دو تا رو با هم قاطی نکنی.",
+   "sub": "مراقب باش این دو تا رو با هم <span class=\"fa-hi\">قاطی نکنی</span>."
+  },
+  {
+   "id": "s3_b1",
+   "scene": 3,
+   "start": 32.254,
+   "end": 35.715,
+   "dur": 3.461,
+   "spoken": "حالا مهم‌ترین نکتهٔ حال ساده: فاعل‌ها دو تیم می‌شن.",
+   "sub": "حالا مهم‌ترین نکته: <span class=\"fa-hi\">فاعل‌ها دو تیم می‌شن</span>."
+  },
+  {
+   "id": "s3_b2",
+   "scene": 3,
+   "start": 35.795,
+   "end": 39.368,
+   "dur": 3.573,
+   "spoken": "تیم اول: آی، یو، وی، دِی.",
+   "sub": "تیم اول: <span class=\"en-inline\">I, you, we, they</span>"
+  },
+  {
+   "id": "s3_b3",
+   "scene": 3,
+   "start": 39.448,
+   "end": 43.104,
+   "dur": 3.656,
+   "spoken": "این‌ها هیچ فرقی با هم ندارن؛ فعل بعدشون ساده می‌مونه و هیچ اِسی نمی‌گیره.",
+   "sub": "این‌ها فعل <span class=\"fa-hi\">ساده</span> می‌گیرن؛ هیچ <span class=\"en-inline\">s</span> اضافه‌ای نمی‌گیره."
+  },
+  {
+   "id": "s3_b4",
+   "scene": 3,
+   "start": 43.184,
+   "end": 48.9,
+   "dur": 5.716,
+   "spoken": "مثلاً آی لایک، وی اِستادی، دِی پِلِی. بدون هیچ اِس اضافه‌ای.",
+   "sub": "مثلاً <span class=\"en-inline\">I like</span>، <span class=\"en-inline\">We study</span>، <span class=\"en-inline\">They play</span> — بدون <span class=\"en-inline\">s</span>"
+  },
+  {
+   "id": "s3_b5",
+   "scene": 3,
+   "start": 48.98,
+   "end": 51.269,
+   "dur": 2.289,
+   "spoken": "تیم دوم: هی، شی، ایت.",
+   "sub": "تیم دوم: <span class=\"en-inline\">he, she, it</span>"
+  },
+  {
+   "id": "s3_b6",
+   "scene": 3,
+   "start": 51.349,
+   "end": 53.826,
+   "dur": 2.477,
+   "spoken": "این‌ها یک نفرن؛ بعدشون فعل یک اِس آخرش می‌گیره.",
+   "sub": "اینا یک نفره‌ن؛ فعلشون <span class=\"fa-hi\">یک s آخرش می‌گیره</span>."
+  },
+  {
+   "id": "s3_b7",
+   "scene": 3,
+   "start": 53.906,
+   "end": 57.219,
+   "dur": 3.313,
+   "spoken": "مثلاً هی لایکس، شی ریدز، ایت درینکس.",
+   "sub": "مثلاً <span class=\"en-inline\">He likes</span>، <span class=\"en-inline\">She reads</span>، <span class=\"en-inline\">It drinks</span>"
+  },
+  {
+   "id": "s3_b8",
+   "scene": 3,
+   "start": 57.299,
+   "end": 60.666,
+   "dur": 3.367,
+   "spoken": "همین یک تفاوت، تمام قانون حال ساده‌ست.",
+   "sub": "همین یک تفاوت، <span class=\"fa-hi\">تمام قانون</span> حال ساده‌ست."
+  },
+  {
+   "id": "s4_b1",
+   "scene": 4,
+   "start": 60.866,
+   "end": 65.949,
+   "dur": 5.083,
+   "spoken": "خب، برگردیم سر سؤال اول. هی لایک تِنیس، یا هی لایکس تِنیس؟",
+   "sub": "سؤال اول: <span class=\"en-inline\">He like tennis</span> یا <span class=\"en-inline\">He likes tennis</span>؟"
+  },
+  {
+   "id": "s4_b2",
+   "scene": 4,
+   "start": 66.029,
+   "end": 67.954,
+   "dur": 1.925,
+   "spoken": "جواب درست: هی لایکس تِنیس.",
+   "sub": "جواب درست: <span class=\"en-inline\">He likes tennis</span>"
+  },
+  {
+   "id": "s4_b3",
+   "scene": 4,
+   "start": 68.034,
+   "end": 72.163,
+   "dur": 4.129,
+   "spoken": "چون فاعلش هی هست، یعنی از تیم دوم، پس فعلش اِس می‌گیره.",
+   "sub": "چون فاعلش <span class=\"en-inline\">he</span> هست، از تیم دومه؛ پس فعلش <span class=\"en-inline\">s</span> می‌گیره."
+  },
+  {
+   "id": "s4_b4",
+   "scene": 4,
+   "start": 72.243,
+   "end": 78.263,
+   "dur": 6.02,
+   "spoken": "حالا دِی لایک تِنیس درسته، چون دِی از تیم اوله و فعل ساده می‌مونه.",
+   "sub": "و <span class=\"en-inline\">They like tennis</span> هم درسته، چون <span class=\"en-inline\">they</span> از تیم اوله."
+  },
+  {
+   "id": "s4_b5",
+   "scene": 4,
+   "start": 78.343,
+   "end": 81.319,
+   "dur": 2.976,
+   "spoken": "کتاب هم دقیقاً همین جدول رو اورده، صفحهٔ پنجاه و پنج.",
+   "sub": "کتاب هم دقیقاً همین جدول رو اورده: <span class=\"fa-hi\">صفحهٔ ۵۵</span>"
+  },
+  {
+   "id": "s4_b6",
+   "scene": 4,
+   "start": 81.399,
+   "end": 84.378,
+   "dur": 2.979,
+   "spoken": "آی، وی، یو، دِی لایک نیو یِر هالیدِیز.",
+   "sub": "<span class=\"en-inline\">I / We / You / They like New Year holidays.</span>"
+  },
+  {
+   "id": "s4_b7",
+   "scene": 4,
+   "start": 84.458,
+   "end": 86.542,
+   "dur": 2.084,
+   "spoken": "هی، شی لایکس نیو یِر هالیدِیز.",
+   "sub": "<span class=\"en-inline\">He / She likes New Year holidays.</span>"
+  },
+  {
+   "id": "s5_b1",
+   "scene": 5,
+   "start": 86.742,
+   "end": 88.384,
+   "dur": 1.642,
+   "spoken": "حالا دو مثال دیگه از کتاب.",
+   "sub": "حالا دو مثال دیگه از کتاب."
+  },
+  {
+   "id": "s5_b2",
+   "scene": 5,
+   "start": 88.464,
+   "end": 91.468,
+   "dur": 3.004,
+   "spoken": "وی اِستادی اینگلیش؛ یعنی ما انگلیسی می‌خونیم.",
+   "sub": "<span class=\"en-inline\">We study English.</span> یعنی ما انگلیسی می‌خونیم."
+  },
+  {
+   "id": "s5_b3",
+   "scene": 5,
+   "start": 91.548,
+   "end": 94.106,
+   "dur": 2.558,
+   "spoken": "چون وی از تیم اوله، فعل بدون اِس می‌مونه.",
+   "sub": "چون <span class=\"en-inline\">we</span> از تیم اوله، فعل <span class=\"fa-hi\">بدون s</span> می‌مونه."
+  },
+  {
+   "id": "s5_b4",
+   "scene": 5,
+   "start": 94.186,
+   "end": 96.102,
+   "dur": 1.916,
+   "spoken": "ولی یاسین ریدز اَ نیوزپِیپِر.",
+   "sub": "ولی <span class=\"en-inline\">Yasin reads a newspaper.</span>"
+  },
+  {
+   "id": "s5_b5",
+   "scene": 5,
+   "start": 96.182,
+   "end": 100.408,
+   "dur": 4.226,
+   "spoken": "یاسین اسم یک نفره، یعنی جای هی می‌شینه؛ پس فعلش حتماً اِس می‌گیره.",
+   "sub": "<span class=\"en-inline\">Yasin</span> اسم یک نفره؛ جای <span class=\"en-inline\">he</span> می‌شینه، پس <span class=\"fa-hi\">s</span> می‌گیره."
+  },
+  {
+   "id": "s5_b6",
+   "scene": 5,
+   "start": 100.488,
+   "end": 103.864,
+   "dur": 3.376,
+   "spoken": "فقط بدونین بعضی فعل‌ها آخرشون یک تغییر کوچیکی هم می‌کنن.",
+   "sub": "فقط بدونین بعضی فعل‌ها آخرشون <span class=\"fa-hi\">تغییر کوچیک</span> می‌کنن."
+  },
+  {
+   "id": "s5_b7",
+   "scene": 5,
+   "start": 103.944,
+   "end": 108.414,
+   "dur": 4.47,
+   "spoken": "مثلاً علی واچِز تی وی، یا زهرا اِستادیز هِر لِسِنز.",
+   "sub": "مثلاً <span class=\"en-inline\">Ali watches TV</span> یا <span class=\"en-inline\">Zahra studies her lessons</span>"
+  },
+  {
+   "id": "s5_b8",
+   "scene": 5,
+   "start": 108.494,
+   "end": 112.087,
+   "dur": 3.593,
+   "spoken": "قاعدهٔ کامل املاش رو توی ویدیوی بعدی مفصل می‌گیم.",
+   "sub": "قاعدهٔ کامل املاش رو توی <span class=\"fa-hi\">ویدیوی بعدی</span> مفصل می‌گیم."
+  },
+  {
+   "id": "s6_b1",
+   "scene": 6,
+   "start": 112.287,
+   "end": 114.582,
+   "dur": 2.295,
+   "spoken": "دو تا تلهٔ امتحانی که خیلی‌ها توش می‌افتن.",
+   "sub": "دو تا <span class=\"fa-hi\">تلهٔ امتحانی</span> که خیلی‌ها توش می‌افتن."
+  },
+  {
+   "id": "s6_b2",
+   "scene": 6,
+   "start": 114.662,
+   "end": 117.636,
+   "dur": 2.974,
+   "spoken": "تلهٔ اول: فاعل اسم یک نفره، نه ضمیر.",
+   "sub": "تلهٔ اول: فاعل <span class=\"fa-hi\">اسم یک نفره</span>، نه ضمیر."
+  },
+  {
+   "id": "s6_b3",
+   "scene": 6,
+   "start": 117.716,
+   "end": 123.681,
+   "dur": 5.965,
+   "spoken": "مثل مای فرِند، زهرا، یا یاسین. این‌ها مثل هی و شی هستن، پس فعل اِس می‌خواد.",
+   "sub": "این سه تا مثل <span class=\"en-inline\">he / she</span> هستن؛ پس <span class=\"en-inline\">s</span> می‌خواد."
+  },
+  {
+   "id": "s6_b4",
+   "scene": 6,
+   "start": 123.761,
+   "end": 127.567,
+   "dur": 3.806,
+   "spoken": "مثلاً مای فرِند لایکس فوتبال، نه مای فرِند لایک فوتبال.",
+   "sub": "<span class=\"en-inline\">My friend likes football</span> — نه <span class=\"en-inline\">My friend like football</span>"
+  },
+  {
+   "id": "s6_b5",
+   "scene": 6,
+   "start": 127.647,
+   "end": 131.148,
+   "dur": 3.501,
+   "spoken": "تلهٔ دوم: دو نفر که با اَند به هم وصل شدن.",
+   "sub": "تلهٔ دوم: <span class=\"fa-hi\">دو نفر</span> که با <span class=\"en-inline\">and</span> به هم وصل شدن."
+  },
+  {
+   "id": "s6_b6",
+   "scene": 6,
+   "start": 131.228,
+   "end": 134.861,
+   "dur": 3.633,
+   "spoken": "علی اند رضا یعنی دِی، یعنی جمع؛ پس اِس نمی‌گیره.",
+   "sub": "<span class=\"en-inline\">Ali and Reza</span> یعنی <span class=\"en-inline\">they</span>، یعنی جمع؛ پس <span class=\"en-inline\">s</span> نمی‌گیره."
+  },
+  {
+   "id": "s6_b7",
+   "scene": 6,
+   "start": 134.941,
+   "end": 138.173,
+   "dur": 3.232,
+   "spoken": "مثلاً علی اند رضا پِلِی فوتبال، بدون اِس.",
+   "sub": "<span class=\"en-inline\">Ali and Reza play football</span> — بدون <span class=\"en-inline\">s</span>"
+  },
+  {
+   "id": "s7_b1",
+   "scene": 7,
+   "start": 138.373,
+   "end": 141.855,
+   "dur": 3.482,
+   "spoken": "و این هم خلاصهٔ کامل قانون حال ساده. سیوش کن.",
+   "sub": "و این هم <span class=\"fa-hi\">خلاصهٔ کامل</span> قانون حال ساده. سیوش کن."
+  },
+  {
+   "id": "s7_b2",
+   "scene": 7,
+   "start": 141.935,
+   "end": 149.508,
+   "dur": 7.573,
+   "spoken": "تیم اول: فعل ساده. تیم دوم: فعل با اِس. اسم یک نفر هم مثل هی و شی‌ست.",
+   "sub": "تیم اول: فعل ساده • تیم دوم: فعل با <span class=\"en-inline\">s</span><br/>اسم یک نفر هم مثل <span class=\"en-inline\">he / she</span>"
+  },
+  {
+   "id": "s7_b3",
+   "scene": 7,
+   "start": 149.588,
+   "end": 154.019,
+   "dur": 4.431,
+   "spoken": "حالا نوبت توئه: مای سیستِر، جای خالی، نیو یِر هالیدِیز.",
+   "sub": "حالا نوبت توئه: <span class=\"en-inline\">My sister ___ New Year holidays.</span>"
+  },
+  {
+   "id": "s7_b4",
+   "scene": 7,
+   "start": 154.099,
+   "end": 157.633,
+   "dur": 3.534,
+   "spoken": "کدوم یکی درسته؟ لایک، لایکس، یا لایکینگ؟",
+   "sub": "<span class=\"en-inline\">A) like</span> • <span class=\"en-inline\">B) likes</span> • <span class=\"en-inline\">C) liking</span> — کدوم درسته؟"
+  },
+  {
+   "id": "s7_b5",
+   "scene": 7,
+   "start": 157.713,
+   "end": 162.652,
+   "dur": 4.939,
+   "spoken": "سرنخ: مای سیستِر چند نفره؟ جوابت رو کامنت کن و بفرست برای همکلاسیت.",
+   "sub": "<span class=\"fa-hi\">سرنخ</span>: <span class=\"en-inline\">My sister</span> چند نفره؟ جوابت رو <span class=\"fa-hi\">کامنت کن</span>."
+  }
+ ],
+ "gap_inter_scene": 0.2,
+ "gap_intra_scene": 0.08,
+ "tail": 0.85,
+ "tempo": 1.2,
+ "total_dur": 163.502
+}
