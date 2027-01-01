@@ -895,7 +895,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#05070C;font-fam
   // slow drain 100 -> 20
   tl.to(s1, { pct: 20, duration: 3.35, ease: 'power1.inOut', onUpdate: function () { setS1(s1.pct); } }, 0.75);
   // slow card pops on "از صد تا بیست آروم"
-  tl.fromTo('#s1-card-slow', { y: 44, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.5)' }, B('s1_b2') + 0.12);
+  tl.fromTo('#s1-card-slow', { y: 44, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.5)' }, B('s1_b2') + 0.02);
   // fast drain 20 -> 1
   const tFast = B('s1_b2') + 1.38;
   tl.to(s1, { pct: 1, duration: 0.52, ease: 'power2.in', onUpdate: function () { setS1(s1.pct); } }, tFast);
@@ -1122,7 +1122,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#05070C;font-fam
   tl.fromTo('#s5-benefits', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, B('s5_b3') + 0.08);
   tl.fromTo('#s5-ben1 .ben-check', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: 'back.out(2.2)' }, B('s5_b3') + 0.2);
   tl.fromTo('#s5-ben2 .ben-check', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: 'back.out(2.2)' }, B('s5_b3') + 0.58);
-  tl.fromTo('#s5-save', { y: 20, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(1.6)' }, B('s5_b3') + 1.15);
+  tl.fromTo('#s5-save', { y: 20, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(1.6)' }, B('s5_b3') + 0.85);
 
   /* ======================================================================
      SCENE 6 — CTA / loop
@@ -1146,9 +1146,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#05070C;font-fam
   document.querySelectorAll('#s6-bubble i').forEach(function (d, i) {
     loop(d, { opacity: 0.2, y: -5, duration: 0.36, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: i * 0.12 });
   });
-  tl.fromTo('#s6-share', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, B('s6_b2') + 1.12);
-  tl.fromTo('#s6-share .share-ic', { x: 40, rotation: -14, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, duration: 0.45, ease: 'back.out(1.8)' }, B('s6_b2') + 1.18);
-  tl.fromTo('#s6-loop', { opacity: 0 }, { opacity: 1, duration: 0.4 }, B('s6_b2') + 1.85);
+  tl.fromTo('#s6-share', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, B('s6_b2') + 0.85);
+  tl.fromTo('#s6-share .share-ic', { x: 40, rotation: -14, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, duration: 0.45, ease: 'back.out(1.8)' }, B('s6_b2') + 0.92);
+  tl.fromTo('#s6-loop', { opacity: 0 }, { opacity: 1, duration: 0.4 }, B('s6_b2') + 1.50);
   // CTA breathing glow loop
   loop('#s6-cta', { boxShadow: '0 22px 70px rgba(16,245,160,.5), 0 0 90px rgba(56,189,248,.38), inset 0 2px 0 rgba(255,255,255,.55)', duration: 1.1, yoyo: true, repeat: -1, ease: 'sine.inOut' });
 
