@@ -1,0 +1,102 @@
+{
+  "clips": [
+    {
+      "name": "exp19_01",
+      "scene": 1,
+      "start": 0.0,
+      "end": 9.466,
+      "duration": 9.466,
+      "beats": [
+        "s1_b1",
+        "s1_b2",
+        "s1_b3",
+        "s1_b4",
+        "s1_b5"
+      ]
+    },
+    {
+      "name": "exp19_02",
+      "scene": 2,
+      "start": 9.666,
+      "end": 25.292,
+      "duration": 15.626,
+      "beats": [
+        "s2_b1",
+        "s2_b2",
+        "s2_b3",
+        "s2_b4",
+        "s2_b5",
+        "s2_b6",
+        "s2_b7"
+      ]
+    },
+    {
+      "name": "exp19_03",
+      "scene": 3,
+      "start": 25.492,
+      "end": 38.124,
+      "duration": 12.632,
+      "beats": [
+        "s3_b1",
+        "s3_b2",
+        "s3_b3",
+        "s3_b4",
+        "s3_b5"
+      ]
+    },
+    {
+      "name": "exp19_04",
+      "scene": 4,
+      "start": 38.324,
+      "end": 58.996,
+      "duration": 20.672,
+      "beats": [
+        "s4_b1",
+        "s4_b2",
+        "s4_b3",
+        "s4_b4",
+        "s4_b5",
+        "s4_b6",
+        "s4_b7"
+      ]
+    },
+    {
+      "name": "exp19_05",
+      "scene": 5,
+      "start": 59.196,
+      "end": 76.781,
+      "duration": 17.585,
+      "beats": [
+        "s5_b1",
+        "s5_b2",
+        "s5_b3",
+        "s5_b4",
+        "s5_b5",
+        "s5_b6",
+        "s5_b7",
+        "s5_b8"
+      ]
+    },
+    {
+      "name": "exp19_06",
+      "scene": 6,
+      "start": 76.981,
+      "end": 98.326,
+      "duration": 21.345,
+      "beats": [
+        "s6_b1",
+        "s6_b2",
+        "s6_b3",
+        "s6_b4",
+        "s6_b5",
+        "s6_b6",
+        "s6_b7"
+      ]
+    }
+  ],
+  "gap_inter_scene": 0.2,
+  "gap_intra_scene": 0.08,
+  "tail": 0.85,
+  "tempo": 1.4,
+  "total_dur": 99.176
+}

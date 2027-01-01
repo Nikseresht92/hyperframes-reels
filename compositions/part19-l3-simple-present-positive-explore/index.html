@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>@Prospect.pro — Simple Present: Concept &amp; Affirmative (Explore)</title>
+<script src="assets/js/gsap.min.js"></script>
+<style>
+@font-face { font-family:'Lalezar'; src:url('assets/fonts/Lalezar-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight:900; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Regular.ttf') format('truetype'); font-weight:400; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Bold.ttf') format('truetype'); font-weight:700; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body {
+  width:1080px; height:1920px; overflow:hidden;
+  font-family:'Vazirmatn',sans-serif;
+  background:#0F172A;
+  -webkit-font-smoothing:antialiased;
+}
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+#camera-rig { position:absolute; inset:0; width:1080px; height:1920px; transform-origin:540px 960px; }
+.scene { position:absolute; inset:0; width:1080px; height:1920px; overflow:hidden; opacity:0; }
+
+/* Spider-Verse Pop-Art Comic Book Palettes */
+.bg-hazard { background:radial-gradient(circle at 50% 36%, #FF3D7F 0%, #E11D48 48%, #7F0931 86%, #3B061B 100%); }
+.bg-blue   { background:radial-gradient(circle at 50% 36%, #38BDF8 0%, #2563EB 52%, #1E3A8A 100%); }
+.bg-purple { background:radial-gradient(circle at 50% 38%, #C084FC 0%, #9333EA 50%, #4C1D95 100%); }
+.bg-teal   { background:radial-gradient(circle at 50% 36%, #22D3EE 0%, #0891B2 48%, #0E4D64 84%, #06283D 100%); }
+.bg-orange { background:radial-gradient(circle at 50% 36%, #FBBF24 0%, #EA580C 52%, #7C2D12 100%); }
+.bg-green  { background:radial-gradient(circle at 50% 38%, #34D399 0%, #059669 52%, #064E3B 100%); }
+
+/* Layered Comic Studio Textures */
+.tex-vignette { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 44%, transparent 54%, rgba(10,10,22,0.38) 100%); }
+.comic-frame {
+  position:absolute; top:22px; left:20px; right:20px; bottom:262px; pointer-events:none; z-index:3;
+  border:4px solid rgba(255,255,255,0.22); border-radius:36px;
+  box-shadow:inset 0 0 0 3px rgba(17,17,17,0.18);
+}
+.comic-benday {
+  position:absolute; inset:-96px; pointer-events:none; opacity:0.22;
+  background-image:
+    radial-gradient(circle, rgba(17,17,17,0.38) 4.2px, transparent 4.8px),
+    radial-gradient(circle, rgba(255,255,255,0.55) 2.6px, transparent 3.1px);
+  background-size:32px 32px, 32px 32px;
+  background-position:0 0, 16px 16px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0.22) 28%, rgba(0,0,0,1) 82%);
+  mask-image:radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0.22) 28%, rgba(0,0,0,1) 82%);
+}
+.comic-slash {
+  position:absolute; left:-140px; right:-140px; top:38%; height:360px; pointer-events:none;
+  transform:rotate(-8deg);
+  background:linear-gradient(180deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.03) 100%);
+  border-top:5px solid rgba(17,17,17,0.14);
+  border-bottom:5px solid rgba(17,17,17,0.14);
+}
+.comic-burst.gold {
+  position:absolute; left:50%; top:46%; width:2300px; height:2300px; transform:translate(-50%,-50%);
+  pointer-events:none; opacity:0.17;
+  background:repeating-conic-gradient(from 6deg, #FDE047 0deg 7deg, transparent 7deg 20deg);
+}
+.tex-grid { position:absolute; inset:-96px; pointer-events:none; opacity:0.15; background-image:linear-gradient(to right, rgba(255,255,255,0.58) 2px, transparent 2px), linear-gradient(to bottom, rgba(255,255,255,0.58) 2px, transparent 2px); background-size:60px 60px; }
+.tex-dots { position:absolute; inset:-96px; pointer-events:none; opacity:0.19; background-image:radial-gradient(rgba(255,255,255,0.90) 3.8px, transparent 4.3px); background-size:36px 36px; }
+.tex-bands { position:absolute; inset:-220px; pointer-events:none; opacity:0.15; background:repeating-linear-gradient(-26deg, #FFFFFF 0px, #FFFFFF 38px, transparent 38px, transparent 104px); }
+.tex-ripples { position:absolute; inset:0; pointer-events:none; }
+.rc { position:absolute; left:50%; top:48%; transform:translate(-50%,-50%); border-radius:50%; border:4px solid rgba(255,255,255,0.18); }
+.rc-dash { border-style:dashed; border-color:rgba(253,224,71,0.34); }
+
+/* Studio Poster Scene 1 Lighting */
+.hk-bloom { position:absolute; left:50%; top:66%; width:900px; height:900px; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none; background:radial-gradient(circle, rgba(253,224,71,0.28) 0%, rgba(244,63,94,0.10) 45%, transparent 72%); }
+.hk-sheen { position:absolute; inset:-240px; pointer-events:none; background:linear-gradient(122deg, transparent 36%, rgba(255,255,255,0.09) 46%, rgba(255,255,255,0.02) 52%, transparent 62%); }
+.hk-halo { position:relative; width:365px; height:365px; display:flex; align-items:center; justify-content:center; }
+.hk-halo-ring {
+  position:absolute; inset:10px; border-radius:50%;
+  background:radial-gradient(circle, rgba(253,224,71,0.34) 0%, rgba(255,255,255,0.08) 60%, transparent 74%);
+  border:4px dashed rgba(253,224,71,0.62);
+}
+.hazard-tape {
+  position:absolute; left:-60px; right:-60px; height:26px; z-index:20;
+  background:repeating-linear-gradient(-45deg, #FACC15 0px, #FACC15 26px, #111827 26px, #111827 52px);
+  border-top:4px solid #111111; border-bottom:4px solid #111111;
+  box-shadow:0 6px 16px rgba(0,0,0,0.4);
+}
+
+/* Persistent Chrome */
+.progress-track { position:absolute; top:0; left:0; right:0; height:11px; background:rgba(0,0,0,0.30); z-index:95; }
+#progress-fill { height:100%; width:0%; background:#FACC15; }
+.top-watermark {
+  position:absolute; top:40px; left:0; right:0; z-index:85;
+  display:flex; justify-content:center; align-items:center; gap:10px;
+  color:rgba(255,255,255,0.70); font-size:26px; font-weight:700;
+  text-shadow:0 2px 6px rgba(0,0,0,0.3); pointer-events:none;
+}
+.top-watermark .wm-handle { font-family:'Andika',sans-serif; font-weight:700; direction:ltr; unicode-bidi:isolate; }
+.bottom-bar { position:absolute; bottom:246px; left:-40px; right:-40px; height:11px; background:#FACC15; border-top:3.5px solid #111111; border-bottom:3.5px solid #111111; transform:rotate(-1.1deg); z-index:80; opacity:0.94; }
+
+/* Live Subtitles */
+#sub-wrap { position:absolute; bottom:285px; left:40px; right:40px; z-index:88; display:flex; justify-content:center; pointer-events:none; }
+.sub-item {
+  position:absolute; bottom:0;
+  background:rgba(15,23,42,0.95); color:#FFFFFF;
+  font-size:37px; font-weight:700; line-height:1.38; text-align:center;
+  padding:14px 28px; border-radius:22px;
+  border:3.5px solid rgba(255,255,255,0.22);
+  box-shadow:0 10px 26px rgba(0,0,0,0.44);
+  max-width:990px; opacity:0; transform:translateY(8px);
+}
+.en-inline { direction:ltr; unicode-bidi:isolate; display:inline-block; font-family:'Andika',sans-serif; font-weight:700; color:#FACC15; margin:0 4px; }
+.fa-hi { color:#FACC15; font-weight:900; }
+
+/* Scene Headers */
+.kicker {
+  position:absolute; top:102px; left:50%; transform:translateX(-50%);
+  background:#FACC15; color:#111111; font-size:33px; font-weight:900;
+  padding:9px 34px; border-radius:999px; border:4px solid #111111;
+  box-shadow:0 6px 0 #111111; white-space:nowrap;
+  display:inline-flex; align-items:center; gap:10px; z-index:10;
+}
+.headline {
+  position:absolute; top:180px; left:30px; right:30px; text-align:center;
+  color:#FFFFFF; font-family:'Lalezar',sans-serif; font-size:80px; line-height:1.10;
+  text-shadow:0 7px 0 #111111, 0 14px 26px rgba(0,0,0,0.40); z-index:10;
+}
+
+/* Safe Content Stage (y: 300px -> 1470px) */
+.stage-col {
+  position:absolute; top:300px; left:40px; right:40px; height:1170px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+  z-index:12;
+}
+
+/* Comic Cards & Tabs */
+.card {
+  position:relative; background:#FFFFFF; border:6px solid #111111; border-radius:30px;
+  box-shadow:0 11px 0 #111111, 0 20px 34px rgba(0,0,0,0.32);
+  padding:22px 22px; width:100%;
+}
+.card-tab {
+  position:absolute; top:-26px; right:26px;
+  background:#111827; color:#FACC15; font-size:28px; font-weight:900;
+  padding:6px 24px; border-radius:16px; border:4px solid #111111;
+  box-shadow:0 4px 0 #111111;
+}
+.vocab-pill {
+  display:inline-flex; align-items:center; gap:10px;
+  background:#FEF9C3; color:#111827; font-size:29px; font-weight:900;
+  padding:6px 22px; border-radius:999px; border:4px solid #111111;
+  box-shadow:0 5px 0 #111111;
+}
+.speech-bubble {
+  background:#FFFFFF; color:#111827; font-size:31px; font-weight:900;
+  padding:14px 22px; border-radius:24px; border:5px solid #111111;
+  box-shadow:0 7px 0 #111111; text-align:center;
+}
+
+/* Tactile Word Tokens (Strict LTR) */
+.ltr { direction:ltr; unicode-bidi:isolate; font-family:'Andika',sans-serif; font-weight:700; display:inline-block; }
+.ltr-row { direction:ltr; unicode-bidi:isolate; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:nowrap; }
+.wblock {
+  direction:ltr; unicode-bidi:isolate;
+  font-family:'Andika',sans-serif; font-weight:700; font-size:44px;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:8px 18px; border-radius:18px; border:4.5px solid #111111;
+  box-shadow:0 6px 0 #111111; white-space:nowrap;
+}
+.wb-subj { background:#111827; color:#FFFFFF; }
+.wb-be   { background:#38BDF8; color:#0F172A; }
+.wb-verb { background:#FACC15; color:#111111; }
+.wb-obj  { background:#F1F5F9; color:#0F172A; }
+.wb-ok   { background:#16A34A; color:#FFFFFF; }
+/* High-Contrast Set Designer Error Pill (White + Red Border + Crisp Red Slash) */
+.wb-err-clean { background:#FFFFFF; color:#0F172A; border:5px solid #DC2626; box-shadow:0 6px 0 #991B1B; }
+.fa-token {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:8px 20px; border-radius:18px; border:5px solid #111111;
+  box-shadow:0 6px 0 #111111; font-family:'Vazirmatn',sans-serif;
+  font-weight:900; font-size:31px; white-space:nowrap; direction:rtl;
+}
+.plus { font-size:34px; font-weight:900; color:#111827; }
+.s-glow {
+  display:inline-block; background:#FFFFFF; color:#111111;
+  border:3.5px solid #111111; border-radius:10px; padding:0 9px; margin-left:5px;
+  font-family:'Andika',sans-serif; font-weight:700;
+}
+.es-hi {
+  display:inline-block; background:#EF4444; color:#FFFFFF;
+  border:3px solid #111111; border-radius:9px; padding:0 7px; margin-left:4px;
+  font-family:'Andika',sans-serif; font-weight:700;
+}
+.tag-ok {
+  display:inline-flex; align-items:center; gap:6px; direction:rtl;
+  background:#DCFCE7; color:#15803D; border:3.5px solid #16A34A;
+  border-radius:999px; padding:4px 16px; font-size:26px; font-weight:900; white-space:nowrap;
+}
+#s2-t1-chips > span, #s2-t2-chips > span, #s3-r1 .wblock, #s3-l1 .wblock, #s4-ex1-row .wblock, #s4-ex2-row .wblock { opacity:0; }
+
+/* Comic Impact Burst Badges */
+.comic-burst-tag {
+  position:absolute; pointer-events:none; z-index:25; opacity:0;
+  background:#FACC15; color:#111111; font-family:'Andika',sans-serif; font-weight:700;
+  font-size:32px; padding:4px 16px; border-radius:14px; border:4px solid #111111;
+  box-shadow:0 5px 0 #111111; direction:ltr; unicode-bidi:isolate;
+}
+
+/* Red Pen Strike */
+.pen-strike { position:relative; display:inline-block; }
+.pen-strike svg { position:absolute; left:-8px; right:-8px; top:-6px; bottom:-6px; width:calc(100% + 16px); height:calc(100% + 12px); overflow:visible; pointer-events:none; }
+
+/* Zero-Overlap Scene 1 Stamp (dedicated slot below cards) */
+.err-stamp-bar {
+  background:#DC2626; color:#FFFFFF; font-family:'Lalezar',sans-serif; font-size:56px;
+  padding:8px 42px; border-radius:22px; border:5px solid #FFFFFF;
+  box-shadow:0 9px 0 #111111, 0 18px 34px rgba(0,0,0,0.45);
+  white-space:nowrap; opacity:0;
+}
+.hk-vs-badge {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:18;
+  width:56px; height:56px; border-radius:50%;
+  background:#FACC15; color:#111111; border:4px solid #111111; box-shadow:0 5px 0 #111111;
+  display:flex; align-items:center; justify-content:center; font-size:27px; font-weight:900;
+}
+.duo-row { width:100%; display:flex; align-items:center; justify-content:center; gap:20px; }
+.sticker-img { object-fit:contain; filter:drop-shadow(0 16px 22px rgba(0,0,0,0.38)); pointer-events:none; }
+.trap-row {
+  background:#FFFFFF; border:5px solid #111111; border-radius:24px;
+  box-shadow:0 8px 0 #111111; padding:18px 20px; width:100%;
+  display:flex; flex-direction:column; gap:12px; opacity:0;
+}
+.trap-head { font-size:29px; font-weight:900; color:#C2410C; text-align:center; }
+.cheat-row {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:#F8FAFC; border:4px solid #111111; border-radius:18px;
+  padding:12px 16px; font-size:28px; font-weight:900; color:#0F172A; opacity:0;
+}
+.opt-pill {
+  flex:1; background:#FFFFFF; border:5px solid #111111; border-radius:22px;
+  box-shadow:0 7px 0 #111111; padding:12px 10px;
+  display:flex; flex-direction:column; align-items:center; gap:5px; opacity:0;
+}
+.opt-letter {
+  width:44px; height:44px; border-radius:50%; background:#111827; color:#FACC15;
+  font-family:'Andika',sans-serif; font-weight:700; font-size:28px;
+  display:flex; align-items:center; justify-content:center; border:3px solid #111111;
+}
+.opt-word { font-family:'Andika',sans-serif; font-weight:700; font-size:38px; color:#0F172A; direction:ltr; unicode-bidi:isolate; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="prospect-p19-sp-pos-explore" data-start="0" data-width="1080" data-height="1920" data-duration="99.176">
+  <div id="camera-rig">
+
+    <!-- ==================== SCENE 1: STUDIO POSTER DOUBLE-TRAP HOOK ==================== -->
+    <div class="scene bg-hazard" id="sc1" style="opacity:1;">
+      <div class="comic-benday drift-a"></div>
+      <div class="hk-bloom"></div>
+      <div class="hk-sheen"></div>
+      <div class="tex-vignette"></div>
+      <div class="comic-frame"></div>
+      <div class="hazard-tape" style="top:1488px; transform:rotate(-1.2deg);"></div>
+
+      <svg style="position:absolute; top:220px; left:72px; z-index:6;" width="48" height="48" viewBox="0 0 48 48">
+        <path d="M24 2 L29 19 L46 24 L29 29 L24 46 L19 29 L2 24 L19 19 Z" fill="#FDE047" stroke="#111111" stroke-width="3"/>
+      </svg>
+      <svg style="position:absolute; top:350px; right:64px; z-index:6;" width="40" height="40" viewBox="0 0 48 48">
+        <path d="M24 2 L29 19 L46 24 L29 29 L24 46 L19 29 L2 24 L19 19 Z" fill="#FDE047" stroke="#111111" stroke-width="3"/>
+      </svg>
+
+      <div class="kicker">درس سوم • حال ساده</div>
+      <div class="headline">فعل <span class="ltr" style="font-size:78px; color:#FACC15;">s</span> می‌خواد<br/><span style="color:#FACC15;">یا نه؟</span></div>
+
+      <div class="stage-col" style="top:340px; height:1125px; gap:18px;">
+        <!-- Hero Prompt Pill -->
+        <div class="ltr-row" style="background:#111827; padding:12px 28px; border-radius:26px; border:5px solid #FACC15; box-shadow:0 8px 0 #111111;">
+          <span class="wblock wb-subj" style="font-size:44px; background:#FFFFFF; color:#111827; padding:6px 18px;">He / They</span>
+          <span style="color:#FACC15; font-size:44px; font-weight:900;">+</span>
+          <span class="wblock wb-verb" style="font-size:44px; padding:6px 18px;">like</span>
+          <span style="color:#FFFFFF; font-size:44px; font-weight:900;">=</span>
+          <span class="wblock wb-be" style="font-size:44px; padding:6px 18px;">?</span>
+        </div>
+
+        <!-- Double-Trap Option Cards -->
+        <div style="position:relative; width:100%; display:flex; gap:24px; align-items:stretch;">
+          <div class="card" id="hk-opt-a" style="flex:1; padding:20px 12px; text-align:center;">
+            <div style="font-family:'Andika',sans-serif; font-weight:700; font-size:28px; color:#E11D48; margin-bottom:4px;">A</div>
+            <div class="pen-strike">
+              <span class="ltr" style="font-size:45px; color:#0F172A;">He <span style="color:#DC2626;">like</span> tennis</span>
+              <svg viewBox="0 0 240 70" preserveAspectRatio="none">
+                <path id="hk-strike-a" d="M6 56 L234 14" stroke="#DC2626" stroke-width="6.5" stroke-linecap="round" fill="none" stroke-dasharray="250" stroke-dashoffset="250"/>
+              </svg>
+            </div>
+            <div style="font-size:25px; font-weight:700; color:#475569; margin-top:8px;"><span class="ltr" style="color:#0F172A; font-size:27px;">He</span> بدون <span class="ltr" style="color:#DC2626; font-size:27px;">s</span></div>
+          </div>
+
+          <div class="hk-vs-badge">یا</div>
+
+          <div class="card" id="hk-opt-b" style="flex:1; padding:20px 12px; text-align:center;">
+            <div style="font-family:'Andika',sans-serif; font-weight:700; font-size:28px; color:#E11D48; margin-bottom:4px;">B</div>
+            <div class="pen-strike">
+              <span class="ltr" style="font-size:45px; color:#0F172A;">They <span style="color:#DC2626;">likes</span> tennis</span>
+              <svg viewBox="0 0 240 70" preserveAspectRatio="none">
+                <path id="hk-strike-b" d="M6 56 L234 14" stroke="#DC2626" stroke-width="6.5" stroke-linecap="round" fill="none" stroke-dasharray="250" stroke-dashoffset="250"/>
+              </svg>
+            </div>
+            <div style="font-size:25px; font-weight:700; color:#475569; margin-top:8px;"><span class="ltr" style="color:#0F172A; font-size:27px;">They</span> با <span class="ltr" style="color:#DC2626; font-size:27px;">s</span></div>
+          </div>
+        </div>
+
+        <!-- Dedicated Zero-Overlap Stamp Slot -->
+        <div style="min-height:82px; display:flex; align-items:center; justify-content:center;">
+          <div class="err-stamp-bar" id="hk-stamp">هر دوتاش غلطه!</div>
+        </div>
+
+        <!-- Hero Sticker in Dashed Spotlight Halo -->
+        <div class="hk-halo">
+          <div class="hk-halo-ring" id="hk-ring"></div>
+          <img class="sticker-img" id="st-1" src="assets/stickers/s1_hook.png" style="width:355px; height:355px; z-index:4;" />
+          <div id="hk-bub" class="speech-bubble" style="position:absolute; top:26px; left:-138px; z-index:8; font-size:29px; padding:10px 22px; background:#FEF9C3; white-space:nowrap;">کدومش؟</div>
+        </div>
+
+        <!-- Teaser Pill -->
+        <div id="hk-teaser" style="opacity:0; background:#FACC15; color:#111111; font-size:33px; font-weight:900; padding:10px 32px; border-radius:999px; border:5px solid #111111; box-shadow:0 7px 0 #111111;">
+          کل قانون <span class="ltr" style="font-size:35px;">s</span> در ۹۰ ثانیه
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCENE 2: CONCEPT + TWO SUBJECT TEAMS ==================== -->
+    <div class="scene bg-blue" id="sc2">
+      <div class="tex-grid drift-b"></div>
+      <div class="comic-slash"></div>
+      <div class="tex-vignette"></div>
+      <div class="comic-frame"></div>
+
+      <div class="kicker">مفهوم حال ساده</div>
+      <div class="headline">فاعل‌ها <span style="color:#FACC15;">دو تیم</span> می‌شن</div>
+
+      <div class="stage-col" style="top:296px; height:1175px; gap:15px;">
+        <!-- Concept Card -->
+        <div class="card" id="s2-concept" style="padding:20px 22px 18px; display:flex; flex-direction:column; gap:10px;">
+          <div class="card-tab">مفهوم</div>
+          <div style="font-size:31px; font-weight:900; color:#0F172A; text-align:center;">عادت‌ها و کارهای هر روزه</div>
+          <div style="display:flex; gap:12px; justify-content:center;">
+            <span class="vocab-pill" id="s2-c1" style="font-size:27px; padding:5px 20px;">درس خوندن</span>
+            <span class="vocab-pill" id="s2-c2" style="font-size:27px; padding:5px 20px;">ورزش کردن</span>
+          </div>
+        </div>
+
+        <!-- Team 1 Card -->
+        <div class="card" id="s2-team1" style="opacity:0; padding:20px 22px 18px; display:flex; flex-direction:column; gap:12px;">
+          <div class="card-tab" style="background:#0284C7; color:#FFFFFF;">تیم اول</div>
+          <div class="ltr-row" id="s2-t1-chips" style="gap:10px;">
+            <span class="wblock wb-subj" style="font-size:38px; padding:6px 16px;">I</span>
+            <span class="wblock wb-subj" style="font-size:38px; padding:6px 16px;">you</span>
+            <span class="wblock wb-subj" style="font-size:38px; padding:6px 16px;">we</span>
+            <span class="wblock wb-subj" style="font-size:38px; padding:6px 16px;">they</span>
+          </div>
+          <div class="ltr-row" id="s2-t1-rule" style="opacity:0; gap:12px;">
+            <span style="font-size:34px; font-weight:900; color:#111827;">→</span>
+            <span class="fa-token" style="background:#16A34A; color:#FFFFFF;">فعل ساده</span>
+            <span class="tag-ok">بدون <span class="ltr" style="font-size:26px;">s</span></span>
+          </div>
+        </div>
+
+        <!-- Team 2 Card -->
+        <div class="card" id="s2-team2" style="opacity:0; padding:20px 22px 18px; display:flex; flex-direction:column; gap:12px;">
+          <div class="card-tab" style="background:#7C3AED; color:#FFFFFF;">تیم دوم</div>
+          <div class="ltr-row" id="s2-t2-chips" style="gap:10px;">
+            <span class="wblock wb-subj" style="font-size:38px; padding:6px 16px;">he</span>
+            <span class="wblock wb-subj" style="font-size:38px; padding:6px 16px;">she</span>
+            <span class="wblock wb-subj" style="font-size:38px; padding:6px 16px;">it</span>
+          </div>
+          <div id="s2-t2-name" class="vocab-pill" style="opacity:0; align-self:center; font-size:28px;">اسم یک نفر مثل <span class="ltr" style="color:#7C3AED; font-size:31px;">Yasin</span></div>
+          <div class="ltr-row" id="s2-t2-rule" style="opacity:0; gap:12px;">
+            <span style="font-size:34px; font-weight:900; color:#111827;">→</span>
+            <span class="fa-token" style="background:#FACC15; color:#111111; gap:6px;">فعل <span class="plus">+</span> <span class="s-glow" style="margin-left:0;">s</span></span>
+          </div>
+        </div>
+
+        <!-- Duo Sticker -->
+        <div class="duo-row" id="s2-duo" style="position:relative; opacity:0;">
+          <img class="sticker-img" id="st-2" src="assets/stickers/s2_teams.png" style="width:235px; height:235px;" />
+          <div class="speech-bubble" style="flex:1; background:#FEF9C3;">فقط دو تیم</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCENE 3: SOLVE HOOK + TEXTBOOK EXAMPLES ==================== -->
+    <div class="scene bg-purple" id="sc3">
+      <div class="tex-dots drift-a"></div>
+      <div class="comic-slash"></div>
+      <div class="tex-vignette"></div>
+      <div class="comic-frame"></div>
+
+      <div class="kicker">حل معمای اول</div>
+      <div class="headline">همین <span style="color:#FACC15;">یک قانون</span> ساده</div>
+
+      <div class="stage-col" style="top:300px; height:1170px; gap:16px;">
+        <!-- Hook Solution Card -->
+        <div class="card" id="s3-hook" style="opacity:0; padding:24px 22px 20px; display:flex; flex-direction:column; gap:16px;">
+          <div class="card-tab">حل معمای اول</div>
+          <div id="s3-r1" style="opacity:0; display:flex; flex-direction:column; gap:8px;">
+            <div class="ltr-row" style="gap:10px;">
+              <span class="wblock wb-subj" id="s3-he1">He</span>
+              <span class="wblock wb-verb" id="s3-like1">like<span class="s-glow" id="s3-s1" style="opacity:0;">s</span></span>
+              <span class="wblock wb-obj">tennis.</span>
+            </div>
+            <div id="s3-note1" style="opacity:0; text-align:center; font-size:26px; font-weight:900; color:#15803D;">
+              <span class="ltr" style="color:#0F172A; font-size:28px;">he</span> ← فعل باید <span class="ltr" style="color:#15803D; font-size:28px;">s</span> بگیره
+            </div>
+          </div>
+          <div id="s3-r2" style="opacity:0; display:flex; flex-direction:column; gap:8px;">
+            <div class="ltr-row" style="gap:10px;">
+              <span class="wblock wb-subj">They</span>
+              <span class="wblock wb-verb">like</span>
+              <span class="wblock wb-obj">tennis.</span>
+            </div>
+            <div id="s3-note2" style="text-align:center; font-size:26px; font-weight:900; color:#15803D;">
+              <span class="ltr" style="color:#0F172A; font-size:28px;">they</span> ← بدون <span class="ltr" style="color:#DC2626; font-size:28px;">s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Textbook Examples Card -->
+        <div class="card" id="s3-book" style="opacity:0; padding:24px 18px 20px; display:flex; flex-direction:column; gap:14px;">
+          <div class="card-tab" style="background:#0284C7; color:#FFFFFF;">مثال کتاب</div>
+          <div id="s3-l1">
+            <div class="ltr-row" style="gap:8px;">
+              <span class="wblock wb-subj" style="font-size:35px; padding:6px 13px;">I / We / You / They</span>
+              <span class="wblock wb-verb" style="font-size:35px; padding:6px 13px;">like</span>
+              <span class="wblock wb-obj" style="font-size:35px; padding:6px 13px;">New Year holidays.</span>
+            </div>
+          </div>
+          <div id="s3-l2" style="opacity:0;">
+            <div class="ltr-row" style="gap:8px;">
+              <span class="wblock wb-subj" style="font-size:35px; padding:6px 13px;">He / She</span>
+              <span class="wblock wb-verb" style="font-size:35px; padding:6px 13px;" id="s3-likes">like<span class="s-glow" id="s3-s2" style="opacity:0;">s</span></span>
+              <span class="wblock wb-obj" style="font-size:35px; padding:6px 13px;">New Year holidays.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duo Sticker -->
+        <div class="duo-row" style="position:relative;">
+          <img class="sticker-img" id="st-3" src="assets/stickers/s3_solve.png" style="width:255px; height:255px;" />
+          <div class="speech-bubble" style="flex:1; background:#FEF9C3;">همین بود</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCENE 4: TEXTBOOK SECONDARY EXAMPLES + SPELLING TEASER ==================== -->
+    <div class="scene bg-teal" id="sc4">
+      <div class="tex-ripples">
+        <div class="rc" style="width:520px; height:520px;"></div>
+        <div class="rc rc-dash" style="width:820px; height:820px;"></div>
+        <div class="rc" style="width:1120px; height:1120px;"></div>
+      </div>
+      <div class="tex-vignette"></div>
+      <div class="comic-frame"></div>
+
+      <div class="kicker">مثال‌های کتاب</div>
+      <div class="headline">دو مثال <span style="color:#FACC15;">مهم</span> کتاب</div>
+
+      <div class="stage-col" style="top:300px; height:1170px; gap:14px;">
+        <!-- Duo Header: Sticker + Bubble -->
+        <div class="duo-row" id="s4-duo" style="gap:16px;">
+          <img class="sticker-img" id="st-4" src="assets/stickers/s4_newspaper.png" style="width:235px; height:215px;" />
+          <div class="speech-bubble" style="flex:1; background:#FEF9C3;">اسم یک نفر هم فاعله</div>
+        </div>
+
+        <!-- Example 1: We study English -->
+        <div class="card" id="s4-ex1" style="opacity:0; padding:20px 20px 16px; display:flex; flex-direction:column; gap:10px; align-items:center;">
+          <div class="card-tab" style="background:#0891B2; color:#FFFFFF;">مثال ۱</div>
+          <div class="vocab-pill"><span class="ltr" style="color:#0E7490; font-size:30px;">study</span> <span>← درس خوندن</span></div>
+          <div class="ltr-row" id="s4-ex1-row" style="gap:8px;">
+            <span class="wblock wb-subj" style="font-size:38px; padding:6px 15px;">We</span>
+            <span class="wblock wb-verb" style="font-size:38px; padding:6px 15px;">study</span>
+            <span class="wblock wb-obj" style="font-size:38px; padding:6px 15px;">English.</span>
+          </div>
+          <div id="s4-ex1-tag" class="tag-ok" style="opacity:0;"><span class="ltr" style="font-size:27px;">we</span> ← بدون <span class="ltr" style="font-size:27px;">s</span></div>
+        </div>
+
+        <!-- Example 2: Yasin reads a newspaper -->
+        <div class="card" id="s4-ex2" style="opacity:0; padding:20px 20px 16px; display:flex; flex-direction:column; gap:10px; align-items:center;">
+          <div class="card-tab" style="background:#0891B2; color:#FFFFFF;">مثال ۲</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <div class="vocab-pill" style="font-size:27px;"><span class="ltr" style="color:#0E7490; font-size:29px;">read</span> <span>← خوندن</span></div>
+            <div class="vocab-pill" style="font-size:27px;"><span class="ltr" style="color:#0E7490; font-size:29px;">newspaper</span> <span>← روزنامه</span></div>
+          </div>
+          <div class="ltr-row" id="s4-ex2-row" style="gap:8px;">
+            <span class="wblock wb-subj" style="font-size:37px; padding:6px 14px;">Yasin</span>
+            <span class="wblock wb-verb" style="font-size:37px; padding:6px 14px;" id="s4-reads">read<span class="s-glow" id="s4-s" style="opacity:0;">s</span></span>
+            <span class="wblock wb-obj" style="font-size:37px; padding:6px 14px;">a newspaper.</span>
+          </div>
+          <div id="s4-ex2-tag" class="tag-ok" style="opacity:0;"><span class="ltr" style="font-size:27px;">Yasin</span> = <span class="ltr" style="font-size:27px;">he</span> ← <span class="ltr" style="font-size:27px;">s</span> می‌گیره</div>
+        </div>
+
+        <!-- Spelling Teaser Card -->
+        <div class="card" id="s4-tease" style="opacity:0; background:#FEF9C3; padding:22px 18px 18px; display:flex; flex-direction:column; gap:12px; align-items:center;">
+          <div class="card-tab" style="background:#B45309; color:#FFFFFF;">ویدیوی بعدی</div>
+          <div style="font-size:29px; font-weight:900; color:#78350F; text-align:center;">اگه آخر فعل عوض شد چی؟</div>
+          <div class="ltr-row" id="s4-tease-a" style="opacity:0; gap:7px;">
+            <span class="wblock wb-subj" style="font-size:33px; padding:5px 12px;">Ali</span>
+            <span class="wblock wb-verb" style="font-size:33px; padding:5px 12px;">watch<span class="es-hi">es</span></span>
+            <span class="wblock wb-obj" style="font-size:33px; padding:5px 12px;">TV.</span>
+          </div>
+          <div class="ltr-row" id="s4-tease-b" style="opacity:0; gap:7px;">
+            <span class="wblock wb-subj" style="font-size:32px; padding:5px 12px;">Zahra</span>
+            <span class="wblock wb-verb" style="font-size:32px; padding:5px 12px;">stud<span class="es-hi">ies</span></span>
+            <span class="wblock wb-obj" style="font-size:32px; padding:5px 12px;">her lessons.</span>
+          </div>
+          <div id="s4-tease-next" style="opacity:0; background:#111827; color:#FACC15; font-size:28px; font-weight:900; padding:8px 20px; border-radius:16px; border:4px solid #111111; text-align:center;">
+            قانون املای <span class="ltr" style="font-size:30px;">s, es, ies</span> ← ویدیوی بعدی
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCENE 5: TOP 2 EXAM TRAPS ==================== -->
+    <div class="scene bg-orange" id="sc5">
+      <div class="tex-bands drift-b"></div>
+      <div class="tex-vignette"></div>
+      <div class="comic-frame"></div>
+      <div class="hazard-tape" style="top:1488px; transform:rotate(1.1deg);"></div>
+
+      <div class="kicker">هشدار امتحانی</div>
+      <div class="headline">این <span style="color:#FEF08A;">۲ تله</span> رو نخوری</div>
+
+      <div class="stage-col" style="top:305px; height:1155px; gap:15px;">
+        <div class="duo-row" id="s5-duo" style="gap:16px;">
+          <img class="sticker-img" id="st-5" src="assets/stickers/s5_traps.png" style="width:215px; height:225px;" />
+          <div class="speech-bubble" style="flex:1; background:#FEF9C3;">حواست به اسم‌ها باشه</div>
+        </div>
+
+        <!-- Trap 1: Singular name without pronoun -->
+        <div class="trap-row" id="tr-1">
+          <div class="trap-head">۱. اسم یک نفر، بدون ضمیر</div>
+          <div class="ltr-row" id="tr1-map" style="opacity:0; gap:8px;">
+            <span class="wblock wb-subj" style="font-size:33px; padding:5px 12px;">Yasin</span>
+            <span class="wblock wb-subj" style="font-size:33px; padding:5px 12px;">My friend</span>
+            <span style="font-size:30px; font-weight:900; color:#111827;">=</span>
+            <span class="wblock wb-be" style="font-size:33px; padding:5px 12px;">he / she</span>
+            <span class="wblock wb-verb" style="font-size:33px; padding:5px 12px;">فعل<span class="s-glow">s</span></span>
+          </div>
+          <div style="display:flex; justify-content:center;">
+            <div class="pen-strike" id="tr1-bad" style="opacity:0;">
+              <span class="wblock wb-err-clean" style="font-size:35px; padding:6px 15px;">My friend like football</span>
+              <svg viewBox="0 0 340 66" preserveAspectRatio="none">
+                <path id="tr1-strike" d="M6 56 L334 10" stroke="#DC2626" stroke-width="6.5" stroke-linecap="round" fill="none" stroke-dasharray="360" stroke-dashoffset="360"/>
+              </svg>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center;">
+            <span class="wblock wb-ok" id="tr1-good" style="opacity:0; font-size:35px; padding:6px 15px;">My friend like<span class="s-glow">s</span> football</span>
+          </div>
+        </div>
+
+        <!-- Trap 2: Two people -->
+        <div class="trap-row" id="tr-2">
+          <div class="trap-head">۲. دو نفر با هم = <span class="ltr" style="font-size:30px;">they</span></div>
+          <div class="ltr-row" id="tr2-map" style="opacity:0; gap:10px;">
+            <span class="wblock wb-subj" style="font-size:34px; padding:5px 14px;">Ali and Reza</span>
+            <span style="font-size:30px; font-weight:900; color:#111827;">=</span>
+            <span class="wblock wb-be" style="font-size:34px; padding:5px 14px;">they</span>
+            <span class="tag-ok">بدون <span class="ltr" style="font-size:26px;">s</span></span>
+          </div>
+          <div style="display:flex; justify-content:center;">
+            <div class="pen-strike" id="tr2-bad" style="opacity:0;">
+              <span class="wblock wb-err-clean" style="font-size:34px; padding:6px 14px;">Ali and Reza likes football</span>
+              <svg viewBox="0 0 430 66" preserveAspectRatio="none">
+                <path id="tr2-strike" d="M6 56 L424 10" stroke="#DC2626" stroke-width="6.5" stroke-linecap="round" fill="none" stroke-dasharray="450" stroke-dashoffset="450"/>
+              </svg>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center;">
+            <span class="wblock wb-ok" id="tr2-good" style="opacity:0; font-size:34px; padding:6px 14px;">Ali and Reza play football</span>
+          </div>
+          <div id="tr2-sum" style="opacity:0; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <span class="tag-ok"><span class="ltr" style="font-size:26px;">Ali</span> تنها ← <span class="ltr" style="font-size:26px;">s</span> می‌گیره</span>
+            <span class="tag-ok" style="background:#FEE2E2; color:#B91C1C; border-color:#DC2626;"><span class="ltr" style="font-size:26px;">Ali and Reza</span> ← بدون <span class="ltr" style="font-size:26px;">s</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCENE 6: CHEAT SHEET + COMMENT CHALLENGE ==================== -->
+    <div class="scene bg-green" id="sc6">
+      <div class="comic-burst gold"></div>
+      <div class="tex-dots drift-a"></div>
+      <div class="tex-vignette"></div>
+      <div class="comic-frame"></div>
+
+      <div class="kicker">خلاصه + چالش کامنتی</div>
+      <div class="headline">سیو کن و <span style="color:#FACC15;">جواب بده</span></div>
+
+      <div class="stage-col" style="top:300px; height:1170px; gap:18px;">
+        <!-- Saveable Cheat Sheet -->
+        <div class="card" id="s6-cheat" style="padding:28px 20px 18px; display:flex; flex-direction:column; gap:10px;">
+          <div class="card-tab">خلاصه شب امتحان</div>
+          <div class="cheat-row" id="ch-1">
+            <span>۱. تیم اول: <span class="ltr" style="color:#0F172A; font-size:27px;">I, you, we, they</span></span>
+            <span class="fa-token" style="background:#16A34A; color:#FFFFFF; font-size:25px; padding:4px 12px;">فعل ساده</span>
+          </div>
+          <div class="cheat-row" id="ch-2">
+            <span>۲. تیم دوم: <span class="ltr" style="color:#0F172A; font-size:27px;">he, she, it</span></span>
+            <span class="fa-token" style="background:#FACC15; color:#111111; font-size:25px; padding:4px 12px;">فعل + <span class="ltr" style="font-size:26px;">s</span></span>
+          </div>
+          <div class="cheat-row" id="ch-3">
+            <span>۳. اسم یک نفر مثل <span class="ltr" style="color:#0F172A; font-size:27px;">Yasin</span> یا <span class="ltr" style="color:#0F172A; font-size:27px;">Zahra</span></span>
+            <span class="fa-token" style="background:#7C3AED; color:#FFFFFF; font-size:25px; padding:4px 12px;">مثل <span class="ltr" style="font-size:26px;">he / she</span> ← <span class="ltr" style="font-size:26px;">+ s</span></span>
+          </div>
+        </div>
+
+        <!-- Merged 3-Option Comment Challenge (ZERO Spoiler + Beginner Clue) -->
+        <div class="card" id="s6-chal" style="opacity:0; background:#FEF9C3; padding:20px 20px; display:flex; flex-direction:column; gap:14px;">
+          <div class="duo-row" style="gap:14px;">
+            <img class="sticker-img" id="st-6" src="assets/stickers/s6_cta.png" style="width:195px; height:215px;" />
+            <div style="flex:1; display:flex; flex-direction:column; gap:9px; align-items:center;">
+              <div style="font-size:31px; font-weight:900; color:#111827; text-align:center;">جای خالی رو درست پر کن:</div>
+              <div class="ltr-row" style="background:#111827; padding:10px 16px; border-radius:20px; border:4px solid #111111; gap:5px;">
+                <span class="ltr" style="font-size:34px; color:#FFFFFF;">My sister</span>
+                <span id="s6-blank" style="display:inline-block; min-width:86px; height:40px; border-bottom:5px solid #FACC15; margin:0 4px;">&nbsp;</span>
+                <span class="ltr" style="font-size:34px; color:#FFFFFF;">New Year holidays.</span>
+              </div>
+              <div id="s6-clue" style="opacity:0; background:#FFFFFF; color:#0F766E; border:3px solid #0F766E; border-radius:999px; padding:3px 18px; font-size:25px; font-weight:900;">
+                سرنخ: فاعل یک نفره یا چند نفر؟
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:14px; width:100%; direction:ltr;">
+            <div class="opt-pill" id="op-a"><div class="opt-letter">A</div><div class="opt-word">like</div></div>
+            <div class="opt-pill" id="op-b"><div class="opt-letter">B</div><div class="opt-word">likes</div></div>
+            <div class="opt-pill" id="op-c"><div class="opt-letter">C</div><div class="opt-word">liking</div></div>
+          </div>
+
+          <div id="s6-cta-bar" style="opacity:0; background:#111827; color:#FACC15; font-size:28px; font-weight:900; padding:11px 18px; border-radius:18px; text-align:center; border:4px solid #111111;">
+            جوابت رو کامنت کن • بفرست برای همکلاسیت
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /camera-rig -->
+
+  <!-- Persistent Minimal Chrome -->
+  <div class="progress-track"><div id="progress-fill"></div></div>
+  <div class="top-watermark"><span class="wm-handle">@Prospect.pro</span><span>• پایه نهم</span></div>
+  <div class="bottom-bar"></div>
+  <div id="sub-wrap">
+  <div class="sub-item" id="sub-0">توی امتحان، خیلی‌ها این جمله رو اشتباه می‌نویسن:</div>
+  <div class="sub-item" id="sub-1"><span class="en-inline">He like tennis</span></div>
+  <div class="sub-item" id="sub-2">یا برعکسش: <span class="en-inline">They likes tennis</span></div>
+  <div class="sub-item" id="sub-3">ولی <span class="fa-hi">هر دوتاش غلطه!</span></div>
+  <div class="sub-item" id="sub-4">توی <span class="fa-hi">۹۰ ثانیه</span>، قانون <span class="en-inline">s</span> رو برای همیشه یاد بگیر</div>
+  <div class="sub-item" id="sub-5">حال ساده یعنی <span class="fa-hi">عادت‌ها</span> و کارهای هر روزه</div>
+  <div class="sub-item" id="sub-6">مثل درس خوندن یا ورزش کردن</div>
+  <div class="sub-item" id="sub-7">فاعل‌ها <span class="fa-hi">دو تیم</span> می‌شن</div>
+  <div class="sub-item" id="sub-8">تیم اول: <span class="en-inline">I, you, we, they</span></div>
+  <div class="sub-item" id="sub-9">اینا <span class="fa-hi">فعل ساده</span> می‌گیرن، بدون هیچ اضافه‌ای</div>
+  <div class="sub-item" id="sub-10">تیم دوم: <span class="en-inline">he, she, it</span> و اسم یک نفر مثل <span class="en-inline">Yasin</span></div>
+  <div class="sub-item" id="sub-11">اینا فعل <span class="fa-hi">با s</span> می‌گیرن</div>
+  <div class="sub-item" id="sub-12">حل معمای اول: <span class="en-inline">He likes tennis</span></div>
+  <div class="sub-item" id="sub-13">فاعلش <span class="en-inline">he</span> هست، پس <span class="en-inline">s</span> می‌چسبه به فعل</div>
+  <div class="sub-item" id="sub-14">و <span class="en-inline">They like tennis</span> — بدون <span class="en-inline">s</span></div>
+  <div class="sub-item" id="sub-15">مثل کتاب: <span class="en-inline">I, we, you, they like New Year holidays</span></div>
+  <div class="sub-item" id="sub-16">ولی <span class="en-inline">He, she likes New Year holidays</span></div>
+  <div class="sub-item" id="sub-17">یه مثال دیگه: <span class="en-inline">We study English</span></div>
+  <div class="sub-item" id="sub-18">چون <span class="en-inline">we</span> هست، فعل ساده‌ست و بدون <span class="en-inline">s</span></div>
+  <div class="sub-item" id="sub-19">ولی <span class="en-inline">Yasin reads a newspaper</span></div>
+  <div class="sub-item" id="sub-20">اسم یک نفر جای <span class="en-inline">he</span> می‌شینه، پس فعل حتماً <span class="fa-hi">s</span> می‌گیره</div>
+  <div class="sub-item" id="sub-21">یه نکته: اگه آخر فعل عوض شد چی؟</div>
+  <div class="sub-item" id="sub-22">مثل <span class="en-inline">Ali watches TV</span> یا <span class="en-inline">Zahra studies her lessons</span></div>
+  <div class="sub-item" id="sub-23">قانون املای <span class="en-inline">s, es, ies</span> رو توی ویدیوی بعدی یاد می‌گیریم</div>
+  <div class="sub-item" id="sub-24">تله اول: اسم یک نفر، بدون ضمیر</div>
+  <div class="sub-item" id="sub-25">مثل <span class="en-inline">Yasin</span> یا <span class="en-inline">My friend</span></div>
+  <div class="sub-item" id="sub-26">اینا یعنی <span class="en-inline">he</span> یا <span class="en-inline">she</span>، پس فعل حتماً <span class="fa-hi">s</span> می‌خواد</div>
+  <div class="sub-item" id="sub-27"><span class="en-inline">My friend likes football</span></div>
+  <div class="sub-item" id="sub-28">تله دوم: <span class="fa-hi">دو نفر با هم</span></div>
+  <div class="sub-item" id="sub-29"><span class="en-inline">Ali and Reza</span> یعنی <span class="en-inline">they</span>، پس فعل بدون <span class="en-inline">s</span></div>
+  <div class="sub-item" id="sub-30">مثلاً <span class="en-inline">Ali and Reza play football</span></div>
+  <div class="sub-item" id="sub-31"><span class="en-inline">Ali</span> تنها <span class="en-inline">s</span> می‌گیره، ولی <span class="en-inline">Ali and Reza</span> نه</div>
+  <div class="sub-item" id="sub-32">همین <span class="fa-hi">خلاصه شب امتحان</span> رو سیو کن</div>
+  <div class="sub-item" id="sub-33">تیم اول: <span class="en-inline">I, you, we, they</span> — فعل ساده</div>
+  <div class="sub-item" id="sub-34">تیم دوم: <span class="en-inline">he, she, it</span> و اسم یک نفر — فعل با <span class="en-inline">s</span></div>
+  <div class="sub-item" id="sub-35">حالا نوبت توئه: <span class="en-inline">My sister ___ New Year holidays.</span></div>
+  <div class="sub-item" id="sub-36"><span class="en-inline">A) like</span> • <span class="en-inline">B) likes</span> • <span class="en-inline">C) liking</span> — کدوم درسته؟</div>
+  <div class="sub-item" id="sub-37">سرنخ: فاعل یک نفره یا چند نفر؟</div>
+  <div class="sub-item" id="sub-38">جوابت رو <span class="fa-hi">کامنت کن</span> و بفرست برای همکلاسیت که همیشه <span class="en-inline">s</span> رو یادش می‌ره</div>
+  </div>
+</div>
+
+<script>
+const TOTAL = 99.176;
+const tl = gsap.timeline({ paused:true });
+
+// Progress bar + ultra-calm ambient drift (zero visual distraction during teaching)
+tl.to("#progress-fill", { width:"100%", duration:TOTAL, ease:"none" }, 0);
+tl.to(".drift-a", { x:16, y:12, duration:TOTAL, ease:"none" }, 0);
+tl.to(".drift-b", { x:-14, y:10, duration:TOTAL, ease:"none" }, 0);
+
+function switchScene(prev, next, at, mode="rise") {
+  tl.to(prev, { opacity:0, duration:0.22, ease:"power2.in" }, at - 0.12);
+  if (mode === "punch") {
+    tl.fromTo(next, { opacity:0, scale:1.10 }, { opacity:1, scale:1, duration:0.30, ease:"back.out(1.4)", immediateRender:false }, at);
+  } else if (mode === "whip") {
+    tl.fromTo(next, { opacity:0, x:180 }, { opacity:1, x:0, duration:0.32, ease:"power3.out", immediateRender:false }, at);
+  } else if (mode === "drop") {
+    tl.fromTo(next, { opacity:0, y:-90 }, { opacity:1, y:0, duration:0.34, ease:"back.out(1.3)", immediateRender:false }, at);
+  } else {
+    tl.fromTo(next, { opacity:0, y:50 }, { opacity:1, y:0, duration:0.32, ease:"power2.out", immediateRender:false }, at);
+  }
+}
+
+// ===== SCENE 1: HOOK (0.00 -> 9.466) — beat-level TTS aligned =====
+tl.to("#hk-ring", { rotation:90, duration:9.5, ease:"none" }, 0);
+tl.to("#hk-opt-a", { scale:1.06, y:-6, duration:0.24, yoyo:true, repeat:1, ease:"power2.out" }, 2.61);
+tl.to("#hk-opt-b", { scale:1.06, y:-6, duration:0.24, yoyo:true, repeat:1, ease:"power2.out" }, 4.00);
+tl.to("#hk-strike-a", { strokeDashoffset:0, duration:0.24, ease:"power2.out" }, 6.12);
+tl.to("#hk-strike-b", { strokeDashoffset:0, duration:0.20, ease:"power2.out" }, 6.24);
+tl.to("#hk-bub", { opacity:0, scale:0.6, duration:0.16, ease:"power2.in" }, 6.24);
+tl.fromTo("#hk-stamp", { opacity:0, scale:1.8, rotation:-12 }, { opacity:1, scale:1, rotation:-4.2, duration:0.28, ease:"back.out(1.8)", immediateRender:false }, 6.36);
+tl.to("#camera-rig", { x:-7, duration:0.05, yoyo:true, repeat:5, ease:"none" }, 6.16);
+tl.to("#camera-rig", { x:0, duration:0.05 }, 6.50);
+tl.fromTo("#hk-teaser", { opacity:0, y:24, scale:0.9 }, { opacity:1, y:0, scale:1, duration:0.30, ease:"back.out(1.6)", immediateRender:false }, 6.98);
+
+// ===== SCENE 2: CONCEPT + TWO TEAMS (9.666 -> 25.292) =====
+switchScene("#sc1", "#sc2", 9.666, "rise");
+tl.fromTo("#s2-concept", { opacity:0, y:24 }, { opacity:1, y:0, duration:0.26, ease:"power2.out", immediateRender:false }, 9.666);
+tl.to(["#s2-c1", "#s2-c2"], { scale:1.08, duration:0.20, stagger:0.14, yoyo:true, repeat:1, ease:"power2.out" }, 12.30);
+// Sticker + bubble pop as "two teams" arrives
+tl.fromTo("#s2-duo", { opacity:0, scale:0.82, y:24 }, { opacity:1, scale:1, y:0, duration:0.30, ease:"back.out(1.6)", immediateRender:false }, 13.65);
+// Team 1 enters
+tl.to("#s2-concept", { opacity:0.32, duration:0.26 }, 14.94);
+tl.fromTo("#s2-team1", { opacity:0, x:60 }, { opacity:1, x:0, duration:0.30, ease:"back.out(1.4)", immediateRender:false }, 14.94);
+tl.fromTo("#s2-t1-chips > span", { opacity:0, scale:0.7, y:14 }, { opacity:1, scale:1, y:0, duration:0.20, stagger:0.16, ease:"back.out(2)", immediateRender:false }, 15.45);
+tl.fromTo("#s2-t1-rule", { opacity:0, x:-36, scale:0.9 }, { opacity:1, x:0, scale:1, duration:0.28, ease:"back.out(1.6)", immediateRender:false }, 18.21);
+tl.to("#s2-team1", { scale:1.03, duration:0.16, yoyo:true, repeat:1, ease:"power2.out" }, 18.60);
+// Team 2 enters
+tl.fromTo("#s2-team2", { opacity:0, x:60 }, { opacity:1, x:0, duration:0.30, ease:"back.out(1.4)", immediateRender:false }, 19.95);
+tl.fromTo("#s2-t2-chips > span", { opacity:0, scale:0.7, y:14 }, { opacity:1, scale:1, y:0, duration:0.20, stagger:0.16, ease:"back.out(2)", immediateRender:false }, 20.35);
+tl.fromTo("#s2-t2-name", { opacity:0, scale:0.8, y:14 }, { opacity:1, scale:1, y:0, duration:0.26, ease:"back.out(1.6)", immediateRender:false }, 22.35);
+tl.fromTo("#s2-t2-rule", { opacity:0, x:-36, scale:0.9 }, { opacity:1, x:0, scale:1, duration:0.28, ease:"back.out(1.6)", immediateRender:false }, 24.04);
+tl.to("#s2-t2-rule .s-glow", { scale:1.35, rotation:8, duration:0.22, yoyo:true, repeat:1, ease:"back.out(2)" }, 24.30);
+
+// ===== SCENE 3: SOLVE HOOK + TEXTBOOK (25.492 -> 38.124) =====
+switchScene("#sc2", "#sc3", 25.492, "whip");
+tl.fromTo("#s3-hook", { opacity:0, y:28 }, { opacity:1, y:0, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 25.492);
+tl.fromTo("#s3-r1", { opacity:0, y:20 }, { opacity:1, y:0, duration:0.26, ease:"power2.out", immediateRender:false }, 26.55);
+tl.fromTo("#s3-r1 .wblock", { opacity:0, y:16, scale:0.9 }, { opacity:1, y:0, scale:1, duration:0.20, stagger:0.16, ease:"back.out(1.8)", immediateRender:false }, 26.70);
+// s pops onto likes (beat b2)
+tl.fromTo("#s3-s1", { opacity:0, scale:1.9, rotation:-14 }, { opacity:1, scale:1, rotation:0, duration:0.26, ease:"back.out(2.2)", immediateRender:false }, 28.35);
+tl.to("#s3-like1", { scale:1.08, duration:0.18, yoyo:true, repeat:1, ease:"power2.out" }, 28.42);
+tl.fromTo("#s3-note1", { opacity:0, y:12 }, { opacity:1, y:0, duration:0.22, ease:"back.out(1.5)", immediateRender:false }, 28.70);
+// They like tennis — no s (beat b3)
+tl.to("#s3-r1", { opacity:0.34, duration:0.22 }, 30.44);
+tl.fromTo("#s3-r2", { opacity:0, y:22 }, { opacity:1, y:0, duration:0.26, ease:"back.out(1.5)", immediateRender:false }, 30.44);
+tl.to("#s3-r2 .wblock", { y:-8, duration:0.11, stagger:0.04, yoyo:true, repeat:1, ease:"sine.inOut" }, 30.70);
+// Textbook lines (beat b4)
+tl.fromTo("#s3-book", { opacity:0, y:28 }, { opacity:1, y:0, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 31.86);
+tl.fromTo("#s3-l1 .wblock", { opacity:0, y:16, scale:0.9 }, { opacity:1, y:0, scale:1, duration:0.20, stagger:0.22, ease:"back.out(1.8)", immediateRender:false }, 32.30);
+// He / She likes... (beat b5)
+tl.to("#s3-l1", { opacity:0.34, duration:0.22 }, 36.34);
+tl.fromTo("#s3-l2", { opacity:0, y:20 }, { opacity:1, y:0, duration:0.26, ease:"back.out(1.5)", immediateRender:false }, 36.34);
+tl.fromTo("#s3-s2", { opacity:0, scale:1.9, rotation:-14 }, { opacity:1, scale:1, rotation:0, duration:0.26, ease:"back.out(2.2)", immediateRender:false }, 36.95);
+tl.to("#s3-likes", { scale:1.06, duration:0.18, yoyo:true, repeat:1, ease:"power2.out" }, 37.05);
+
+// ===== SCENE 4: SECONDARY EXAMPLES + SPELLING TEASER (38.324 -> 58.996) =====
+switchScene("#sc3", "#sc4", 38.324, "punch");
+tl.fromTo("#s4-duo", { opacity:0, scale:0.9, y:20 }, { opacity:1, scale:1, y:0, duration:0.28, ease:"back.out(1.5)", immediateRender:false }, 38.324);
+tl.fromTo("#s4-ex1", { opacity:0, y:24 }, { opacity:1, y:0, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 38.50);
+tl.fromTo("#s4-ex1-row .wblock", { opacity:0, y:16, scale:0.9 }, { opacity:1, y:0, scale:1, duration:0.20, stagger:0.18, ease:"back.out(1.8)", immediateRender:false }, 39.20);
+tl.fromTo("#s4-ex1-tag", { opacity:0, scale:0.8 }, { opacity:1, scale:1, duration:0.24, ease:"back.out(1.6)", immediateRender:false }, 41.21);
+tl.to("#s4-ex1", { scale:1.02, duration:0.16, yoyo:true, repeat:1, ease:"power2.out" }, 41.45);
+// Yasin reads a newspaper (beat b3)
+tl.to("#s4-ex1", { opacity:0.34, duration:0.22 }, 43.45);
+tl.fromTo("#s4-ex2", { opacity:0, y:24 }, { opacity:1, y:0, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 43.45);
+tl.fromTo("#s4-ex2-row .wblock", { opacity:0, y:16, scale:0.9 }, { opacity:1, y:0, scale:1, duration:0.20, stagger:0.18, ease:"back.out(1.8)", immediateRender:false }, 44.00);
+// s pops on reads (beat b4)
+tl.fromTo("#s4-s", { opacity:0, scale:1.9, rotation:-14 }, { opacity:1, scale:1, rotation:0, duration:0.26, ease:"back.out(2.2)", immediateRender:false }, 45.45);
+tl.to("#s4-reads", { scale:1.08, duration:0.18, yoyo:true, repeat:1, ease:"power2.out" }, 45.55);
+tl.fromTo("#s4-ex2-tag", { opacity:0, y:12 }, { opacity:1, y:0, duration:0.24, ease:"back.out(1.5)", immediateRender:false }, 45.90);
+// Spelling teaser (beat b5)
+tl.to("#s4-ex2", { opacity:0.34, duration:0.22 }, 48.31);
+tl.fromTo("#s4-tease", { opacity:0, y:26, scale:0.96 }, { opacity:1, y:0, scale:1, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 48.31);
+tl.fromTo("#s4-tease-a", { opacity:0, y:14, scale:0.9 }, { opacity:1, y:0, scale:1, duration:0.24, ease:"back.out(1.7)", immediateRender:false }, 50.65);
+tl.fromTo("#s4-tease-b", { opacity:0, y:14, scale:0.9 }, { opacity:1, y:0, scale:1, duration:0.24, ease:"back.out(1.7)", immediateRender:false }, 51.90);
+tl.fromTo("#s4-tease-next", { opacity:0, y:14 }, { opacity:1, y:0, duration:0.26, ease:"back.out(1.5)", immediateRender:false }, 55.00);
+tl.to("#s4-tease-next", { scale:1.04, duration:0.24, yoyo:true, repeat:2, ease:"sine.inOut" }, 55.40);
+
+// ===== SCENE 5: TOP 2 EXAM TRAPS (59.196 -> 76.781) =====
+switchScene("#sc4", "#sc5", 59.196, "whip");
+tl.fromTo("#s5-duo", { opacity:0, scale:0.9, y:20 }, { opacity:1, scale:1, y:0, duration:0.28, ease:"back.out(1.5)", immediateRender:false }, 59.196);
+// Trap 1
+tl.fromTo("#tr-1", { opacity:0, y:26 }, { opacity:1, y:0, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 59.20);
+tl.fromTo("#tr1-map", { opacity:0, y:16, scale:0.94 }, { opacity:1, y:0, scale:1, duration:0.26, ease:"back.out(1.5)", immediateRender:false }, 62.09);
+tl.fromTo("#tr1-bad", { opacity:0, scale:0.86 }, { opacity:1, scale:1, duration:0.22, immediateRender:false }, 64.70);
+tl.to("#tr1-strike", { strokeDashoffset:0, duration:0.24, ease:"power2.out" }, 65.95);
+tl.to("#camera-rig", { x:-6, duration:0.05, yoyo:true, repeat:4, ease:"none" }, 65.95);
+tl.to("#camera-rig", { x:0, duration:0.05 }, 66.25);
+tl.to("#tr1-bad", { opacity:0.42, duration:0.20 }, 67.36);
+tl.fromTo("#tr1-good", { opacity:0, scale:0.86, x:-20 }, { opacity:1, scale:1, x:0, duration:0.26, ease:"back.out(1.7)", immediateRender:false }, 67.36);
+// Trap 2
+tl.to("#tr-1", { opacity:0.30, duration:0.22 }, 68.30);
+tl.fromTo("#tr-2", { opacity:0, y:26 }, { opacity:1, y:0, duration:0.28, ease:"back.out(1.4)", immediateRender:false }, 68.30);
+tl.fromTo("#tr2-map", { opacity:0, y:16, scale:0.94 }, { opacity:1, y:0, scale:1, duration:0.26, ease:"back.out(1.5)", immediateRender:false }, 70.13);
+tl.fromTo("#tr2-bad", { opacity:0, scale:0.86 }, { opacity:1, scale:1, duration:0.22, immediateRender:false }, 71.20);
+tl.to("#tr2-strike", { strokeDashoffset:0, duration:0.24, ease:"power2.out" }, 71.90);
+tl.to("#tr2-bad", { opacity:0.42, duration:0.20 }, 72.34);
+tl.fromTo("#tr2-good", { opacity:0, scale:0.86, x:-20 }, { opacity:1, scale:1, x:0, duration:0.26, ease:"back.out(1.7)", immediateRender:false }, 72.34);
+tl.fromTo("#tr2-sum", { opacity:0, y:16 }, { opacity:1, y:0, duration:0.26, ease:"back.out(1.5)", immediateRender:false }, 74.68);
+tl.to("#tr2-sum > span", { scale:1.06, duration:0.18, stagger:0.20, yoyo:true, repeat:1, ease:"power2.out" }, 75.00);
+
+// ===== SCENE 6: CHEAT SHEET + COMMENT CHALLENGE (76.981 -> 99.176) =====
+switchScene("#sc5", "#sc6", 76.981, "drop");
+tl.to("#s6-cheat", { scale:1.02, duration:0.20, yoyo:true, repeat:1, ease:"power2.out" }, 76.98);
+tl.fromTo("#ch-1", { opacity:0, x:30 }, { opacity:1, x:0, duration:0.26, ease:"back.out(1.4)", immediateRender:false }, 78.64);
+tl.fromTo("#ch-2", { opacity:0, x:30 }, { opacity:1, x:0, duration:0.26, ease:"back.out(1.4)", immediateRender:false }, 81.59);
+tl.fromTo("#ch-3", { opacity:0, x:30 }, { opacity:1, x:0, duration:0.26, ease:"back.out(1.4)", immediateRender:false }, 83.40);
+// One-focal-point: dim cheat sheet as challenge arrives (beat b4)
+tl.to("#s6-cheat", { opacity:0.32, duration:0.26 }, 85.20);
+tl.fromTo("#s6-chal", { opacity:0, y:34, scale:0.94 }, { opacity:1, y:0, scale:1, duration:0.32, ease:"back.out(1.5)", immediateRender:false }, 85.28);
+tl.fromTo("#s6-blank", { scaleX:0.5, opacity:0.4 }, { scaleX:1, opacity:1, duration:0.24, yoyo:true, repeat:1, ease:"power2.out", immediateRender:false }, 86.40);
+// Options (beat b5)
+tl.fromTo("#op-a", { opacity:0, y:16 }, { opacity:1, y:0, duration:0.20, ease:"back.out(1.7)", immediateRender:false }, 89.21);
+tl.fromTo("#op-b", { opacity:0, y:16 }, { opacity:1, y:0, duration:0.20, ease:"back.out(1.7)", immediateRender:false }, 89.45);
+tl.fromTo("#op-c", { opacity:0, y:16 }, { opacity:1, y:0, duration:0.20, ease:"back.out(1.7)", immediateRender:false }, 89.69);
+// Clue (beat b6)
+tl.fromTo("#s6-clue", { opacity:0, scale:0.86 }, { opacity:1, scale:1, duration:0.24, ease:"back.out(1.6)", immediateRender:false }, 92.87);
+// CTA bar (beat b7)
+tl.fromTo("#s6-cta-bar", { opacity:0, y:16 }, { opacity:1, y:0, duration:0.24, ease:"power2.out", immediateRender:false }, 95.22);
+// Equal-weight non-spoiling A -> B -> C scan pulse + gentle CTA glow
+tl.to(["#op-a","#op-b","#op-c"], { scale:1.06, y:-6, duration:0.20, stagger:0.24, yoyo:true, repeat:1, ease:"sine.inOut" }, 91.00);
+tl.to("#s6-cta-bar", { scale:1.03, duration:0.40, yoyo:true, repeat:2, ease:"sine.inOut" }, 95.60);
+
+// ===== LIVE SUBTITLES (beat-level TTS aligned) =====
+tl.to("#sub-0", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 0.000);
+tl.to("#sub-0", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 2.530);
+tl.to("#sub-1", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 2.610);
+tl.to("#sub-1", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 3.920);
+tl.to("#sub-2", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 4.000);
+tl.to("#sub-2", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 6.040);
+tl.to("#sub-3", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 6.120);
+tl.to("#sub-3", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 6.900);
+tl.to("#sub-4", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 6.980);
+tl.to("#sub-4", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 9.470);
+tl.to("#sub-5", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 9.670);
+tl.to("#sub-5", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 12.220);
+tl.to("#sub-6", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 12.300);
+tl.to("#sub-6", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 13.570);
+tl.to("#sub-7", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 13.650);
+tl.to("#sub-7", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 14.860);
+tl.to("#sub-8", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 14.940);
+tl.to("#sub-8", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 18.130);
+tl.to("#sub-9", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 18.210);
+tl.to("#sub-9", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 19.870);
+tl.to("#sub-10", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 19.950);
+tl.to("#sub-10", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 23.960);
+tl.to("#sub-11", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 24.040);
+tl.to("#sub-11", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 25.290);
+tl.to("#sub-12", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 25.490);
+tl.to("#sub-12", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 28.270);
+tl.to("#sub-13", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 28.350);
+tl.to("#sub-13", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 30.360);
+tl.to("#sub-14", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 30.440);
+tl.to("#sub-14", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 31.780);
+tl.to("#sub-15", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 31.860);
+tl.to("#sub-15", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 36.260);
+tl.to("#sub-16", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 36.340);
+tl.to("#sub-16", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 38.120);
+tl.to("#sub-17", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 38.320);
+tl.to("#sub-17", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 41.130);
+tl.to("#sub-18", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 41.210);
+tl.to("#sub-18", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 43.370);
+tl.to("#sub-19", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 43.450);
+tl.to("#sub-19", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 45.370);
+tl.to("#sub-20", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 45.450);
+tl.to("#sub-20", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 48.230);
+tl.to("#sub-21", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 48.310);
+tl.to("#sub-21", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 50.570);
+tl.to("#sub-22", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 50.650);
+tl.to("#sub-22", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 54.920);
+tl.to("#sub-23", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 55.000);
+tl.to("#sub-23", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 59.000);
+tl.to("#sub-24", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 59.200);
+tl.to("#sub-24", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 62.010);
+tl.to("#sub-25", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 62.090);
+tl.to("#sub-25", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 64.350);
+tl.to("#sub-26", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 64.430);
+tl.to("#sub-26", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 67.280);
+tl.to("#sub-27", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 67.360);
+tl.to("#sub-27", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 68.220);
+tl.to("#sub-28", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 68.300);
+tl.to("#sub-28", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 70.050);
+tl.to("#sub-29", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 70.130);
+tl.to("#sub-29", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 72.260);
+tl.to("#sub-30", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 72.340);
+tl.to("#sub-30", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 74.600);
+tl.to("#sub-31", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 74.680);
+tl.to("#sub-31", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 76.780);
+tl.to("#sub-32", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 76.980);
+tl.to("#sub-32", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 78.560);
+tl.to("#sub-33", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 78.640);
+tl.to("#sub-33", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 81.510);
+tl.to("#sub-34", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 81.590);
+tl.to("#sub-34", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 85.190);
+tl.to("#sub-35", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 85.280);
+tl.to("#sub-35", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 89.130);
+tl.to("#sub-36", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 89.210);
+tl.to("#sub-36", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 92.790);
+tl.to("#sub-37", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 92.870);
+tl.to("#sub-37", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 95.140);
+tl.to("#sub-38", {opacity:1, y:0, duration:0.16, ease:"power2.out"}, 95.220);
+tl.to("#sub-38", {opacity:0, y:8, duration:0.14, ease:"power2.in"}, 98.550);
+
+window.__timelines = { 'prospect-p19-sp-pos-explore': tl };
+window.__hf = {
+  duration: TOTAL,
+  fps: 30,
+  width: 1080,
+  height: 1920,
+  seek(t) { tl.time(t); }
+};
+</script>
+<audio id="master-audio" src="assets/audio/master-mix.mp3" preload="auto" style="display:none"></audio>
+</body>
+</html>
