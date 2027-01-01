@@ -459,15 +459,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#09090B;font-fam
     const q = i / 1500;
     if (path3.getPointAtLength(L3 * q).x <= 438) { p20 = q; break; }
   }
-  tl.to(R3, { p: pEnter, duration: 0.40, ease: 'power2.out', onUpdate: applyRider }, 13.28);
-  tl.to(R3, { p: p20, duration: 1.12, ease: 'power1.inOut', onUpdate: applyRider }, 13.64);
-  tl.to(R3, { p: pEdge, duration: 1.52, ease: 'power1.out', onUpdate: applyRider }, 14.74);
+  tl.to(R3, { p: pEnter, duration: 0.36, ease: 'power2.out', onUpdate: applyRider }, 13.26);
+  tl.to(R3, { p: p20, duration: 0.82, ease: 'power1.inOut', onUpdate: applyRider }, 13.62);
+  tl.to(R3, { p: pEdge, duration: 1.86, ease: 'power1.out', onUpdate: applyRider }, 14.44);
   tl.to(R3, { p: Math.min(0.995, pEdge + 0.012), duration: 0.42, ease: 'power1.in', onUpdate: applyRider }, 16.30);
   tl.to(R3, { p: 1, duration: 1.15, ease: 'power2.in', onUpdate: applyRider }, 16.78);
 
   // curve labels
   tl.fromTo('#s3-l80', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2)', immediateRender: false }, 13.85);
-  tl.fromTo('#s3-l20', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2)', immediateRender: false }, 14.68);
+  tl.fromTo('#s3-l20', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2)', immediateRender: false }, 14.44);
   tl.fromTo('#s3-l15', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, 16.18);
   tl.fromTo('#s3-l0', { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.34, ease: 'power4.out', immediateRender: false }, 17.95);
 
