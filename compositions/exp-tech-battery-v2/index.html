@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>دروغِ بزرگ درصد باتری — نسخهٔ ۲</title>
+<script src="assets/js/gsap.min.js"></script>
+<style>
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400; font-display:block; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:700; font-display:block; }
+@font-face { font-family:'Vazirmatn'; src:url('assets/fonts/Vazirmatn-Black.woff2') format('woff2'); font-weight:900; font-display:block; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Regular.ttf') format('truetype'); font-weight:400; font-display:block; }
+@font-face { font-family:'Andika'; src:url('assets/fonts/Andika-Bold.ttf') format('truetype'); font-weight:700; font-display:block; }
+@font-face { font-family:'Lalezar'; src:url('assets/fonts/Lalezar-Regular.ttf') format('truetype'); font-weight:400; font-display:block; }
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#09090B;font-family:'Vazirmatn',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#09090B;}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:'Andika',sans-serif;}
+
+.scene{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;}
+#s1{background:#09090B;z-index:1;}
+#s2{background:#F4F3EE;z-index:2;}
+#s3{background:#0F26FF;z-index:3;}
+#s4{background:#FF4419;z-index:4;}
+#s5{background:#00C46A;z-index:5;}
+#s6{background:#09090B;z-index:6;}
+
+.idx{position:absolute;top:92px;left:64px;font-family:'Vazirmatn';font-weight:700;font-size:30px;letter-spacing:1px;opacity:.55;z-index:9;direction:ltr;unicode-bidi:isolate;}
+.idx.dark{color:#0D0D0D;}
+.idx.light{color:#FFFFFF;}
+.idx.cream{color:#FFF7ED;}
+
+.flash{position:absolute;inset:0;background:#FFFFFF;opacity:0;pointer-events:none;z-index:30;}
+
+/* ══════════════════════════ SCENE 1 ══════════════════════════ */
+#s1{color:#C6FF00;}
+.s1-glow{position:absolute;left:-180px;top:60px;width:1440px;height:1440px;
+  background:radial-gradient(circle at 50% 48%, rgba(198,255,0,.17) 0%, rgba(198,255,0,.05) 38%, rgba(198,255,0,0) 66%);pointer-events:none;}
+#s1-wrap{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:540px 960px;}
+#s1-bat{position:absolute;left:300px;top:250px;width:480px;height:900px;transform-origin:540px 700px;}
+.bat-nub{position:absolute;left:155px;top:-44px;width:170px;height:52px;background:#C6FF00;border-radius:26px 26px 8px 8px;box-shadow:0 0 36px rgba(198,255,0,.55);}
+.bat-body{position:absolute;inset:0;border-radius:96px;border:16px solid #C6FF00;overflow:hidden;
+  box-shadow:0 0 70px rgba(198,255,0,.28), inset 0 0 46px rgba(198,255,0,.08);}
+.bat-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Vazirmatn';font-weight:900;font-size:308px;line-height:1;letter-spacing:-6px;}
+.bat-num.lime{color:#C6FF00;text-shadow:0 0 46px rgba(198,255,0,.35);}
+.bat-num.dark{color:#09090B;text-shadow:none;}
+.bat-fill-clip{position:absolute;left:0;right:0;bottom:0;height:100%;overflow:hidden;}
+.bat-fill-clip::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:#FFFFFF;box-shadow:0 0 30px 9px rgba(255,255,255,.9);z-index:6;}
+.bat-inner{position:absolute;left:0;bottom:0;width:100%;height:868px;}
+.bat-fill{position:absolute;inset:0;background:linear-gradient(180deg,#EAFF74 0%, #C6FF00 24%, #A6E400 100%);}
+.bat-inner .bat-num{text-shadow:none;}
+.razor{position:absolute;left:0;top:1085px;width:1080px;height:10px;background:#FF2D55;border-radius:6px;
+  box-shadow:0 0 34px 4px rgba(255,45,85,.85);transform:scaleX(0);transform-origin:50% 50%;z-index:20;}
+.s1-head{position:absolute;left:0;top:1226px;width:1080px;text-align:center;font-family:'Vazirmatn';font-weight:900;
+  font-size:132px;line-height:1.26;color:#F4F3EE;z-index:12;}
+.s1-line{white-space:nowrap;}
+.s1-line.l2{color:#C6FF00;}
+.s1-w{display:inline-block;opacity:0;transform:translateY(70px) rotate(2deg);}
+.s1-l2in{position:relative;display:inline-block;}
+.s1-underline{position:absolute;left:2px;right:2px;bottom:-14px;height:16px;background:#FF2D55;border-radius:9px;transform:scaleX(0);transform-origin:100% 50%;}
+
+/* ══════════════════════════ SCENE 2 ══════════════════════════ */
+#s2{color:#0D0D0D;}
+.s2-pct{position:absolute;left:0;top:-6px;width:1080px;height:610px;display:flex;align-items:center;justify-content:center;
+  font-family:'Andika';font-weight:700;font-size:600px;line-height:1;letter-spacing:-14px;color:#0D0D0D;}
+.s2-bar{position:absolute;left:44px;top:300px;width:992px;height:46px;background:#FF2D55;border-radius:8px;
+  transform:rotate(-18deg) scaleX(0);transform-origin:50% 50%;z-index:4;box-shadow:0 12px 30px rgba(255,45,85,.25);}
+.s2-core{position:absolute;inset:0;width:1080px;height:1920px;}
+.s2-gauge{position:absolute;left:150px;top:690px;width:780px;height:480px;transform-origin:540px 1040px;overflow:visible;}
+.g-track{fill:none;stroke:#0D0D0D;stroke-opacity:.10;stroke-width:46;stroke-linecap:round;}
+.g-arc{fill:none;stroke:#FF2D55;stroke-width:46;stroke-linecap:round;}
+#s2-dot{fill:#FF2D55;stroke:#F4F3EE;stroke-width:8;}
+.s2-readout{position:absolute;left:0;top:892px;width:1080px;text-align:center;font-family:'Andika';font-weight:700;
+  font-size:146px;line-height:1;letter-spacing:-3px;color:#0D0D0D;transform-origin:540px 965px;}
+.s2-end{position:absolute;top:1182px;width:230px;text-align:center;}
+.s2-end-r{left:785px;color:#FF2D55;}
+.s2-end-l{left:65px;color:#0D0D0D;opacity:.36;}
+.s2-cap{display:block;font-family:'Vazirmatn';font-weight:700;font-size:42px;line-height:1.25;}
+.s2-v{display:block;font-family:'Andika';font-weight:700;font-size:66px;line-height:1.1;}
+.s2-head{position:absolute;left:0;top:1384px;width:1080px;text-align:center;font-family:'Vazirmatn';font-weight:900;color:#0D0D0D;}
+.s2-l1{font-size:88px;line-height:1.3;opacity:0;transform:translateY(40px);}
+.s2-l2{font-size:88px;line-height:1.4;opacity:0;transform:translateY(40px);}
+.s2-dash{color:#FF2D55;}
+.hlbox{position:relative;display:inline-block;padding:0 16px 4px;color:#0D0D0D;}
+.hlbg{position:absolute;left:0;right:0;top:14px;bottom:2px;background:#FF2D55;border-radius:10px;transform:scaleX(0);transform-origin:100% 50%;z-index:0;}
+.hltxt{position:relative;z-index:1;}
+
+/* ══════════════════════════ SCENE 3 ══════════════════════════ */
+#s3{color:#FFFFFF;}
+#s3-shake{position:absolute;inset:0;width:1080px;height:1920px;}
+#s3-cam{position:absolute;left:0;top:0;width:1080px;height:2400px;transform-origin:540px 700px;}
+.s3-svg{position:absolute;left:0;top:0;width:1080px;height:2400px;overflow:visible;}
+.s3-glowpath{fill:none;stroke:#4CF2FF;stroke-opacity:.24;stroke-width:54;stroke-linecap:round;}
+.s3-path{fill:none;stroke:#FFFFFF;stroke-width:16;stroke-linecap:round;filter:drop-shadow(0 0 14px rgba(76,242,255,.85));}
+#s3-rider-halo{fill:rgba(76,242,255,.20);}
+#s3-rider{fill:#4CF2FF;stroke:#FFFFFF;stroke-width:6;filter:drop-shadow(0 0 16px rgba(76,242,255,.9));}
+#s3-ring{fill:none;stroke:#4CF2FF;stroke-width:8;}
+.s3-lab{position:absolute;text-align:center;font-family:'Vazirmatn';font-weight:900;font-size:74px;line-height:1;color:#FFFFFF;opacity:0;}
+.s3-l80{left:770px;top:662px;width:250px;}
+.s3-l20{left:318px;top:776px;width:230px;}
+.s3-l15{left:20px;top:986px;width:210px;color:#4CF2FF;font-size:64px;}
+.s3-l0{left:40px;top:1846px;width:230px;}
+.s3-stampA{position:absolute;left:0;top:214px;width:1080px;text-align:center;font-family:'Vazirmatn';font-weight:900;
+  font-size:190px;line-height:1;color:#FFFFFF;opacity:0;z-index:8;}
+.s3-stampA i{display:block;width:520px;height:16px;margin:22px auto 0;background:#4CF2FF;border-radius:9px;}
+.s3-stampB{position:absolute;left:0;top:676px;width:1080px;text-align:center;font-family:'Vazirmatn';font-weight:900;
+  font-size:312px;line-height:1;color:#FFFFFF;text-shadow:14px 14px 0 #4CF2FF;opacity:0;transform-origin:50% 50%;z-index:9;}
+
+/* ══════════════════════════ SCENE 4 ══════════════════════════ */
+#s4{color:#FFF7ED;}
+#s4-wrap{position:absolute;inset:0;width:1080px;height:1920px;z-index:2;transform-origin:540px 960px;}
+.s4-num{position:absolute;left:0;top:146px;width:1080px;text-align:center;font-family:'Andika';font-weight:700;
+  font-size:320px;line-height:1;letter-spacing:-8px;color:#FFF7ED;}
+#s4-n0{opacity:0;color:#FF4419;}
+.cells{position:absolute;left:225px;top:688px;width:630px;height:520px;}
+.cell{position:absolute;top:0;width:170px;height:520px;border:10px solid #FFF7ED;border-radius:85px;overflow:hidden;background:transparent;}
+.cell:nth-child(1){left:0;}
+.cell:nth-child(2){left:230px;}
+.cell:nth-child(3){left:460px;}
+.cell-fill{position:absolute;left:0;right:0;bottom:0;height:100%;background:#FFF7ED;transform-origin:50% 100%;}
+.cell-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 30%,rgba(255,68,25,.25) 100%);}
+.frost{position:absolute;left:0;top:560px;width:1080px;height:760px;z-index:4;pointer-events:none;opacity:0;}
+.s4-head{position:absolute;left:0;top:1298px;width:1080px;text-align:center;font-family:'Vazirmatn';font-weight:900;}
+.s4-h1{font-size:96px;line-height:1.3;opacity:0;transform:translateY(44px);}
+.s4-h2{font-size:96px;line-height:1.46;opacity:0;transform:translateY(44px);}
+.s4-block{display:inline-block;background:#FFF7ED;color:#0C0C0C;padding:2px 26px 12px;border-radius:14px;}
+.s4-eq{color:#FFF7ED;}
+.s4-dark{position:absolute;inset:0;background:#0C0C0C;z-index:1;clip-path:circle(0px at 540px 470px);}
+
+/* ══════════════════════════ SCENE 5 ══════════════════════════ */
+#s5{color:#0A0A0A;}
+#s5-wrap{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:540px 960px;}
+.s5-pill{position:absolute;left:230px;top:260px;width:380px;height:1120px;border-radius:190px;overflow:hidden;z-index:2;
+  background:repeating-linear-gradient(45deg, rgba(255,255,255,.055) 0 12px, rgba(255,255,255,0) 12px 34px), #0A0A0A;
+  box-shadow:0 30px 80px rgba(0,55,28,.35);transform-origin:50% 50%;}
+.s5-zone{position:absolute;left:0;right:0;bottom:224px;height:672px;
+  background:linear-gradient(180deg,#63FFBC 0%, #00E27B 46%, #00C46A 100%);
+  box-shadow:0 0 70px rgba(0,196,106,.9), inset 0 0 44px rgba(255,255,255,.30);transform-origin:50% 50%;}
+.lock{position:absolute;left:170px;width:620px;height:30px;background:#0A0A0A;border-radius:16px;z-index:5;
+  box-shadow:0 10px 26px rgba(0,55,28,.35);}
+#s5-lock80{top:469px;opacity:0;}
+#s5-lock20{top:1141px;opacity:0;}
+.s5-num{position:absolute;left:796px;width:250px;text-align:center;font-family:'Vazirmatn';font-weight:900;
+  font-size:140px;line-height:1;color:#0A0A0A;z-index:5;opacity:0;}
+#s5-n80{top:414px;}
+#s5-n20{top:1086px;}
+.s5-head{position:absolute;left:0;top:1428px;width:1080px;text-align:center;font-family:'Vazirmatn';font-weight:900;color:#0A0A0A;}
+.s5-h1{font-size:92px;line-height:1.3;opacity:0;transform:translateY(40px);}
+.s5-h2{font-size:92px;line-height:1.3;opacity:0;transform:translateY(40px);}
+
+/* ══════════════════════════ SCENE 6 ══════════════════════════ */
+#s6{color:#F4F3EE;}
+.s6-glow{position:absolute;left:-120px;top:40px;width:1320px;height:1320px;
+  background:radial-gradient(circle at 50% 42%, rgba(198,255,0,.17) 0%, rgba(198,255,0,.05) 40%, rgba(198,255,0,0) 68%);pointer-events:none;}
+#s6-wrap{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:540px 960px;}
+.s6-q1{position:absolute;left:0;top:286px;width:1080px;text-align:center;font-family:'Vazirmatn';font-weight:900;
+  font-size:120px;line-height:1.28;color:#F4F3EE;opacity:0;transform:translateY(56px);white-space:nowrap;}
+.s6-q2{position:absolute;left:0;top:458px;width:1080px;text-align:center;font-family:'Vazirmatn';font-weight:900;
+  font-size:158px;line-height:1.26;color:#C6FF00;opacity:0;transform:translateY(56px);white-space:nowrap;}
+.lime{color:#C6FF00;}
+.s6-arrow{position:absolute;left:410px;top:796px;width:260px;height:400px;overflow:visible;opacity:0;
+  filter:drop-shadow(0 0 28px rgba(198,255,0,.5));}
+.s6-cta-wrap{position:absolute;left:0;top:1318px;width:1080px;display:flex;justify-content:center;z-index:6;}
+.s6-cta{background:#C6FF00;color:#09090B;font-family:'Vazirmatn';font-weight:900;font-size:88px;line-height:1.25;
+  padding:26px 66px 40px;border-radius:84px;box-shadow:0 0 84px rgba(198,255,0,.42);white-space:nowrap;opacity:0;}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="exp-tech-battery-v2" data-start="0" data-width="1080" data-height="1920" data-duration="37.2">
+
+  <!-- ══════════ SCENE 1 — PITCH BLACK + ELECTRIC LIME ══════════ -->
+  <section class="scene" id="s1">
+    <div class="s1-glow"></div>
+    <div class="idx">۰۱ / ۰۶</div>
+    <div id="s1-wrap">
+      <div id="s1-bat">
+        <div class="bat-nub" id="s1-nub"></div>
+        <div class="bat-body" id="s1-body">
+          <div class="bat-num lime" id="s1-num-lime">۱۰٪</div>
+          <div class="bat-fill-clip" id="s1-fillclip">
+            <div class="bat-inner">
+              <div class="bat-fill"></div>
+              <div class="bat-num dark" id="s1-num-dark">۱۰٪</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="razor" id="s1-razor"></div>
+      <div class="s1-head" id="s1-head">
+        <div class="s1-line"><span class="s1-w">دروغِ</span> <span class="s1-w">بزرگِ</span></div>
+        <div class="s1-line l2"><span class="s1-l2in"><span class="s1-w">درصد</span> <span class="s1-w">باتری!</span><span class="s1-underline" id="s1-underline"></span></span></div>
+      </div>
+    </div>
+    <div class="flash" id="s1-flash"></div>
+  </section>
+
+  <!-- ══════════ SCENE 2 — STUDIO OFF-WHITE ══════════ -->
+  <section class="scene" id="s2">
+    <div class="idx dark">۰۲ / ۰۶</div>
+    <div class="s2-pct" id="s2-pct">%</div>
+    <div class="s2-bar" id="s2-bar"></div>
+    <div class="s2-core" id="s2-core">
+      <svg class="s2-gauge" id="s2-gauge" viewBox="0 0 780 480">
+        <path class="g-track" d="M 30 440 A 360 360 0 0 1 750 440"/>
+        <path class="g-arc" id="s2-arc" d="M 30 440 A 360 360 0 0 1 750 440"/>
+        <circle id="s2-dot" cx="750" cy="440" r="30"/>
+      </svg>
+      <div class="s2-readout ltr" id="s2-readout">4.2V</div>
+      <div class="s2-end s2-end-r" id="s2-end-r"><span class="s2-cap">پر</span><span class="s2-v">4.2V</span></div>
+      <div class="s2-end s2-end-l" id="s2-end-l"><span class="s2-cap">خالی</span><span class="s2-v">3.2V</span></div>
+    </div>
+    <div class="s2-head">
+      <div class="s2-l1" id="s2-l1">گوشی درصد نمی‌بینه</div>
+      <div class="s2-l2" id="s2-l2"><span class="s2-dash">—</span> <span class="hlbox"><span class="hlbg" id="s2-hlbg"></span><span class="hltxt" id="s2-hltxt">ولتاژ</span></span> می‌بینه.</div>
+    </div>
+  </section>
+
+  <!-- ══════════ SCENE 3 — DEEP ELECTRIC COBALT ══════════ -->
+  <section class="scene" id="s3">
+    <div class="idx light">۰۳ / ۰۶</div>
+    <div id="s3-shake">
+      <div id="s3-cam">
+        <svg class="s3-svg" id="s3-svg" viewBox="0 0 1080 2400" width="1080" height="2400">
+          <path id="s3-glowpath" class="s3-glowpath" d="M 1100 800 C 930 806 720 840 520 886 C 440 904 380 910 344 926 C 300 946 288 1030 280 1170 C 268 1330 262 1450 244 1570 C 226 1670 190 1730 140 1764 C 115 1780 95 1786 80 1790"/>
+          <path id="s3-path" class="s3-path" d="M 1100 800 C 930 806 720 840 520 886 C 440 904 380 910 344 926 C 300 946 288 1030 280 1170 C 268 1330 262 1450 244 1570 C 226 1670 190 1730 140 1764 C 115 1780 95 1786 80 1790"/>
+          <circle id="s3-rider-halo" cx="1100" cy="800" r="72" fill="rgba(76,242,255,.20)"/>
+          <circle id="s3-rider" cx="1100" cy="800" r="30"/>
+          <circle id="s3-ring" cx="80" cy="1790" r="24" fill="none" stroke="#4CF2FF" stroke-width="8" opacity="0"/>
+        </svg>
+        <div class="s3-lab s3-l80" id="s3-l80">۸۰٪</div>
+        <div class="s3-lab s3-l20" id="s3-l20">۲۰٪</div>
+        <div class="s3-lab s3-l15" id="s3-l15">۱۵٪</div>
+        <div class="s3-lab s3-l0" id="s3-l0">۰٪</div>
+      </div>
+    </div>
+    <div class="s3-stampA" id="s3-stampA"><span>صاف و آروم</span><i></i></div>
+    <div class="s3-stampB" id="s3-stampB">سقوط!</div>
+    <div class="flash" id="s3-flash" style="background:#4CF2FF;"></div>
+  </section>
+
+  <!-- ══════════ SCENE 4 — SIGNAL VERMILION ══════════ -->
+  <section class="scene" id="s4">
+    <div class="s4-dark" id="s4-dark"></div>
+    <div id="s4-wrap">
+      <div class="idx cream">۰۴ / ۰۶</div>
+      <div class="s4-num ltr" id="s4-n15">15%</div>
+      <div class="s4-num ltr" id="s4-n0">0%</div>
+      <div class="cells" id="s4-cells">
+        <div class="cell"><div class="cell-fill"></div></div>
+        <div class="cell"><div class="cell-fill"></div></div>
+        <div class="cell"><div class="cell-fill"></div></div>
+      </div>
+      <svg class="frost" id="s4-frost" viewBox="0 0 1080 760" width="1080" height="760">
+        <polygon points="40,30 1010,390 40,750" fill="rgba(255,247,237,.15)" stroke="#FFF7ED" stroke-width="12" stroke-linejoin="round"/>
+        <g stroke="#FFF7ED" stroke-width="10" stroke-linecap="round" opacity=".9">
+          <line x1="250" y1="390" x2="530" y2="390"/>
+          <line x1="320" y1="268" x2="460" y2="512"/>
+          <line x1="460" y1="268" x2="320" y2="512"/>
+        </g>
+      </svg>
+      <div class="s4-head">
+        <div class="s4-h1" id="s4-h1">سرما و فرسودگی</div>
+        <div class="s4-h2" id="s4-h2"><span class="s4-eq">=</span> <span class="s4-block">خاموشیِ یهویی</span></div>
+      </div>
+    </div>
+    <div class="flash" id="s4-flash"></div>
+  </section>
+
+  <!-- ══════════ SCENE 5 — PURE EMERALD ══════════ -->
+  <section class="scene" id="s5">
+    <div class="idx dark">۰۵ / ۰۶</div>
+    <div id="s5-wrap">
+      <div class="s5-pill" id="s5-pill">
+        <div class="s5-zone" id="s5-zone"></div>
+      </div>
+      <div class="lock" id="s5-lock80"></div>
+      <div class="lock" id="s5-lock20"></div>
+      <div class="s5-num" id="s5-n80">۸۰٪</div>
+      <div class="s5-num" id="s5-n20">۲۰٪</div>
+      <div class="s5-head">
+        <div class="s5-h1" id="s5-h1">فقط همین بازه</div>
+        <div class="s5-h2" id="s5-h2">رو رعایت کن.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SCENE 6 — PITCH BLACK + LIME CTA ══════════ -->
+  <section class="scene" id="s6">
+    <div class="s6-glow"></div>
+    <div class="idx">۰۶ / ۰۶</div>
+    <div id="s6-wrap">
+      <div class="s6-q1" id="s6-q1">گوشیت روی <span class="lime">چند٪</span></div>
+      <div class="s6-q2" id="s6-q2">خاموش می‌شه؟</div>
+      <svg class="s6-arrow" id="s6-arrow" viewBox="0 0 260 400" width="260" height="400">
+        <rect x="108" y="0" width="44" height="232" rx="22" fill="#C6FF00"/>
+        <polygon points="14,214 246,214 130,392" fill="#C6FF00"/>
+      </svg>
+      <div class="s6-cta-wrap"><div class="s6-cta" id="s6-cta">تو کامنت بنویس</div></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const TOTAL = 37.2;
+  const tl = gsap.timeline({ paused: true });
+
+  /* ─────────── Scene reveal: crisp clip-path color-block wipes ─────────── */
+  function clipAt(kind, p, o) {
+    if (p >= 0.999) return 'none';
+    if (kind === 'diagRight') {            // sweep from left → right with slanted edge
+      const xt = -6 + 146 * p, xb = -6 + 116 * p;
+      return `polygon(-2% 0%, ${xt}% 0%, ${xb}% 100%, -2% 100%)`;
+    }
+    if (kind === 'diagLeft') {             // sweep from right → left with slanted edge
+      const xt = 106 - 146 * p, xb = 106 - 116 * p;
+      return `polygon(${xt}% 0%, 102% 0%, 102% 100%, ${xb}% 100%)`;
+    }
+    if (kind === 'iris') {
+      const r = 1500 * p;
+      return `circle(${r.toFixed(1)}px at ${o.cx}px ${o.cy}px)`;
+    }
+    if (kind === 'curtainUp') {
+      const y = 102 - 112 * p;
+      return `polygon(-2% 104%, 102% 104%, 102% ${y}%, -2% ${y}%)`;
+    }
+    return 'none';
+  }
+  function reveal(sel, kind, t, dur, opts) {
+    opts = opts || {};
+    const el = document.querySelector(sel);
+    const ease = opts.ease || 'power3.inOut';
+    const state = { p: 0 };
+    el.style.clipPath = clipAt(kind, 0, opts);
+    tl.to(state, {
+      p: 1, duration: dur, ease: ease,
+      onUpdate: function () { el.style.clipPath = clipAt(kind, state.p, opts); }
+    }, t);
+  }
+
+  /* ═══════════════════ SCENE 1 : 0.00 → 5.40 ═══════════════════ */
+  gsap.set('#s1-bat', { scale: 1.07 });
+  tl.to('#s1-bat', { scale: 1, duration: 0.42, ease: 'power3.out' }, 0);
+  // drain + horizontal squash
+  tl.to('#s1-fillclip', { height: '7%', duration: 0.78, ease: 'power4.inOut' }, 0.95);
+  tl.to(['#s1-num-lime', '#s1-num-dark'], { scaleX: 0.07, duration: 0.78, ease: 'power4.inOut' }, 0.95);
+  // snap to razor red
+  tl.set('#s1-bat', {}, 1.73);
+  tl.to('#s1-body', { borderColor: '#FF2D55', boxShadow: '0 0 96px rgba(255,45,85,.55), inset 0 0 46px rgba(255,45,85,.14)', duration: 0.12 }, 1.73);
+  tl.to('#s1-nub', { backgroundColor: '#FF2D55', boxShadow: '0 0 40px rgba(255,45,85,.65)', duration: 0.12 }, 1.73);
+  tl.fromTo('#s1-razor', { scaleX: 0 }, { scaleX: 1, duration: 0.46, ease: 'power4.out', immediateRender: false }, 1.73);
+  tl.fromTo('#s1-flash', { opacity: 0.85 }, { opacity: 0, duration: 0.30, ease: 'power2.out', immediateRender: false }, 1.73);
+  tl.to('#s1-wrap', { keyframes: { x: [0, 18, -14, 10, -6, 0] }, duration: 0.34, ease: 'none' }, 1.73);
+  tl.to(['#s1-num-lime', '#s1-num-dark'], { opacity: 0, duration: 0.10 }, 1.75);
+  // headline words
+  tl.to('#s1-head .s1-w', { opacity: 1, y: 0, rotate: 0, duration: 0.5, stagger: 0.1, ease: 'power4.out' }, 1.5);
+  // b02: underline + final sliver drains
+  tl.to('#s1-underline', { scaleX: 1, duration: 0.45, ease: 'power3.out' }, 2.62);
+  tl.to('#s1-fillclip', { height: '0%', duration: 0.55, ease: 'power2.in' }, 2.95);
+  tl.to('#s1-razor', { opacity: 0.62, duration: 0.5, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 3.65);
+  tl.to('#s1-wrap', { scale: 1.028, duration: 2.0, ease: 'sine.inOut' }, 3.4);
+
+  /* ═══════════════════ SCENE 2 : 5.40 → 13.10 ═══════════════════ */
+  reveal('#s2', 'diagRight', 5.4, 0.55);
+  gsap.set('#s2-pct', { scale: 1.1 });
+  tl.to('#s2-pct', { scale: 1, duration: 0.55, ease: 'power3.out' }, 5.55);
+  gsap.set('#s2-gauge', { scale: 1.07 });
+  tl.to('#s2-gauge', { scale: 1, duration: 0.6, ease: 'power3.out' }, 5.5);
+  gsap.set('#s2-readout', { scale: 1.08 });
+  tl.to('#s2-readout', { scale: 1, duration: 0.6, ease: 'power3.out' }, 5.5);
+  // slash the %
+  tl.fromTo('#s2-bar', { scaleX: 0, rotate: -18 }, { scaleX: 1, rotate: -18, duration: 0.46, ease: 'power4.out', immediateRender: false }, 6.22);
+  tl.to('#s2-pct', { keyframes: { x: [0, -16, 12, -8, 0] }, duration: 0.3, ease: 'none' }, 6.5);
+  tl.to('#s2-pct', { opacity: 0.22, duration: 0.35 }, 6.72);
+  tl.to('#s2-l1', { opacity: 1, y: 0, duration: 0.5, ease: 'power4.out' }, 6.02);
+  tl.to(['#s2-pct', '#s2-bar'], { y: -200, opacity: 0, duration: 0.5, ease: 'power3.in' }, 7.05);
+  tl.to('#s2-core', { y: -118, duration: 0.55, ease: 'power3.inOut' }, 7.05);
+  tl.to('#s2-l2', { opacity: 1, y: 0, duration: 0.45, ease: 'power4.out' }, 8.12);
+  tl.fromTo('#s2-hlbg', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: 'power3.out', immediateRender: false }, 8.45);
+  tl.to('#s2-hltxt', { color: '#FFFFFF', duration: 0.22 }, 8.55);
+
+  // gauge state
+  const arc2 = document.getElementById('s2-arc');
+  const dot2 = document.getElementById('s2-dot');
+  const readout2 = document.getElementById('s2-readout');
+  const R2 = 360, CX2 = 390, CY2 = 440, AL2 = Math.PI * R2;
+  arc2.style.strokeDasharray = AL2;
+  function setGauge(v) {
+    v = Math.max(0, Math.min(1, v));
+    arc2.style.strokeDashoffset = (AL2 * (1 - v)).toFixed(2);
+    const ang = Math.PI * (1 - v);
+    dot2.setAttribute('cx', (CX2 + R2 * Math.cos(ang)).toFixed(2));
+    dot2.setAttribute('cy', (CY2 - R2 * Math.sin(ang)).toFixed(2));
+    readout2.textContent = (3.2 + 1.0 * v).toFixed(1) + 'V';
+  }
+  setGauge(1);
+  // b04 first half: "پر، 4.2 ولت"
+  tl.to('#s2-gauge', { scale: 1.045, duration: 0.2, yoyo: true, repeat: 1, ease: 'power2.out' }, 9.55);
+  tl.to('#s2-readout', { scale: 1.12, duration: 0.2, yoyo: true, repeat: 1, ease: 'power2.out' }, 9.55);
+  // b04 second half: "خالی، 3.2 ولت"
+  tl.to('#s2-end-r', { color: '#0D0D0D', opacity: 0.36, duration: 0.25 }, 11.15);
+  tl.to('#s2-end-l', { color: '#FF2D55', opacity: 1, duration: 0.25 }, 11.3);
+  const gState = { v: 1 };
+  tl.to(gState, { v: 0, duration: 1.32, ease: 'power3.inOut', onUpdate: function () { setGauge(gState.v); } }, 11.2);
+  tl.to('#s2-readout', { color: '#FF2D55', duration: 0.25 }, 12.62);
+
+  /* ═══════════════════ SCENE 3 : 13.10 → 20.00 ═══════════════════ */
+  reveal('#s3', 'iris', 13.1, 0.56, { cx: 540, cy: 900 });
+  const path3 = document.getElementById('s3-path');
+  const glow3 = document.getElementById('s3-glowpath');
+  const rider3 = document.getElementById('s3-rider');
+  const halo3 = document.getElementById('s3-rider-halo');
+  const L3 = path3.getTotalLength();
+  path3.style.strokeDasharray = L3;
+  glow3.style.strokeDasharray = L3;
+  let pEdge = 0.6;
+  for (let i = 0; i <= 1500; i++) {
+    const p = i / 1500;
+    if (path3.getPointAtLength(L3 * p).x <= 346) { pEdge = p; break; }
+  }
+  let pEnter = 0.2;
+  for (let i = 0; i <= 1500; i++) {
+    const p = i / 1500;
+    if (path3.getPointAtLength(L3 * p).x <= 985) { pEnter = p; break; }
+  }
+  const R3 = { p: 0 };
+  function applyRider() {
+    const pt = path3.getPointAtLength(L3 * R3.p);
+    const off = L3 * (1 - R3.p);
+    path3.style.strokeDashoffset = off;
+    glow3.style.strokeDashoffset = off;
+    rider3.setAttribute('cx', pt.x);
+    rider3.setAttribute('cy', pt.y);
+    halo3.setAttribute('cx', pt.x);
+    halo3.setAttribute('cy', pt.y);
+  }
+  applyRider();
+
+  // camera rig
+  tl.to('#s3-cam', { scale: 1.055, duration: 0.58, ease: 'power2.inOut' }, 16.12);
+  tl.to('#s3-cam', { y: -430, scale: 1.10, duration: 1.15, ease: 'power2.inOut' }, 16.78);
+  tl.to('#s3-cam', { y: -392, scale: 1.08, duration: 0.4, ease: 'power2.out' }, 17.93);
+  tl.to('#s3-cam', { y: -410, duration: 1.5, ease: 'sine.inOut' }, 18.4);
+
+  // rider glide
+  tl.to(R3, { p: pEnter, duration: 0.48, ease: 'power2.out', onUpdate: applyRider }, 13.32);
+  tl.to(R3, { p: pEdge, duration: 2.42, ease: 'power1.inOut', onUpdate: applyRider }, 13.84);
+  tl.to(R3, { p: Math.min(0.995, pEdge + 0.012), duration: 0.42, ease: 'power1.in', onUpdate: applyRider }, 16.30);
+  tl.to(R3, { p: 1, duration: 1.15, ease: 'power2.in', onUpdate: applyRider }, 16.78);
+
+  // curve labels
+  tl.fromTo('#s3-l80', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2)', immediateRender: false }, 13.9);
+  tl.fromTo('#s3-l20', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2)', immediateRender: false }, 15.35);
+  tl.fromTo('#s3-l15', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, 16.2);
+  tl.fromTo('#s3-l0', { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.34, ease: 'power4.out', immediateRender: false }, 17.95);
+
+  // stamps
+  tl.fromTo('#s3-stampA', { opacity: 0, y: 64, scale: 1.16 }, { opacity: 1, y: 0, scale: 1, duration: 0.44, ease: 'power4.out', immediateRender: false }, 15.0);
+  tl.to('#s3-stampA', { opacity: 0, y: -74, scale: 0.92, duration: 0.24, ease: 'power2.in' }, 16.36);
+  tl.fromTo('#s3-stampB', { opacity: 0, scale: 2.3, rotate: -8 }, { opacity: 1, scale: 1, rotate: -5, duration: 0.34, ease: 'power4.out', immediateRender: false }, 16.85);
+  tl.to('#s3-stampB', { scale: 1.035, duration: 0.5, ease: 'sine.out' }, 17.2);
+
+  // shakes + impact
+  tl.to('#s3-shake', { keyframes: { x: [0, 20, -16, 11, -7, 0] }, duration: 0.34, ease: 'none' }, 16.85);
+  tl.to('#s3-shake', { keyframes: { x: [0, 14, -11, 7, 0], y: [0, -6, 4, 0, 0] }, duration: 0.34, ease: 'none' }, 17.94);
+  tl.fromTo('#s3-ring', { attr: { r: 24 }, opacity: 0.95 }, { attr: { r: 215 }, opacity: 0, duration: 0.8, ease: 'power2.out', immediateRender: false }, 17.92);
+  tl.fromTo('#s3-flash', { opacity: 0.42 }, { opacity: 0, duration: 0.36, ease: 'power2.out', immediateRender: false }, 17.9);
+  const landPt = path3.getPointAtLength(L3);
+  const ring3 = document.getElementById('s3-ring');
+  ring3.setAttribute('cx', landPt.x);
+  ring3.setAttribute('cy', landPt.y);
+
+  /* ═══════════════════ SCENE 4 : 20.00 → 26.60 ═══════════════════ */
+  reveal('#s4', 'curtainUp', 20.0, 0.55);
+  tl.fromTo('#s4-n15', { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.44, ease: 'back.out(1.6)', immediateRender: false }, 20.16);
+  tl.fromTo('.cell', { opacity: 0, scaleY: 0.2 }, { opacity: 1, scaleY: 1, duration: 0.5, stagger: 0.13, ease: 'back.out(1.4)', immediateRender: false, transformOrigin: '50% 100%' }, 20.5);
+  tl.to('#s4-h1', { opacity: 1, y: 0, duration: 0.5, ease: 'power4.out' }, 20.7);
+  tl.to('#s4-h2', { opacity: 1, y: 0, duration: 0.5, ease: 'power4.out' }, 21.42);
+  // frost triangle sweeps in from the left
+  gsap.set('#s4-frost', { opacity: 1, x: -1300 });
+  tl.to('#s4-frost', { x: 430, duration: 2.4, ease: 'power1.inOut' }, 21.15);
+  const cells = gsap.utils.toArray('.cell');
+  const fillEls = gsap.utils.toArray('.cell-fill');
+  const dimTimes = [22.05, 22.6, 23.12];
+  cells.forEach(function (c, i) {
+    tl.to(fillEls[i], { scaleY: 0.16, backgroundColor: '#0C0C0C', duration: 0.42, ease: 'power3.inOut' }, dimTimes[i]);
+    tl.to(c, { borderColor: 'rgba(255,247,237,.62)', opacity: 0.72, duration: 0.42 }, dimTimes[i]);
+  });
+  tl.to('#s4-frost', { x: 1300, duration: 0.5, ease: 'power2.in' }, 23.55);
+  // phone flickers before dying (b08 begins 23.92)
+  tl.to('#s4-n15', { opacity: 0.22, duration: 0.06, yoyo: true, repeat: 1, ease: 'none' }, 23.98);
+  tl.to('#s4-n15', { opacity: 0.22, duration: 0.06, yoyo: true, repeat: 1, ease: 'none' }, 24.14);
+  // snap 15% → 0% + full-bleed dark flip
+  const darkState = { p: 0 };
+  tl.to(darkState, {
+    p: 1, duration: 0.42, ease: 'power3.inOut',
+    onUpdate: function () {
+      const r = 1500 * darkState.p;
+      document.getElementById('s4-dark').style.clipPath = darkState.p >= 0.999 ? 'none' : `circle(${r.toFixed(1)}px at 540px 470px)`;
+    }
+  }, 24.42);
+  tl.to('#s4-n15', { opacity: 0, scale: 0.6, duration: 0.1, ease: 'power2.in' }, 24.42);
+  tl.fromTo('#s4-n0', { opacity: 0, scale: 2.0 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out', immediateRender: false }, 24.44);
+  tl.fromTo('#s4-flash', { opacity: 0.9 }, { opacity: 0, duration: 0.3, ease: 'power2.out', immediateRender: false }, 24.42);
+  tl.to('#s4-wrap', { keyframes: { x: [0, 16, -12, 8, -4, 0] }, duration: 0.32, ease: 'none' }, 24.42);
+  tl.to('#s4-n0', { scale: 1.045, duration: 0.52, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 24.98);
+  tl.to('#s4-wrap', { scale: 1.02, duration: 1.5, ease: 'sine.inOut' }, 25.15);
+
+  /* ═══════════════════ SCENE 5 : 26.60 → 31.60 ═══════════════════ */
+  reveal('#s5', 'iris', 26.6, 0.5, { cx: 420, cy: 880 });
+  gsap.set('#s5-pill', { rotate: 90, scale: 0.5, x: -280 });
+  tl.to('#s5-pill', { rotate: 0, scale: 1, x: 0, duration: 0.8, ease: 'power3.inOut' }, 26.88);
+  gsap.set('#s5-zone', { scaleY: 0 });
+  tl.to('#s5-zone', { scaleY: 1, duration: 0.55, ease: 'power3.out' }, 27.45);
+  tl.to('#s5-h1', { opacity: 1, y: 0, duration: 0.48, ease: 'power4.out' }, 27.55);
+  tl.to('#s5-h2', { opacity: 1, y: 0, duration: 0.48, ease: 'power4.out' }, 27.9);
+  // locks snap
+  gsap.set('#s5-lock80', { x: 620 });
+  tl.to('#s5-lock80', { x: 0, opacity: 1, duration: 0.34, ease: 'back.out(2.4)' }, 28.9);
+  tl.fromTo('#s5-n80', { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.34, ease: 'back.out(2.4)', immediateRender: false }, 28.96);
+  gsap.set('#s5-lock20', { x: -620 });
+  tl.to('#s5-lock20', { x: 0, opacity: 1, duration: 0.34, ease: 'back.out(2.4)' }, 29.26);
+  tl.fromTo('#s5-n20', { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.34, ease: 'back.out(2.4)', immediateRender: false }, 29.32);
+  tl.to('#s5-zone', { boxShadow: '0 0 120px rgba(140,255,200,.95), inset 0 0 64px rgba(255,255,255,.5)', duration: 0.6, yoyo: true, repeat: 2, ease: 'sine.inOut' }, 29.72);
+  tl.to('#s5-wrap', { scale: 1.025, duration: 1.9, ease: 'sine.inOut' }, 29.7);
+
+  /* ═══════════════════ SCENE 6 : 31.60 → 37.20 ═══════════════════ */
+  reveal('#s6', 'diagLeft', 31.6, 0.55);
+  tl.to('#s6-q1', { opacity: 1, y: 0, duration: 0.5, ease: 'power4.out' }, 31.95);
+  tl.fromTo('#s6-q2', { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)', immediateRender: false }, 32.32);
+  tl.fromTo('#s6-arrow', { opacity: 0, y: -120, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(2)', immediateRender: false }, 33.1);
+  tl.to('#s6-arrow', { y: 26, duration: 0.55, yoyo: true, repeat: 13, ease: 'sine.inOut' }, 33.65);
+  tl.fromTo('#s6-cta', { opacity: 0, scale: 0.5, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: 'back.out(2)', immediateRender: false }, 34.05);
+  tl.to('#s6-cta', { scale: 1.05, duration: 0.55, yoyo: true, repeat: 10, ease: 'sine.inOut' }, 34.78);
+  tl.to('.s6-glow', { opacity: 0.7, duration: 1.1, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 32.5);
+  tl.to('#s6-wrap', { scale: 1.02, duration: 2.0, ease: 'sine.inOut' }, 35.2);
+
+  /* ─────────── contract ─────────── */
+  function seek(t) {
+    t = Math.max(0, Math.min(TOTAL, t));
+    tl.time(t, false);
+  }
+  window.__timelines = { 'exp-tech-battery-v2': tl };
+  window.__hf = { duration: TOTAL, fps: 30, width: 1080, height: 1920, seek: seek };
+  seek(0);
+})();
+</script>
+</body>
+</html>
